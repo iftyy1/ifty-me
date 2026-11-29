@@ -496,6 +496,7 @@ HKD 230K+ raised
 <h2 style="margin: 0 auto; max-width: 860px; font-size: clamp(44px, 6vw, 88px); line-height: 0.98; font-weight: 400; letter-spacing: -0.055em; text-wrap: balance">Let's ship your AI product</h2>
 <p style="margin: 24px auto 0; max-width: 560px; font-size: 20px; line-height: 1.5; color: #DCE4FA; font-weight: 300">Open to remote AI Product Manager, AI Product Engineer and Product Engineer roles, plus freelance AI product work.</p>
 <div class="cta" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 36px">
+<a href="https://calendly.com/arifinhudaifty/30min" target="_blank" rel="noopener" style="background: #FFFFFF; color: #0B3AA4; text-decoration: none; padding: 21px 36px; font-size: 19px; font-weight: 500">Book a 30-min call</a>
 <a href="mailto:arifinhudaifty@gmail.com" style="background: #F2E3C6; color: #0B3AA4; text-decoration: none; padding: 21px 36px; font-size: 19px; font-weight: 500">arifinhudaifty@gmail.com</a>
 <a href="https://www.linkedin.com/in/arifinhudaifty" style="border: 1px solid rgba(255,255,255,0.55); color: #FFFFFF; text-decoration: none; padding: 21px 32px; font-size: 19px">LinkedIn</a>
 <a href="resume.pdf" target="_blank" rel="noopener" style="border: 1px solid rgba(255,255,255,0.55); color: #FFFFFF; text-decoration: none; padding: 21px 32px; font-size: 19px">Résumé (PDF)</a>
@@ -526,6 +527,7 @@ HKD 230K+ raised
     q = i;
     document.getElementById('asked').textContent = typed || qs[i].label;
     document.getElementById('lead').textContent = qs[i].lead;
+    document.getElementById('lead').style.whiteSpace = '';
     document.getElementById('badge').textContent = qs[i].badge;
     for (var k = 0; k < 3; k++) document.getElementById('item' + k).textContent = qs[i].items[k];
     document.getElementById('list').style.display = '';
@@ -557,7 +559,14 @@ HKD 230K+ raised
   function showLive(t, reply) {
     chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); c.style.background = '#FFFFFF'; c.style.color = '#0B3AA4'; });
     document.getElementById('asked').textContent = t;
-    document.getElementById('lead').textContent = reply;
+    var lead = document.getElementById('lead'); lead.textContent = ''; lead.style.whiteSpace = 'pre-line';
+    reply.split(/(https?:\/\/[^\s)]+)/).forEach(function (part, n) {
+      if (n % 2) {
+        var a = document.createElement('a'); a.href = part.replace(/[.,]$/, ''); a.textContent = /calendly/.test(part) ? 'calendly.com/arifinhudaifty' : part.replace(/^https?:\/\//, '').replace(/[.,]$/, '');
+        a.target = '_blank'; a.rel = 'noopener'; a.style.cssText = 'color:#FFFFFF;text-decoration:underline;font-weight:500';
+        lead.appendChild(a);
+      } else lead.appendChild(document.createTextNode(part));
+    });
     document.getElementById('list').style.display = 'none';
     document.querySelector('.convo').scrollTop = 0;
   }
