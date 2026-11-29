@@ -28,6 +28,10 @@ a{color:#0B3AA4}a:hover{opacity:0.85}
 
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 a,button{-webkit-tap-highlight-color:rgba(11,58,164,.15);touch-action:manipulation}
+@keyframes flow{to{stroke-dashoffset:var(--t)}}
+.flow ellipse{animation:flow var(--d,40s) linear infinite;will-change:stroke-dashoffset}
+.flow.paused ellipse{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.flow ellipse{animation:none}}
 @media (max-width:640px){
 .nav{padding:12px 20px 4px!important;gap:0 12px!important}
 .logo{font-size:24px!important;min-height:44px}
@@ -544,6 +548,27 @@ HKD 230K+ raised
   }
   tick();
   setInterval(tick, 30000);
+})();
+
+(function(){
+  var svg=document.querySelector('header svg[viewBox="0 0 1440 660"]');
+  if(!svg||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var g=svg.querySelector('g[filter="url(#wob)"]');
+  if(!g)return;
+  g.classList.add('flow');
+  g.querySelectorAll('ellipse').forEach(function(el,i){
+    var a=(el.getAttribute('stroke-dasharray')||'4 4').split(/\s+/).map(Number);
+    if(a.length%2)a=a.concat(a);
+    var p=a.reduce(function(x,y){return x+y},0);
+    var dur=44+(i%5)*6, speed=26-(i%11)*1.6;
+    var travel=Math.max(1,Math.round(speed*dur/p))*p*(i%2?-1:1);
+    el.style.setProperty('--t',travel+'px');
+    el.style.setProperty('--d',dur+'s');
+  });
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(e){g.classList.toggle('paused',!e[0].isIntersecting)}).observe(svg);
+  }
+  document.addEventListener('visibilitychange',function(){g.classList.toggle('paused',document.hidden)});
 })();
 </script>
 </body>
