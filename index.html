@@ -259,7 +259,7 @@ Open to new roles?
 <form id="askform" style="margin: 0; background: #F2E3C6; color: #0B3AA4; border-radius: 10px; padding: 12px">
 <div style="font-size: 13px; display: flex; align-items: center; gap: 6px; margin-bottom: 10px">
 <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M6 0l1.5 4.5L12 6 7.5 7.5 6 12 4.5 7.5 0 6l4.5-1.5z" fill="#0B3AA4"></path></svg>
-Prototype: canned answers
+<span id="mode">Quick answers from my portfolio</span>
 </div>
 <label for="ask" class="sr">Ask about my work</label>
 <div class="askbox" style="display: flex; align-items: center; gap: 8px; background: #0B3AA4; border-radius: 8px; padding: 4px 4px 4px 14px">
@@ -527,17 +527,53 @@ HKD 230K+ raised
     c.addEventListener('click', function () { show(Number(c.getAttribute('data-q'))); });
   });
 
-  document.getElementById('askform').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var t = input.value.trim();
-    if (!t) { show((q + 1) % 4); return; }
+  var WORKER_URL = 'https://ifty-chat.leftover-web.workers.dev'; // set to the Cloudflare Worker URL to enable live AI answers
+  var history = [], busy = false;
+
+  function route(t) {
     var l = t.toLowerCase(), i = 4;
     if (/role|hire|hiring|job|open|availab|remote|freelance/.test(l)) i = 3;
     else if (/agent|memory|architect|multi/.test(l)) i = 2;
     else if (/stack|tech|tool|model|llm|azure|vercel|sdk/.test(l)) i = 0;
     else if (/ship|built|build|project|product|work|portfolio/.test(l)) i = 1;
-    show(i, t);
+    return i;
+  }
+
+  function showLive(t, reply) {
+    chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); c.style.background = '#FFFFFF'; c.style.color = '#0B3AA4'; });
+    document.getElementById('asked').textContent = t;
+    document.getElementById('lead').textContent = reply;
+    document.getElementById('badge').textContent = 'Live answer';
+    for (var k = 0; k < 3; k++) document.getElementById('item' + k).textContent = '';
+  }
+
+  document.getElementById('askform').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy) return;
+    var t = input.value.trim();
+    if (!t) { show((q + 1) % 4); return; }
     input.value = '';
+    if (!WORKER_URL) { show(route(t), t); return; }
+    busy = true;
+    document.getElementById('asked').textContent = t;
+    document.getElementById('lead').textContent = 'Thinking...';
+    document.getElementById('badge').textContent = 'Live answer';
+    for (var k = 0; k < 3; k++) document.getElementById('item' + k).textContent = '';
+    var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 20000);
+    fetch(WORKER_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: t, history: history }),
+      signal: ctl.signal
+    }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        if (!d.reply) throw new Error('empty');
+        showLive(t, d.reply);
+        history.push({ role: 'user', content: t }, { role: 'assistant', content: d.reply });
+        history = history.slice(-6);
+      })
+      .catch(function () { show(route(t), t); })
+      .then(function () { clearTimeout(timer); busy = false; });
   });
 
   function tick() {
