@@ -28,6 +28,12 @@ a{color:#0B3AA4}a:hover{opacity:0.85}
 
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 a,button{-webkit-tap-highlight-color:rgba(11,58,164,.15);touch-action:manipulation}
+.convo{max-height:270px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.4) transparent}
+.convo::-webkit-scrollbar{width:6px}.convo::-webkit-scrollbar-thumb{background:rgba(255,255,255,.4);border-radius:3px}
+.dots span{display:inline-block;width:6px;height:6px;margin-right:4px;border-radius:50%;background:#DCE4FA;animation:dot 1s infinite ease-in-out}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+#askform.busy .askbox{opacity:.7}
 @keyframes flow{to{stroke-dashoffset:var(--t)}}
 .flow ellipse{animation:flow var(--d,40s) linear infinite;will-change:stroke-dashoffset}
 .flow.paused ellipse{animation-play-state:paused}
@@ -235,7 +241,7 @@ Open to new roles?
 <svg aria-hidden="true" width="20" height="6" viewBox="0 0 20 6"><circle cx="3" cy="3" r="2.2" fill="#0B3AA4"></circle><circle cx="10" cy="3" r="2.2" fill="#0B3AA4"></circle><circle cx="17" cy="3" r="2.2" fill="#0B3AA4"></circle></svg>
 </div>
 <div style="margin-top: -12px; background: #0B3AA4; color: #FFFFFF; border-radius: 14px; padding: 26px 10px 10px; box-shadow: 0 40px 80px -24px rgba(11,58,164,0.5)">
-<div aria-live="polite" style="padding: 4px 8px 18px; display: flex; flex-direction: column; gap: 14px">
+<div aria-live="polite" class="convo" style="padding: 4px 8px 18px; display: flex; flex-direction: column; gap: 14px">
 <div style="align-self: flex-end; max-width: 85%; background: #FFFFFF; color: #0B3AA4; font-size: 14px; line-height: 1.4; padding: 9px 14px; border-radius: 8px 8px 2px 8px" id="asked">What have you shipped?</div>
 <div style="display: flex; gap: 10px; align-items: flex-start">
 <div style="width: 30px; height: 30px; border-radius: 8px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex: none">
@@ -246,7 +252,7 @@ Open to new roles?
 <div style="font-size: 14px; line-height: 1.45; color: #DCE4FA; margin-top: 2px" id="lead">Three AI products, each taken from discovery to launch.</div>
 </div>
 </div>
-<div style="margin-left: 40px; border-left: 2px solid rgba(255,255,255,0.55); padding-left: 14px; display: flex; flex-direction: column; gap: 9px; align-items: flex-start">
+<div id="list" style="margin-left: 40px; border-left: 2px solid rgba(255,255,255,0.55); padding-left: 14px; display: flex; flex-direction: column; gap: 9px; align-items: flex-start">
 <span style="display: inline-flex; align-items: center; gap: 6px; background: #FFFFFF; color: #0B3AA4; font-size: 13px; font-weight: 500; padding: 5px 12px 5px 8px; border-radius: 999px">
 <svg aria-hidden="true" width="14" height="14" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="#0B3AA4"></circle><path d="M5.6 9.2l2.3 2.3 4.6-4.8" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
 <span id="badge">3 products</span>
@@ -259,7 +265,7 @@ Open to new roles?
 <form id="askform" style="margin: 0; background: #F2E3C6; color: #0B3AA4; border-radius: 10px; padding: 12px">
 <div style="font-size: 13px; display: flex; align-items: center; gap: 6px; margin-bottom: 10px">
 <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M6 0l1.5 4.5L12 6 7.5 7.5 6 12 4.5 7.5 0 6l4.5-1.5z" fill="#0B3AA4"></path></svg>
-<span id="mode">Quick answers from my portfolio</span>
+<span id="mode">Ask anything about my work</span>
 </div>
 <label for="ask" class="sr">Ask about my work</label>
 <div class="askbox" style="display: flex; align-items: center; gap: 8px; background: #0B3AA4; border-radius: 8px; padding: 4px 4px 4px 14px">
@@ -515,6 +521,8 @@ HKD 230K+ raised
     document.getElementById('lead').textContent = qs[i].lead;
     document.getElementById('badge').textContent = qs[i].badge;
     for (var k = 0; k < 3; k++) document.getElementById('item' + k).textContent = qs[i].items[k];
+    document.getElementById('list').style.display = '';
+    document.querySelector('.convo').scrollTop = 0;
     chips.forEach(function (c) {
       var on = Number(c.getAttribute('data-q')) === i;
       c.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -543,8 +551,8 @@ HKD 230K+ raised
     chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); c.style.background = '#FFFFFF'; c.style.color = '#0B3AA4'; });
     document.getElementById('asked').textContent = t;
     document.getElementById('lead').textContent = reply;
-    document.getElementById('badge').textContent = 'Live answer';
-    for (var k = 0; k < 3; k++) document.getElementById('item' + k).textContent = '';
+    document.getElementById('list').style.display = 'none';
+    document.querySelector('.convo').scrollTop = 0;
   }
 
   document.getElementById('askform').addEventListener('submit', function (e) {
@@ -555,10 +563,12 @@ HKD 230K+ raised
     input.value = '';
     if (!WORKER_URL) { show(route(t), t); return; }
     busy = true;
+    var form = document.getElementById('askform');
+    form.classList.add('busy'); input.disabled = true;
+    chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); c.style.background = '#FFFFFF'; c.style.color = '#0B3AA4'; });
     document.getElementById('asked').textContent = t;
-    document.getElementById('lead').textContent = 'Thinking...';
-    document.getElementById('badge').textContent = 'Live answer';
-    for (var k = 0; k < 3; k++) document.getElementById('item' + k).textContent = '';
+    document.getElementById('lead').innerHTML = '<span class="dots" aria-label="Thinking"><span></span><span></span><span></span></span>';
+    document.getElementById('list').style.display = 'none';
     var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 20000);
     fetch(WORKER_URL, {
       method: 'POST',
@@ -573,7 +583,7 @@ HKD 230K+ raised
         history = history.slice(-6);
       })
       .catch(function () { show(route(t), t); })
-      .then(function () { clearTimeout(timer); busy = false; });
+      .then(function () { clearTimeout(timer); busy = false; form.classList.remove('busy'); input.disabled = false; input.focus({ preventScroll: true }); });
   });
 
   function tick() {
