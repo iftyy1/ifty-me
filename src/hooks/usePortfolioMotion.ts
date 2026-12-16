@@ -43,7 +43,7 @@ function splitWords(el: Element | null): HTMLElement[] {
 export function usePortfolioMotion(
   preloaderDone: boolean,
   scrollLocked: boolean,
-  onCobaltBandChange: (inCobalt: boolean) => void
+  onPineBandChange: (inPine: boolean) => void
 ) {
   const lenisRef = useRef<Lenis | null>(null);
   const heroRevealed = useRef(false);
@@ -86,11 +86,10 @@ export function usePortfolioMotion(
     const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
     tl.fromTo('.pill-nav-wrap', { y: -22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.75 }, 0)
       .fromTo(words, { yPercent: 112 }, { yPercent: 0, duration: 0.92, stagger: 0.028 }, 0.08)
-      .fromTo('.hero-actions > *', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.75, stagger: 0.08 }, 0.36)
-      .fromTo('.hero-bottom', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 }, 0.48);
+      .fromTo('.hero-actions > *', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.75, stagger: 0.08 }, 0.36);
   }, [preloaderDone]);
 
-  // Lenis + ScrollTrigger parallax + Adaptive Pill Nav + Custom Cursor + Magnetic
+  // Lenis + ScrollTrigger reveals + Adaptive Pill Nav + Custom Cursor + Magnetic
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -120,22 +119,22 @@ export function usePortfolioMotion(
       if (projBand) {
         ScrollTrigger.create({
           trigger: projBand,
-          start: 'top 12%',
-          end: 'bottom 22%',
-          onEnter: () => onCobaltBandChange(true),
-          onLeave: () => onCobaltBandChange(false),
-          onEnterBack: () => onCobaltBandChange(true),
-          onLeaveBack: () => onCobaltBandChange(false),
+          start: 'top 10%',
+          end: 'bottom 12%',
+          onEnter: () => onPineBandChange(true),
+          onLeave: () => onPineBandChange(false),
+          onEnterBack: () => onPineBandChange(true),
+          onLeaveBack: () => onPineBandChange(false),
         });
       }
 
       if (!reduced) {
-        // Asymmetric vertical parallax scrub across project showcases (exact Vishal signature)
-        document.querySelectorAll<HTMLElement>('.project-item').forEach((card, i) => {
+        document.querySelectorAll<HTMLElement>('.product-card').forEach((card, idx) => {
           gsap.from(card, {
-            y: 44,
+            y: 34,
             opacity: 0,
-            duration: 0.9,
+            duration: 0.85,
+            delay: idx === 0 ? 0 : (idx - 1) * 0.08,
             ease: 'expo.out',
             scrollTrigger: {
               trigger: card,
@@ -143,48 +142,31 @@ export function usePortfolioMotion(
               once: true,
             },
           });
+        });
 
-          const shift = i % 2 === 0 ? -24 : 28;
-          gsap.to(card, {
-            y: shift,
-            ease: 'none',
+        document.querySelectorAll<HTMLElement>('.shelf-card').forEach((card, idx) => {
+          gsap.from(card, {
+            y: 26,
+            opacity: 0,
+            duration: 0.75,
+            delay: (idx % 2) * 0.08,
+            ease: 'expo.out',
             scrollTrigger: {
               trigger: card,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 0.7,
+              start: 'top 88%',
+              once: true,
             },
           });
         });
 
-        // Reveal editorial headings
         document.querySelectorAll('[data-reveal]').forEach((el) => {
           gsap.from(el, {
-            y: 28,
+            y: 24,
             opacity: 0,
-            duration: 0.85,
+            duration: 0.8,
             ease: 'expo.out',
-            scrollTrigger: { trigger: el, start: 'top 86%', once: true },
+            scrollTrigger: { trigger: el, start: 'top 88%', once: true },
           });
-        });
-
-        // Hairline team grid stagger
-        gsap.from('.team-cell', {
-          y: 18,
-          opacity: 0,
-          duration: 0.65,
-          stagger: 0.05,
-          ease: 'expo.out',
-          scrollTrigger: { trigger: '.teams-grid', start: 'top 84%', once: true },
-        });
-
-        // Dark capabilities block rise
-        gsap.from('.pillars-card', {
-          y: 40,
-          opacity: 0,
-          duration: 0.95,
-          ease: 'expo.out',
-          scrollTrigger: { trigger: '.pillars-card', start: 'top 84%', once: true },
         });
       }
     });
@@ -233,7 +215,7 @@ export function usePortfolioMotion(
           ry(e.clientY);
 
           const target = e.target as HTMLElement | null;
-          const onDark = Boolean(target?.closest('.projects-band, .pillars-card'));
+          const onDark = Boolean(target?.closest('.projects-band'));
           ring.classList.toggle('on-dark', onDark);
 
           const cursorEl = target?.closest<HTMLElement>('[data-cursor]');
@@ -267,7 +249,7 @@ export function usePortfolioMotion(
       lenis?.destroy();
       lenisRef.current = null;
     };
-  }, [onCobaltBandChange]);
+  }, [onPineBandChange]);
 
   return { scrollToTarget };
 }

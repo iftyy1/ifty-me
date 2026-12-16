@@ -1,75 +1,43 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronRight } from 'lucide-react';
+import React, { useCallback, useState } from 'react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronRight, Github } from 'lucide-react';
 import { WinterHero3D } from './three/WinterHero3D';
 import { Preloader } from './components/Preloader';
-import { ProjectArtwork } from './components/ProjectArtwork';
+import { FestiveSnoopy } from './components/FestiveSnoopy';
 import { ProjectDrawer } from './components/ProjectDrawer';
 import { ContactSection } from './components/ContactSection';
 import { usePortfolioMotion } from './hooks/usePortfolioMotion';
 import {
   FAQS,
-  HERO_FEATURED,
+  FUN_PROJECTS,
   HIGHLIGHTS,
-  PILLARS,
-  PROJECTS,
-  TEAMS_GRID,
-  type PortfolioProject,
+  ML_EXPERIMENTS,
+  PRODUCTS,
+  type PortfolioWorkItem,
 } from './data/portfolio';
-
-function getDhakaTime(): string {
-  try {
-    return new Intl.DateTimeFormat('en-US', {
-      timeZone: 'Asia/Dhaka',
-      hour: 'numeric',
-      minute: '2-digit',
-    }).format(new Date());
-  } catch {
-    return 'UTC+6';
-  }
-}
 
 export const App: React.FC = () => {
   const [preloaderDone, setPreloaderDone] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [onPine, setOnPine] = useState(false);
-  const [tickerIdx, setTickerIdx] = useState(0);
-  const [activeProject, setActiveProject] = useState<PortfolioProject | null>(null);
+  const [activeItem, setActiveItem] = useState<PortfolioWorkItem | null>(null);
   const [highlightIdx, setHighlightIdx] = useState(0);
-  const [pillarIdx, setPillarIdx] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [dhaka, setDhaka] = useState(getDhakaTime);
 
   const handleBandChange = useCallback((v: boolean) => setOnPine(v), []);
   const { scrollToTarget } = usePortfolioMotion(
     preloaderDone,
-    Boolean(activeProject),
+    Boolean(activeItem),
     handleBandChange
   );
-
-  useEffect(() => {
-    const id = window.setInterval(() => {
-      setTickerIdx((i) => (i + 1) % HERO_FEATURED.length);
-    }, 4400);
-    return () => window.clearInterval(id);
-  }, []);
-
-  useEffect(() => {
-    const id = window.setInterval(() => setDhaka(getDhakaTime()), 30000);
-    return () => window.clearInterval(id);
-  }, []);
 
   const jumpTo = (selector: string) => {
     setMenuOpen(false);
     scrollToTarget(selector);
   };
 
-  const featured = HERO_FEATURED[tickerIdx];
   const currentHighlight = HIGHLIGHTS[highlightIdx];
-  const currentPillar = PILLARS[pillarIdx];
-
-  const row1 = [PROJECTS[0], PROJECTS[1]]; // Teachn.io, CMPA-Net
-  const row2 = [PROJECTS[2], PROJECTS[3]]; // Hire-a-Mind, Track Easy
-  const row3 = [PROJECTS[4], PROJECTS[5]]; // Project U, Aus Rice Yield
+  const flagshipProduct = PRODUCTS[0]; // Teachn.io (Co-founded)
+  const otherProducts = PRODUCTS.slice(1); // Hire-a-Mind (Inument), Naiyani (Former)
 
   return (
     <>
@@ -81,7 +49,7 @@ export const App: React.FC = () => {
         <span className="cursor-label" />
       </div>
 
-      {/* Vishal-Style Compact Centered Floating Pill Navbar */}
+      {/* Compact Centered Floating Pill Navbar */}
       <nav className="pill-nav-wrap" aria-label="Main">
         <div className={`pill-nav ${onPine ? 'on-pine' : ''}`}>
           <a
@@ -126,8 +94,19 @@ export const App: React.FC = () => {
                 jumpTo('#work');
               }}
             >
-              <span>Projects</span>
+              <span>Products I&apos;ve worked on</span>
               <span className="pill-drop-meta">01</span>
+            </a>
+            <a
+              href="#experiments"
+              className="pill-drop-link"
+              onClick={(e) => {
+                e.preventDefault();
+                jumpTo('#experiments');
+              }}
+            >
+              <span>For Fun &amp; ML</span>
+              <span className="pill-drop-meta">02</span>
             </a>
             <a
               href="#highlights"
@@ -137,18 +116,7 @@ export const App: React.FC = () => {
                 jumpTo('#highlights');
               }}
             >
-              <span>Impact &amp; Proof</span>
-              <span className="pill-drop-meta">02</span>
-            </a>
-            <a
-              href="#capabilities"
-              className="pill-drop-link"
-              onClick={(e) => {
-                e.preventDefault();
-                jumpTo('#capabilities');
-              }}
-            >
-              <span>What I make</span>
+              <span>Highlights</span>
               <span className="pill-drop-meta">03</span>
             </a>
             <a
@@ -174,7 +142,7 @@ export const App: React.FC = () => {
               <span className="pill-drop-meta">05</span>
             </a>
             <div className="pill-drop-footer">
-              <span>Dhaka · {dhaka}</span>
+              <span>Links</span>
               <div className="pill-drop-socials">
                 <a href="https://github.com/iftyy1" target="_blank" rel="noopener noreferrer">
                   GitHub
@@ -212,7 +180,7 @@ export const App: React.FC = () => {
               data-cursor="WORK"
               onClick={() => jumpTo('#work')}
             >
-              <span>See the work</span>
+              <span>See the products</span>
               <span className="btn-sharp-icon">
                 <ArrowUpRight size={13} />
               </span>
@@ -226,136 +194,275 @@ export const App: React.FC = () => {
             </button>
           </div>
         </div>
-
-        <div className="hero-bottom">
-          <button
-            type="button"
-            className="hero-ticker"
-            data-cursor="VIEW"
-            onClick={() => {
-              const found = PROJECTS.find((p) => p.id === featured.id);
-              if (found) setActiveProject(found);
-            }}
-          >
-            <div className="hero-ticker-row">
-              <div className="hero-ticker-thumb">
-                <span className="hero-ticker-monogram">{featured.code}</span>
-              </div>
-              <div>
-                <div className="hero-ticker-name">{featured.name}</div>
-                <div className="hero-ticker-sub">{featured.subtitle}</div>
-              </div>
-            </div>
-            <div className="hero-ticker-bars" aria-hidden="true">
-              {HERO_FEATURED.map((item, i) => (
-                <div
-                  key={item.id}
-                  className={`ticker-seg ${i < tickerIdx ? 'done' : ''} ${i === tickerIdx ? 'active' : ''}`}
-                >
-                  <div key={`${i}-${tickerIdx}`} className="ticker-seg-fill" />
-                </div>
-              ))}
-            </div>
-          </button>
-
-          <span className="hero-loc">Dhaka · UTC+6 · Open to remote AI roles</span>
-        </div>
       </header>
 
-      {/* Bold Christmas Evergreen Asymmetric GSAP Project Gallery */}
+      {/* Deep Christmas Evergreen Showcase: Products I've Worked On + Snoopy perched on the roofline */}
       <section id="work" className="projects-band" aria-labelledby="projects-h">
-        <div className="projects-head">
-          <div>
-            <p className="projects-kicker">Selected Products &amp; Open-Source Research</p>
-            <h2 id="projects-h" className="projects-title">
-              Projects
-            </h2>
-          </div>
-          <span className="projects-count">01 — 06 · CLICK ANY PROJECT TO INSPECT</span>
+        <div className="snoopy-rooftop-anchor">
+          <FestiveSnoopy />
         </div>
 
-        <div className="gallery-flow">
-          {/* Row 1: Teachn.io (bespoke editorial visual) + CMPA-Net */}
-          <div className="gallery-row gallery-row-1">
-            {row1.map((proj, idx) => (
-              <button
-                key={proj.id}
-                type="button"
-                className={`project-item ${idx === 1 ? 'offset-down' : ''}`}
-                data-cursor="OPEN"
-                onClick={() => setActiveProject(proj)}
-              >
-                <div className="project-frame">
-                  <div className="project-frame-inner">
-                    <ProjectArtwork type={proj.visualType} />
-                  </div>
-                </div>
-                <div className="project-meta">
-                  <div className="project-meta-top">
-                    <h3 className="project-name">{proj.name}</h3>
-                    <span className="project-cat">{proj.category}</span>
-                  </div>
-                  <p className="project-desc">{proj.shortDesc}</p>
-                </div>
-              </button>
-            ))}
+        <div className="projects-container">
+          <div className="projects-head" data-reveal>
+            <div>
+              <p className="projects-kicker">Co-founded · Current · Past</p>
+              <h2 id="projects-h" className="projects-title">
+                Products I&apos;ve worked on
+              </h2>
+            </div>
+            <span className="projects-count">01 — 03 · CLICK ANY PRODUCT TO INSPECT</span>
           </div>
 
-          {/* Row 2: Hire-a-Mind + Track Easy */}
-          <div className="gallery-row gallery-row-2">
-            {row2.map((proj, idx) => (
-              <button
-                key={proj.id}
-                type="button"
-                className={`project-item ${idx === 0 ? 'offset-mid' : ''}`}
-                data-cursor="OPEN"
-                onClick={() => setActiveProject(proj)}
-              >
-                <div className="project-frame">
-                  <div className="project-frame-inner">
-                    <ProjectArtwork type={proj.visualType} />
-                  </div>
+          <div className="products-grid">
+            {/* Flagship Feature Card: Teachn.io */}
+            <button
+              type="button"
+              className="product-card product-card-featured"
+              data-cursor="OPEN"
+              onClick={() => setActiveItem(flagshipProduct)}
+            >
+              <div className="product-card-main">
+                <div className="product-card-top">
+                  <span className="product-badge product-badge-founder">
+                    {flagshipProduct.badge}
+                  </span>
+                  <span className="product-year">{flagshipProduct.year}</span>
                 </div>
-                <div className="project-meta">
-                  <div className="project-meta-top">
-                    <h3 className="project-name">{proj.name}</h3>
-                    <span className="project-cat">{proj.category}</span>
-                  </div>
-                  <p className="project-desc">{proj.shortDesc}</p>
+
+                <div className="product-title-block">
+                  <h3 className="product-name">{flagshipProduct.name}</h3>
+                  <p className="product-tagline">{flagshipProduct.tagline}</p>
                 </div>
-              </button>
-            ))}
+
+                <p className="product-desc">{flagshipProduct.shortDesc}</p>
+
+                <div className="product-card-foot">
+                  <div className="product-tags">
+                    {flagshipProduct.stack.slice(0, 5).map((tag) => (
+                      <span key={tag} className="product-tag">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <span className="product-cta">
+                    Inspect case study <ArrowUpRight size={15} />
+                  </span>
+                </div>
+              </div>
+
+              <div className="product-metrics-column">
+                {flagshipProduct.metrics.map((m) => (
+                  <div key={m.label} className="product-metric-box">
+                    <span className="product-metric-val">{m.value}</span>
+                    <span className="product-metric-lbl">{m.label}</span>
+                  </div>
+                ))}
+              </div>
+            </button>
+
+            {/* Secondary Two-Column Row: Hire-a-Mind (Inument) & Naiyani (Former) */}
+            <div className="products-subgrid">
+              {otherProducts.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className="product-card"
+                  data-cursor="OPEN"
+                  onClick={() => setActiveItem(item)}
+                >
+                  <div className="product-card-top">
+                    <span
+                      className={`product-badge ${
+                        item.id === 'hire-a-mind' ? 'product-badge-current' : 'product-badge-past'
+                      }`}
+                    >
+                      {item.badge}
+                    </span>
+                    <span className="product-year">{item.year}</span>
+                  </div>
+
+                  <div className="product-title-block">
+                    <h3 className="product-name">{item.name}</h3>
+                    <p className="product-tagline">{item.tagline}</p>
+                  </div>
+
+                  <p className="product-desc">{item.shortDesc}</p>
+
+                  <div className="product-metrics-row">
+                    {item.metrics.map((m) => (
+                      <div key={m.label} className="product-metric-inline">
+                        <span className="product-metric-val">{m.value}</span>
+                        <span className="product-metric-lbl">{m.label}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="product-card-foot">
+                    <div className="product-tags">
+                      {item.stack.slice(0, 3).map((tag) => (
+                        <span key={tag} className="product-tag">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                    <span className="product-cta">
+                      Inspect <ArrowUpRight size={15} />
+                    </span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Clean Frosted Snow Shelves: Built for Fun + A Little ML Experience */}
+      <section id="experiments" className="shelves-section" aria-label="Side projects and ML experiments">
+        {/* Shelf 1: Built for Fun */}
+        <div className="shelf-block">
+          <div className="shelf-head" data-reveal>
+            <div>
+              <p className="shelf-kicker">Side Projects</p>
+              <h2 className="shelf-title">Projects I did for fun</h2>
+            </div>
+            <p className="shelf-sub">
+              Personal full-stack ideas built outside work to experiment and ship in the open.
+            </p>
           </div>
 
-          {/* Row 3: Project U + Aus Rice Yield fading seamlessly back into frosted snow */}
-          <div className="gallery-row gallery-row-3">
-            {row3.map((proj, idx) => (
-              <button
-                key={proj.id}
-                type="button"
-                className={`project-item ${idx === 1 ? 'offset-down' : ''}`}
+          <div className="shelf-grid">
+            {FUN_PROJECTS.map((item) => (
+              <div
+                key={item.id}
+                role="button"
+                tabIndex={0}
+                className="shelf-card"
                 data-cursor="OPEN"
-                onClick={() => setActiveProject(proj)}
+                onClick={() => setActiveItem(item)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setActiveItem(item);
+                  }
+                }}
               >
-                <div className="project-frame">
-                  <div className="project-frame-inner">
-                    <ProjectArtwork type={proj.visualType} />
-                  </div>
+                <div className="shelf-card-top">
+                  <span className="shelf-pill">{item.badge}</span>
+                  {item.githubUrl && (
+                    <a
+                      href={item.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="shelf-gh-link"
+                      aria-label={`${item.name} on GitHub`}
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <Github size={14} />
+                      <span>GitHub</span>
+                      <ArrowUpRight size={13} />
+                    </a>
+                  )}
                 </div>
-                <div className="project-meta">
-                  <div className="project-meta-top">
-                    <h3 className="project-name">{proj.name}</h3>
-                    <span className="project-cat">{proj.category}</span>
+
+                <h3 className="shelf-card-name">{item.name}</h3>
+                <p className="shelf-card-tagline">{item.tagline}</p>
+                <p className="shelf-card-desc">{item.shortDesc}</p>
+
+                <div className="shelf-card-foot">
+                  <div className="shelf-tags">
+                    {item.stack.slice(0, 4).map((tag) => (
+                      <span key={tag} className="shelf-tag">
+                        {tag}
+                      </span>
+                    ))}
                   </div>
-                  <p className="project-desc">{proj.shortDesc}</p>
+                  <span className="shelf-inspect">
+                    Details <ArrowUpRight size={14} />
+                  </span>
                 </div>
-              </button>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Shelf 2: A Little ML Experience */}
+        <div className="shelf-block shelf-block-ml">
+          <div className="shelf-head" data-reveal>
+            <div>
+              <p className="shelf-kicker">ML Research &amp; Modeling</p>
+              <h2 className="shelf-title">A little ML experience</h2>
+            </div>
+            <p className="shelf-sub">
+              Separate from my product work—hands-on neural network and tabular modeling experiments.
+            </p>
+          </div>
+
+          <div className="shelf-grid">
+            {ML_EXPERIMENTS.map((item) => (
+              <div
+                key={item.id}
+                role="button"
+                tabIndex={0}
+                className="shelf-card shelf-card-ml"
+                data-cursor="OPEN"
+                onClick={() => setActiveItem(item)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setActiveItem(item);
+                  }
+                }}
+              >
+                <div className="shelf-card-top">
+                  <span className="shelf-pill shelf-pill-ml">{item.badge}</span>
+                  {item.githubUrl && (
+                    <a
+                      href={item.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="shelf-gh-link"
+                      aria-label={`${item.name} on GitHub`}
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <Github size={14} />
+                      <span>GitHub</span>
+                      <ArrowUpRight size={13} />
+                    </a>
+                  )}
+                </div>
+
+                <h3 className="shelf-card-name">{item.name}</h3>
+                <p className="shelf-card-tagline">{item.tagline}</p>
+                <p className="shelf-card-desc">{item.shortDesc}</p>
+
+                <div className="ml-spec-strip">
+                  {item.metrics.map((m) => (
+                    <div key={m.label} className="ml-spec-cell">
+                      <strong>{m.value}</strong>
+                      <span>{m.label}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="shelf-card-foot">
+                  <div className="shelf-tags">
+                    {item.stack.slice(0, 4).map((tag) => (
+                      <span key={tag} className="shelf-tag">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <span className="shelf-inspect">
+                    Details <ArrowUpRight size={14} />
+                  </span>
+                </div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Impact Proof Carousel (1/4 + Square Arrows) */}
+      {/* Impact Proof Carousel */}
       <section id="highlights" className="highlights-section" aria-label="Impact highlights">
         <div className="highlights-grid">
           <div className="carousel-controls">
@@ -388,91 +495,6 @@ export const App: React.FC = () => {
             <div className="carousel-author">
               <strong>{currentHighlight.meta}</strong>
               <span>{currentHighlight.detail}</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4x2 Hairline Teams & Shipped Grid */}
-      <section className="teams-section" aria-labelledby="teams-h">
-        <div className="teams-head" data-reveal>
-          <h2 id="teams-h" className="teams-title">
-            Trusted by the teams
-            <br />
-            <span className="text-winter-grad">I build with</span>
-          </h2>
-          <button
-            type="button"
-            className="btn-sharp"
-            data-magnetic="0.2"
-            onClick={() => jumpTo('#contact')}
-          >
-            <span>Start a project</span>
-            <span className="btn-sharp-icon">
-              <ArrowUpRight size={13} />
-            </span>
-          </button>
-        </div>
-
-        <div className="teams-grid">
-          {TEAMS_GRID.map((item) =>
-            item.style === 'muted-cta' ? (
-              <button
-                key={item.name}
-                type="button"
-                className="team-cell muted-cta"
-                style={{ background: 'transparent', borderTop: 0, borderLeft: 0 }}
-                onClick={() => jumpTo('#contact')}
-              >
-                {item.name}
-              </button>
-            ) : (
-              <div key={item.name} className={`team-cell ${item.style}`}>
-                {item.name}
-              </div>
-            )
-          )}
-        </div>
-      </section>
-
-      {/* Dark Winter Hearth Block ("What I make, end to end") */}
-      <section id="capabilities" className="pillars-wrap" aria-labelledby="pillars-h">
-        <div className="pillars-card">
-          <div>
-            <h2 id="pillars-h" className="pillars-heading">
-              What I make,
-              <span className="accent">end to end</span>
-            </h2>
-          </div>
-
-          <div className="pillars-list" role="tablist" aria-label="Core capabilities">
-            {PILLARS.map((p, idx) => (
-              <button
-                key={p.id}
-                type="button"
-                role="tab"
-                aria-selected={idx === pillarIdx}
-                className={`pillar-btn ${idx === pillarIdx ? 'active' : ''}`}
-                onClick={() => setPillarIdx(idx)}
-                onMouseEnter={() => setPillarIdx(idx)}
-              >
-                {p.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="pillar-panel" aria-live="polite">
-            <div>
-              <div className="pillar-metric">{currentPillar.metric}</div>
-              <h3>{currentPillar.headline}</h3>
-              <p>{currentPillar.desc}</p>
-            </div>
-            <div className="pillar-tags">
-              {currentPillar.tags.map((tag) => (
-                <span key={tag} className="pillar-tag">
-                  {tag}
-                </span>
-              ))}
             </div>
           </div>
         </div>
@@ -514,15 +536,13 @@ export const App: React.FC = () => {
 
       {/* Minimal Footer Strip */}
       <footer className="site-footbar">
-        <span>Arifin Huda Ifty · Dhaka, Bangladesh</span>
-        <span>
-          Local time in Dhaka: <span id="dhaka">{dhaka}</span>
-        </span>
+        <span>Arifin Huda Ifty</span>
+        <span>AI Product Management &amp; Engineering</span>
         <span>© 2026 ifty.me</span>
       </footer>
 
-      {/* Project Inspection Drawer */}
-      <ProjectDrawer project={activeProject} onClose={() => setActiveProject(null)} />
+      {/* Inspection Drawer */}
+      <ProjectDrawer item={activeItem} onClose={() => setActiveItem(null)} />
     </>
   );
 };

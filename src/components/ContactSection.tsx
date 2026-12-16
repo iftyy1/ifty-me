@@ -8,11 +8,11 @@ const FALLBACKS: Record<string, string> = {
   stack:
     'AI: Azure AI Foundry, Google AI Studio, OpenRouter, Vercel AI SDK, PyTorch, pgvector RAG. Web: Next.js, React, TypeScript, Django, PostgreSQL, Drizzle ORM. Billing: Stripe & Airwallex.',
   shipped:
-    'Shipped Teachn.io (500+ organic users, HKD 230K+ raised), Hire-a-Mind at Inument, white-label B2B agentic AI systems (+45% engagement, 95% fewer errors), plus CMPA-Net, Track Easy, Project U & Aus Rice Yield on GitHub.',
+    'Co-founded Teachn.io (500+ organic students, HKD 230K+ funded), own Hire-a-Mind at Inument (+90% UX satisfaction, -70% delivery time), and previously rebuilt Naiyani into a multi-model agentic product (+45% engagement, -95% data errors). Also built Track Easy & Project U for fun, plus CMPA-Net & Aus Rice Yield ML experiments.',
   agent:
-    'Built specialist multi-agent hierarchies with persistent student memory on Teachn.io, and multi-model tool-calling + RAG assistants in production.',
+    'Built specialist multi-agent hierarchies with persistent student memory on Teachn.io, and multi-model tool-calling + RAG assistants in production at Naiyani.',
   roles:
-    'Open to remote AI Product Manager, AI Product Engineer, and Product Engineer roles, plus select freelance 0 → 1 AI builds. Based in Dhaka (UTC+6).',
+    'Open to remote AI Product Manager, AI Product Engineer, and Product Engineer roles, plus select 0 → 1 AI product builds.',
 };
 
 function getFallback(q: string): string {

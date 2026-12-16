@@ -1,31 +1,30 @@
 import React, { useEffect } from 'react';
 import { ArrowUpRight, Github, X } from 'lucide-react';
-import type { PortfolioProject } from '../data/portfolio';
-import { ProjectArtwork } from './ProjectArtwork';
+import type { PortfolioWorkItem } from '../data/portfolio';
 
 interface ProjectDrawerProps {
-  project: PortfolioProject | null;
+  item: PortfolioWorkItem | null;
   onClose: () => void;
 }
 
-export const ProjectDrawer: React.FC<ProjectDrawerProps> = ({ project, onClose }) => {
+export const ProjectDrawer: React.FC<ProjectDrawerProps> = ({ item, onClose }) => {
   useEffect(() => {
-    if (!project) return;
+    if (!item) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [project, onClose]);
+  }, [item, onClose]);
 
-  if (!project) return null;
+  if (!item) return null;
 
   return (
     <div
       className="modal-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label={`${project.name} details`}
+      aria-label={`${item.name} details`}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -34,26 +33,33 @@ export const ProjectDrawer: React.FC<ProjectDrawerProps> = ({ project, onClose }
         <div className="drawer-head">
           <div>
             <span className="drawer-kicker">
-              {project.role} · {project.year}
+              {item.badge} · {item.year}
             </span>
-            <h2>{project.name}</h2>
+            <h2>{item.name}</h2>
+            <p className="drawer-role">{item.role}</p>
           </div>
-          <button type="button" className="drawer-close" aria-label="Close project" onClick={onClose}>
+          <button type="button" className="drawer-close" aria-label="Close details" onClick={onClose}>
             <X size={18} />
           </button>
         </div>
 
-        <div className="drawer-media">
-          <div style={{ borderRadius: 8, overflow: 'hidden' }}>
-            <ProjectArtwork type={project.visualType} />
+        <div className="drawer-summary-banner">
+          <p className="drawer-tagline">{item.tagline}</p>
+          <div className="drawer-metrics">
+            {item.metrics.map((m) => (
+              <div key={m.label} className="drawer-metric">
+                <strong>{m.value}</strong>
+                <span>{m.label}</span>
+              </div>
+            ))}
           </div>
         </div>
 
         <div className="drawer-body">
-          {project.githubUrl && (
+          {item.githubUrl && (
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
               <a
-                href={project.githubUrl}
+                href={item.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-sharp"
@@ -69,18 +75,18 @@ export const ProjectDrawer: React.FC<ProjectDrawerProps> = ({ project, onClose }
 
           <div className="drawer-block">
             <h3>The Challenge</h3>
-            <p>{project.challenge}</p>
+            <p>{item.challenge}</p>
           </div>
 
           <div className="drawer-block">
             <h3>What Was Built</h3>
-            <p>{project.solution}</p>
+            <p>{item.solution}</p>
           </div>
 
           <div className="drawer-block">
             <h3>Key Outcomes</h3>
             <ul>
-              {project.highlights.map((h, i) => (
+              {item.highlights.map((h, i) => (
                 <li key={i}>{h}</li>
               ))}
             </ul>
@@ -89,7 +95,7 @@ export const ProjectDrawer: React.FC<ProjectDrawerProps> = ({ project, onClose }
           <div className="drawer-block">
             <h3>Stack</h3>
             <div className="drawer-stack">
-              {project.stack.map((tech) => (
+              {item.stack.map((tech) => (
                 <span key={tech} className="drawer-tag">
                   {tech}
                 </span>
