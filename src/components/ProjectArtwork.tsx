@@ -13,12 +13,36 @@ export const ProjectArtwork: React.FC<{ type: ProjectVisualType }> = ({ type }) 
     case 'teachn':
       return (
         <div className="art-teachn">
-          <img
-            src="work/teachn-learn.webp"
-            alt="Teachn.io interactive IB Mathematics lesson"
-            loading="eager"
-            decoding="async"
-          />
+          <div className="teachn-top">
+            <span>TEACHN.IO · IB / IGCSE / A LEVELS</span>
+            <span>0 → 1 · 500+ STUDENTS</span>
+          </div>
+          <div className="teachn-center">
+            <div>
+              <div className="teachn-headline">
+                Socratic AI <em>&amp;</em> human mastery.
+              </div>
+              <p style={{ margin: '12px 0 0', fontSize: 13.5, lineHeight: 1.5, color: '#45544f', maxWidth: 320 }}>
+                Multi-agent tutor with persistent student memory, official mark-scheme grading, and two-click human escalation.
+              </p>
+            </div>
+            <div className="teachn-ring-box">
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: '#ecd296', letterSpacing: '0.1em' }}>
+                NIO AGENT · MASTERY
+              </div>
+              <div style={{ fontSize: 38, fontWeight: 400, letterSpacing: '-0.04em', lineHeight: 1 }}>
+                40<span style={{ fontSize: 20, color: '#ecd296' }}>%</span>
+              </div>
+              <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.75)', lineHeight: 1.4 }}>
+                Organic visitor-to-signup · HKD 230K+ raised
+              </div>
+            </div>
+          </div>
+          <div className="teachn-bottom">
+            <span className="teachn-pill">PERSISTENT MEMORY</span>
+            <span className="teachn-pill">FRUSTRATION DETECTION</span>
+            <span className="teachn-pill">ZERO AD SPEND</span>
+          </div>
         </div>
       );
 
@@ -34,53 +58,46 @@ export const ProjectArtwork: React.FC<{ type: ProjectVisualType }> = ({ type }) 
           <svg className="cmpa-wave" viewBox="0 0 320 44" fill="none">
             <path
               d="M0 24 Q18 6, 36 22 T72 20 T108 26 T144 10 T180 28 T216 14 T252 24 T288 18 T320 22"
-              stroke="#7DD3FC"
+              stroke="#ECD296"
               strokeWidth="1.6"
             />
             <path
               d="M0 28 Q22 38, 44 22 T88 26 T132 14 T176 30 T220 20 T264 32 T320 24"
-              stroke="rgba(255,255,255,0.38)"
+              stroke="rgba(255,255,255,0.4)"
               strokeWidth="1.1"
             />
           </svg>
         </div>
       );
 
-    case 'spotter':
+    case 'hireamind':
       return (
-        <div className="art-spotter">
-          <div className="spotter-grid" />
-          <div className="spotter-hud">
-            <span className="spotter-badge">MAPLIBRE GL · 0–48H CORRIDOR</span>
-            <span>OSRM + OPEN-METEO</span>
+        <div className="art-hireamind">
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 10, color: '#ecd296', letterSpacing: '0.1em' }}>
+            <span>INUMENT · B2B AI HIRING</span>
+            <span>4 ENGINEERS + QA</span>
           </div>
-          <svg className="spotter-svg" viewBox="0 0 420 150" fill="none">
-            <path
-              d="M20 122 C95 110, 145 32, 228 46 C300 58, 342 26, 400 34"
-              stroke="rgba(125,211,252,0.28)"
-              strokeWidth="14"
-              strokeLinecap="round"
-            />
-            <path
-              d="M20 122 C95 110, 145 32, 228 46 C300 58, 342 26, 400 34"
-              stroke="#38BDF8"
-              strokeWidth="3"
-              strokeLinecap="round"
-            />
-            <path
-              d="M20 122 C110 130, 190 98, 274 92 C336 86, 366 54, 400 34"
-              stroke="rgba(255,255,255,0.45)"
-              strokeWidth="1.8"
-              strokeDasharray="6 6"
-            />
-            <circle cx="20" cy="122" r="6" fill="#FFFFFF" />
-            <circle cx="158" cy="54" r="5" fill="#38BDF8" />
-            <circle cx="268" cy="52" r="5" fill="#7DD3FC" />
-            <circle cx="400" cy="34" r="6" fill="#38BDF8" />
-          </svg>
-          <div className="spotter-hud">
-            <span>ROUTE A · SAFEST ETA 14H 20M</span>
-            <span>WIND RISK: LOW · 60FPS</span>
+          <div>
+            <div style={{ fontSize: 28, fontWeight: 400, letterSpacing: '-0.035em', lineHeight: 1.12 }}>
+              Hire-a-Mind
+            </div>
+            <div style={{ fontSize: 13.5, color: 'rgba(255,255,255,0.68)', marginTop: 6 }}>
+              Owned end to end from specs &amp; prototypes to production launch.
+            </div>
+          </div>
+          <div className="hire-steps">
+            <div className="hire-step">
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: '#ecd296' }}>01</div>
+              <div style={{ fontSize: 13, marginTop: 4 }}>Discovery &amp; PRDs</div>
+            </div>
+            <div className="hire-step active">
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: '#ecd296' }}>02</div>
+              <div style={{ fontSize: 13, marginTop: 4 }}>AI Evaluation</div>
+            </div>
+            <div className="hire-step">
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: '#ecd296' }}>03</div>
+              <div style={{ fontSize: 13, marginTop: 4 }}>UAT &amp; Launch</div>
+            </div>
           </div>
         </div>
       );
@@ -89,14 +106,14 @@ export const ProjectArtwork: React.FC<{ type: ProjectVisualType }> = ({ type }) 
       return (
         <div className="art-trackeasy">
           <div className="mock-window">
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 10, color: '#93c5fd' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 10, color: '#ecd296' }}>
               <span>TRACK EASY · AI LEDGER</span>
               <span>NET MARGIN +28.4%</span>
             </div>
             <div>
               <div style={{ fontSize: 28, fontWeight: 500, letterSpacing: '-0.04em' }}>৳ 4,82,900</div>
               <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.62)', marginTop: 2 }}>
-                Monthly e-commerce revenue · 312 orders synced
+                Monthly SME revenue · 312 orders synced with AI analytics
               </div>
             </div>
             <div className="mock-bars">
@@ -115,23 +132,27 @@ export const ProjectArtwork: React.FC<{ type: ProjectVisualType }> = ({ type }) 
             <div className="phone-notch" />
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <strong style={{ fontSize: 14, letterSpacing: '-0.02em' }}>Project U</strong>
-              <span style={{ fontSize: 10, fontFamily: 'var(--font-mono)', color: '#0d43c4' }}>VERIFIED .EDU</span>
+              <span style={{ fontSize: 10, fontFamily: 'var(--font-mono)', color: '#a81c2e' }}>VERIFIED .EDU</span>
             </div>
             <div className="phone-card dark">
-              <div style={{ fontSize: 10, opacity: 0.78, fontFamily: 'var(--font-mono)' }}>CAMPUS FEED</div>
-              <div style={{ fontSize: 14, fontWeight: 500, marginTop: 4 }}>Trusted student-only marketplace</div>
+              <div style={{ fontSize: 10, opacity: 0.78, fontFamily: 'var(--font-mono)', color: '#ecd296' }}>
+                CAMPUS FEED
+              </div>
+              <div style={{ fontSize: 14, fontWeight: 500, marginTop: 4 }}>
+                Trusted student-only marketplace
+              </div>
             </div>
             <div className="phone-card">
               <strong>Dorm &amp; Roommates</strong>
-              <div style={{ fontSize: 11, color: '#55637d', marginTop: 2 }}>Verified campus housing near BRACU &amp; DU</div>
+              <div style={{ fontSize: 11, color: '#586562', marginTop: 2 }}>Verified campus housing &amp; shares</div>
             </div>
             <div className="phone-card">
               <strong>Homemade Food &amp; Gear</strong>
-              <div style={{ fontSize: 11, color: '#55637d', marginTop: 2 }}>Peer textbooks, laptops &amp; tiffin orders</div>
+              <div style={{ fontSize: 11, color: '#586562', marginTop: 2 }}>Peer textbooks, laptops &amp; meals</div>
             </div>
             <div className="phone-card">
               <strong>Student Openings</strong>
-              <div style={{ fontSize: 11, color: '#55637d', marginTop: 2 }}>TAships, internships &amp; campus gigs</div>
+              <div style={{ fontSize: 11, color: '#586562', marginTop: 2 }}>TAships, internships &amp; campus gigs</div>
             </div>
           </div>
         </div>
@@ -140,7 +161,7 @@ export const ProjectArtwork: React.FC<{ type: ProjectVisualType }> = ({ type }) 
     case 'rice':
       return (
         <div className="art-rice">
-          <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 10, color: '#7dd3fc' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 10, color: '#ecd296' }}>
             <span>SATELLITE NDVI · EVI · GPP</span>
             <span>1,600 DISTRICT-YEARS</span>
           </div>
@@ -150,43 +171,18 @@ export const ProjectArtwork: React.FC<{ type: ProjectVisualType }> = ({ type }) 
                 key={i}
                 className="rice-cell"
                 style={{
-                  background: `rgba(56, 189, 248, ${(0.12 + v * 0.78).toFixed(2)})`,
-                  border: '1px solid rgba(186, 230, 253, 0.14)',
+                  background:
+                    v > 0.75
+                      ? `rgba(236, 210, 150, ${(0.35 + v * 0.55).toFixed(2)})`
+                      : `rgba(38, 128, 98, ${(0.18 + v * 0.75).toFixed(2)})`,
+                  border: '1px solid rgba(236, 210, 150, 0.14)',
                 }}
               />
             ))}
           </div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 10.5, color: 'rgba(224,242,254,0.78)' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 10.5, color: 'rgba(244,239,228,0.8)' }}>
             <span>AUS SEASON MULTI-OUTPUT</span>
             <span>XGBOOST ENSEMBLE</span>
-          </div>
-        </div>
-      );
-
-    case 'leftover':
-      return (
-        <div className="art-leftover">
-          <div className="studio-screen">
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 10.5, color: '#7dd3fc' }}>
-              <span>INUMENT · HIRE-A-MIND</span>
-              <span>LEFTOVER.TECH</span>
-            </div>
-            <div>
-              <div style={{ fontSize: 28, fontWeight: 400, letterSpacing: '-0.035em', lineHeight: 1.12 }}>
-                End-to-end B2B AI hiring &amp; studio web products.
-              </div>
-              <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.62)', marginTop: 10 }}>
-                Owned from specs &amp; prototypes through production launch with 4 engineers &amp; QA.
-              </div>
-            </div>
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', fontFamily: 'var(--font-mono)', fontSize: 10 }}>
-              <span style={{ padding: '5px 9px', borderRadius: 4, background: 'rgba(56,189,248,0.16)', color: '#bae6fd' }}>
-                PRODUCT LEADERSHIP
-              </span>
-              <span style={{ padding: '5px 9px', borderRadius: 4, background: 'rgba(255,255,255,0.08)', color: '#fff' }}>
-                NEXT.JS + CLOUDFLARE
-              </span>
-            </div>
           </div>
         </div>
       );

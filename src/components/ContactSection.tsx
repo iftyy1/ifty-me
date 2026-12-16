@@ -8,9 +8,9 @@ const FALLBACKS: Record<string, string> = {
   stack:
     'AI: Azure AI Foundry, Google AI Studio, OpenRouter, Vercel AI SDK, PyTorch, pgvector RAG. Web: Next.js, React, TypeScript, Django, PostgreSQL, Drizzle ORM. Billing: Stripe & Airwallex.',
   shipped:
-    'Shipped Teachn.io (500+ organic users, HKD 230K+ raised), Naiyani agentic rebuild (+45% engagement, 95% fewer data errors), Hire-a-Mind at Inument, plus CMPA-Net, Spotter, Track Easy & Project U on GitHub.',
+    'Shipped Teachn.io (500+ organic users, HKD 230K+ raised), Hire-a-Mind at Inument, white-label B2B agentic AI systems (+45% engagement, 95% fewer errors), plus CMPA-Net, Track Easy, Project U & Aus Rice Yield on GitHub.',
   agent:
-    'Built specialist multi-agent hierarchies with persistent student memory on Teachn.io, and multi-model tool-calling + RAG assistants on Naiyani.',
+    'Built specialist multi-agent hierarchies with persistent student memory on Teachn.io, and multi-model tool-calling + RAG assistants in production.',
   roles:
     'Open to remote AI Product Manager, AI Product Engineer, and Product Engineer roles, plus select freelance 0 → 1 AI builds. Based in Dhaka (UTC+6).',
 };
@@ -26,12 +26,10 @@ function getFallback(q: string): string {
 export const ContactSection: React.FC = () => {
   const [mode, setMode] = useState<'agent' | 'enquiry'>('enquiry');
 
-  // Direct enquiry state
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
 
-  // Live AI Agent state
   const [prompt, setPrompt] = useState('');
   const [asked, setAsked] = useState('What have you shipped?');
   const [reply, setReply] = useState(FALLBACKS.shipped);
@@ -90,7 +88,7 @@ export const ContactSection: React.FC = () => {
       <div data-reveal>
         <p className="contact-kicker">Where it starts</p>
         <h2 className="contact-headline">
-          Building something <span className="text-ocean-grad">people can&apos;t ignore? So am I.</span>
+          Building something <span className="text-winter-grad">people can&apos;t ignore? So am I.</span>
         </h2>
 
         <div className="contact-links">

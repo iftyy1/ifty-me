@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { ArrowUpRight, Github, X } from 'lucide-react';
 import type { PortfolioProject } from '../data/portfolio';
 import { ProjectArtwork } from './ProjectArtwork';
@@ -9,12 +9,6 @@ interface ProjectDrawerProps {
 }
 
 export const ProjectDrawer: React.FC<ProjectDrawerProps> = ({ project, onClose }) => {
-  const [slideIdx, setSlideIdx] = useState(0);
-
-  useEffect(() => {
-    setSlideIdx(0);
-  }, [project?.id]);
-
   useEffect(() => {
     if (!project) return;
     const onKey = (e: KeyboardEvent) => {
@@ -50,32 +44,9 @@ export const ProjectDrawer: React.FC<ProjectDrawerProps> = ({ project, onClose }
         </div>
 
         <div className="drawer-media">
-          {project.slides && project.slides.length > 0 ? (
-            <>
-              <div className="drawer-slide-stage">
-                <img src={project.slides[slideIdx].src} alt={project.slides[slideIdx].alt} />
-              </div>
-              <div className="drawer-slide-tabs">
-                {project.slides.map((s, idx) => (
-                  <button
-                    key={s.label}
-                    type="button"
-                    className={`drawer-slide-tab ${idx === slideIdx ? 'active' : ''}`}
-                    onClick={() => setSlideIdx(idx)}
-                  >
-                    {s.label}
-                  </button>
-                ))}
-              </div>
-              <p style={{ margin: '10px 0 0', fontSize: 13.5, color: 'var(--ink-muted)' }}>
-                {project.slides[slideIdx].caption}
-              </p>
-            </>
-          ) : (
-            <div style={{ borderRadius: 8, overflow: 'hidden' }}>
-              <ProjectArtwork type={project.visualType} />
-            </div>
-          )}
+          <div style={{ borderRadius: 8, overflow: 'hidden' }}>
+            <ProjectArtwork type={project.visualType} />
+          </div>
         </div>
 
         <div className="drawer-body">

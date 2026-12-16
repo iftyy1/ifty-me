@@ -1,18 +1,10 @@
-export interface TourSlide {
-  label: string;
-  src: string;
-  alt: string;
-  caption: string;
-}
-
 export type ProjectVisualType =
   | 'teachn'
+  | 'hireamind'
   | 'cmpa'
-  | 'spotter'
   | 'trackeasy'
   | 'projectu'
-  | 'rice'
-  | 'leftover';
+  | 'rice';
 
 export interface PortfolioProject {
   id: string;
@@ -24,8 +16,6 @@ export interface PortfolioProject {
   visualType: ProjectVisualType;
   layout: 'wide' | 'tall' | 'medium';
   githubUrl?: string;
-  liveUrl?: string;
-  slides?: TourSlide[];
   challenge: string;
   solution: string;
   highlights: string[];
@@ -37,45 +27,20 @@ export const PROJECTS: PortfolioProject[] = [
     id: 'teachn',
     name: 'Teachn.io',
     category: 'Hybrid AI Tutor',
-    shortDesc: 'Hybrid human and AI tutor for IB, IGCSE & A Levels. 500+ organic users, HKD 230K+ raised.',
+    shortDesc:
+      'Hybrid human & AI tutor built 0 → 1 for IB, IGCSE & A Levels. 500+ organic users, HKD 230K+ raised.',
     role: 'Product & Growth Engineer',
     year: '2024 – Present',
     visualType: 'teachn',
     layout: 'wide',
-    slides: [
-      {
-        label: 'Learn',
-        src: 'work/teachn-learn.webp',
-        alt: 'Teachn.io lesson with worked examples',
-        caption: 'Bite-size lessons with worked examples mapped to IB, IGCSE & A Level syllabuses.',
-      },
-      {
-        label: 'Practice',
-        src: 'work/teachn-practice.webp',
-        alt: 'Teachn.io practice question marked against mark scheme',
-        caption: 'Past-paper questions marked instantly against official mark schemes.',
-      },
-      {
-        label: 'Ask Nio',
-        src: 'work/teachn-ask.webp',
-        alt: 'Nio AI tutor explaining lost marks',
-        caption: 'Nio, the multi-agent AI tutor, explains exactly where marks were lost and what to try next.',
-      },
-      {
-        label: 'Book a tutor',
-        src: 'work/teachn-tutor.webp',
-        alt: 'Teachn.io tutor booking dialog',
-        caption: 'When AI is not enough, students book a human tutor in two clicks.',
-      },
-    ],
     challenge:
-      'Generic chatbots hallucinate exam grading and fail to catch when a student is genuinely stuck. IB, IGCSE, and A Level students needed syllabus-accurate marking paired with human escalation.',
+      'Generic chatbots hallucinate exam grading and miss when a student is quietly losing confidence. IB, IGCSE, and A Level students needed syllabus-exact mark-scheme grading paired with effortless escalation to human tutors.',
     solution:
-      'Built 0 → 1 as a specialist multi-agent tutor with persistent student memory, mastery verification, frustration detection, and two-click human tutor booking with Airwallex payouts.',
+      'Architected a specialist multi-agent tutor ("Nio") with persistent student mastery memory, mark-scheme verification, frustration detection, and two-click human tutor booking backed by Airwallex payouts.',
     highlights: [
-      'Grew to 500+ active users with zero paid ad spend and 40% visitor-to-signup conversion.',
-      'Raised HKD 230,000+ across Cyberport, HKSTP, and PiCentre.',
-      'Supports 100+ concurrent learners with GDPR, FERPA, and COPPA readiness.',
+      'Grew organically to 500+ active students with zero paid ad spend and 40% visitor-to-signup.',
+      'Secured HKD 230,000+ in funding from Cyberport, HKSTP, and PiCentre.',
+      'Handles 100+ concurrent learners with GDPR, FERPA, and COPPA compliance readiness.',
     ],
     stack: ['Next.js', 'Django', 'PostgreSQL', 'pgvector', 'Multi-Agent LLMs', 'Airwallex'],
   },
@@ -83,62 +48,64 @@ export const PROJECTS: PortfolioProject[] = [
     id: 'cmpa-net',
     name: 'CMPA-Net',
     category: 'Multimodal AI Research',
-    shortDesc: 'Cross-modal neural network for gaze-free product attention localization from EEG & mouse dynamics.',
+    shortDesc:
+      'Cross-modal neural network for gaze-free product attention localization from EEG & mouse dynamics.',
     role: 'ML Researcher & Author',
     year: '2026',
     visualType: 'cmpa',
     layout: 'tall',
     githubUrl: 'https://github.com/iftyy1/CMPI-Net',
     challenge:
-      'Eye-tracking hardware is expensive and invasive for real-world neuromarketing studies, yet estimating which product captures attention across a 24-item shelf requires fine-grained signals.',
+      'Eye-tracking rigs are expensive and intrusive for real-world neuromarketing, yet estimating concurrent visual attention across a 24-product shelf demands fine-grained multimodal signals.',
     solution:
-      'Designed CMPA-Net (AttentionCMPINet): a cross-modal architecture fusing EEG bands, cursor kinematics, and prediction-time layout context—using eye tracking strictly for supervision labels, never as a test-time input.',
+      'Designed CMPA-Net (AttentionCMPINet): a cross-modal architecture fusing EEG bands, cursor kinematics, and prediction-time shelf context—using eye tracking strictly for supervision labels, never as a test-time predictor.',
     highlights: [
-      'Ranks concurrent attention across 24 products completely gaze-free at inference time.',
+      'Localizes concurrent attention across 24 products completely gaze-free at inference.',
       'Validated across five-seed comparative studies and strict 16-field context protocols.',
-      'Full reproducible training, evaluation, and submission analysis pipeline on GitHub.',
+      'Full reproducible model code, evaluation protocols, and submission report on GitHub.',
     ],
     stack: ['PyTorch', 'Python', 'EEG Signal Processing', 'Multimodal Fusion', 'Mouse Dynamics'],
   },
   {
-    id: 'spotter',
-    name: 'Spotter',
-    category: 'Geospatial Weather Routing',
-    shortDesc: 'Weather-aware highway truck routing with MapLibre GL JS and 60fps 0–48h corridor heatmaps.',
-    role: 'Full-Stack Engineer',
-    year: '2026',
-    visualType: 'spotter',
+    id: 'hire-a-mind',
+    name: 'Hire-a-Mind',
+    category: 'B2B AI Hiring · Inument',
+    shortDesc:
+      'End-to-end B2B AI hiring platform owned from discovery & specs through launch with 4 engineers and QA.',
+    role: 'Product & Innovation Specialist',
+    year: 'Aug 2026 – Present',
+    visualType: 'hireamind',
     layout: 'medium',
-    githubUrl: 'https://github.com/iftyy1/spotter-assessment',
     challenge:
-      'Standard navigation optimizes for distance alone—ignoring high-wind corridors, storm cells arriving right when a heavy-load truck reaches a mountain pass, and load-weight risk thresholds.',
+      'Hiring teams drown in unstructured resumes and noisy screening calls, while engineering teams need crystal-clear specs and fast prototyping loops to ship reliable AI evaluation workflows.',
     solution:
-      'Built a React + TypeScript + Django REST routing engine integrating OSRM alternatives, batched Open-Meteo hourly forecasts, ETA-synced geodesic checkpoint sampling (10/25/50 mi), and a GPU-accelerated MapLibre GL JS corridor heatmap.',
+      'Own Hire-a-Mind end to end at Inument—leading product discovery, PRDs, interactive prototypes, backlog execution, and UAT alongside 4 engineers and QA in Dhaka.',
     highlights: [
-      'Generates 3 distinct highway corridor alternatives in parallel with zero paid API keys.',
-      'Interpolates exact hourly weather at each truck checkpoint based on real ETA.',
-      'Dynamic risk & load-weight escalation rules rendered at 60fps on MapLibre GL JS.',
+      'Full-lifecycle product ownership from initial discovery to production release.',
+      'Designed structured AI candidate evaluation and screening pipelines with human-in-the-loop review.',
+      'Aligned cross-functional engineering and QA sprints for fast, predictable shipping.',
     ],
-    stack: ['React', 'TypeScript', 'Django REST', 'MapLibre GL JS', 'OSRM', 'Open-Meteo'],
+    stack: ['Product Discovery', 'PRDs & Prototyping', 'LLM Workflows', 'Jira / ClickUp', 'UAT'],
   },
   {
     id: 'track-easy',
     name: 'Track Easy',
     category: 'AI Accounting & Commerce',
-    shortDesc: 'SME accounting software with AI business analytics, monthly cost tracking & e-commerce order ops.',
+    shortDesc:
+      'SME accounting software with AI-powered business analytics, monthly cost tracking & e-commerce order ops.',
     role: 'Product Engineer',
     year: '2026',
     visualType: 'trackeasy',
     layout: 'wide',
     githubUrl: 'https://github.com/iftyy1/track_easy',
     challenge:
-      'Online sellers and small businesses juggle scattered spreadsheets for supplier expenses, cash-on-delivery orders, and monthly profit margins without real-time visibility.',
+      'Online sellers and small businesses rely on fragmented spreadsheets for supplier expenses, order tracking, and monthly profit margins without real-time visibility.',
     solution:
-      'Engineered an end-to-end Next.js + TypeScript + Drizzle ORM platform combining structured monthly expense ledgers, order lifecycle tracking, and AI-powered business analytics.',
+      'Engineered an end-to-end Next.js + TypeScript + Drizzle ORM platform combining structured monthly expense ledgers, e-commerce order lifecycle tracking, and AI-powered business analytics.',
     highlights: [
-      'Unified monthly cost ledgers with real-time order fulfillment & margin breakdowns.',
+      'Unified monthly cost ledgers with real-time order tracking and net margin visibility.',
       'AI-powered anomaly spotting and natural-language financial summaries for SME owners.',
-      'Type-safe full-stack schema built on Next.js App Router and Drizzle ORM.',
+      'Type-safe full-stack architecture on Next.js App Router and Drizzle ORM.',
     ],
     stack: ['Next.js', 'TypeScript', 'Drizzle ORM', 'AI Analytics', 'PostgreSQL'],
   },
@@ -146,19 +113,20 @@ export const PROJECTS: PortfolioProject[] = [
     id: 'project-u',
     name: 'Project U',
     category: 'Campus Marketplace',
-    shortDesc: 'Nationwide verified student-only platform for campus food, second-hand gear, dorms & openings.',
+    shortDesc:
+      'Nationwide verified student-only platform for campus food, second-hand gear, dorm sharing & openings.',
     role: 'Creator & Engineer',
     year: '2026',
     visualType: 'projectu',
     layout: 'tall',
     githubUrl: 'https://github.com/iftyy1/project-u',
     challenge:
-      'University students rely on fragmented Facebook groups and unverified chat threads to find dorm roommates, buy used textbooks, or order homemade campus meals.',
+      'University students rely on scattered social groups and unverified chat threads to find dorm roommates, trade textbooks, or order homemade campus meals.',
     solution:
       'Built a unified, verified student-only marketplace with structured listings for food, peer-to-peer second-hand trading, dorm sharing, and campus job openings.',
     highlights: [
-      'Designed mobile-first campus discovery flows tailored for high-trust student communities.',
-      'Multi-vertical listing architecture spanning food, housing, gear, and openings.',
+      'Mobile-first discovery experience built specifically for trusted student communities.',
+      'Multi-vertical marketplace covering food, housing, second-hand items, and openings.',
       'Built cleanly with Next.js, TypeScript, and Drizzle ORM.',
     ],
     stack: ['Next.js', 'TypeScript', 'Drizzle ORM', 'Marketplace UX', 'Tailwind CSS'],
@@ -167,51 +135,31 @@ export const PROJECTS: PortfolioProject[] = [
     id: 'rice-model',
     name: 'Aus Rice Yield',
     category: 'Remote Sensing ML',
-    shortDesc: 'Predicting district-level Aus rice yield across Bangladesh from satellite vegetation & climate data.',
+    shortDesc:
+      'Predicting district-level Aus rice yield across Bangladesh from satellite vegetation & climate data.',
     role: 'ML Engineer',
     year: '2026',
     visualType: 'rice',
-    layout: 'medium',
+    layout: 'wide',
     githubUrl: 'https://github.com/iftyy1/rice-production-model',
     challenge:
-      'Agricultural planning in Bangladesh depends on timely regional crop forecasts, yet ground surveys arrive late and miss micro-climate variability across districts.',
+      'Regional agricultural planning in Bangladesh needs timely crop yield forecasts, yet manual ground surveys arrive late and miss micro-climate swings across districts.',
     solution:
-      'Built a multi-output tree-ensemble pipeline (XGBoost & scikit-learn) trained on 1,600 district-year records fusing 9 satellite indices (NDVI, EVI, LAI, FPAR, GPP, SMI) with climate telemetry.',
+      'Built a multi-output tree-ensemble pipeline (XGBoost & scikit-learn) trained on 1,600 district-year observations fusing 9 satellite indices (NDVI, EVI, LAI, FPAR, GPP, SMI) with climate telemetry.',
     highlights: [
       'Simultaneously predicts yield per hectare (M.Ton/ha) and total district production.',
       'Fuses 18 remote-sensing vegetation and climate signals spanning 2000 onward.',
-      'Clean feature-importance diagnostics isolating moisture and radiation drivers.',
+      'Feature-importance diagnostics isolating soil moisture and radiation drivers.',
     ],
     stack: ['Python', 'XGBoost', 'scikit-learn', 'Remote Sensing', 'Jupyter'],
-  },
-  {
-    id: 'leftover-hire',
-    name: 'Hire-a-Mind & Leftover',
-    category: 'B2B AI & Web Studio',
-    shortDesc: 'End-to-end B2B AI hiring platform at Inument plus studio web engineering for leftover.tech.',
-    role: 'Product & Innovation Specialist',
-    year: '2026',
-    visualType: 'leftover',
-    layout: 'wide',
-    githubUrl: 'https://github.com/iftyy1/Leftover',
-    challenge:
-      'Shipping high-stakes B2B AI hiring workflows requires tight alignment between product specs, engineering velocity, QA rigor, and sharp brand storytelling.',
-    solution:
-      'Own Hire-a-Mind end-to-end at Inument across discovery, PRDs, prototypes, and production delivery with 4 engineers and QA—alongside crafting fast static web experiences like leftover.tech.',
-    highlights: [
-      'Direct product ownership from discovery through sprint execution and UAT with 4 engineers & QA.',
-      'Also architected agentic LLM systems, RAG chatbots (+45% engagement), and Stripe billing at Naiyani.',
-      'Shipped leftover.tech on Next.js App Router, Tailwind v4, and Cloudflare Pages.',
-    ],
-    stack: ['Product Strategy', 'Multi-Agent AI', 'Next.js', 'Tailwind v4', 'Cloudflare Pages'],
   },
 ];
 
 export const HERO_FEATURED = [
-  { id: 'teachn', name: 'Teachn.io', subtitle: 'Hybrid AI tutor', thumb: 'work/teachn-learn.webp' },
-  { id: 'cmpa-net', name: 'CMPA-Net', subtitle: 'Multimodal EEG AI', thumb: '' },
-  { id: 'spotter', name: 'Spotter', subtitle: 'Corridor weather routing', thumb: '' },
-  { id: 'track-easy', name: 'Track Easy', subtitle: 'AI SME accounting', thumb: '' },
+  { id: 'teachn', name: 'Teachn.io', subtitle: 'Hybrid AI tutor', code: 'TN' },
+  { id: 'cmpa-net', name: 'CMPA-Net', subtitle: 'Multimodal EEG AI', code: 'CM' },
+  { id: 'hire-a-mind', name: 'Hire-a-Mind', subtitle: 'B2B AI hiring', code: 'HM' },
+  { id: 'track-easy', name: 'Track Easy', subtitle: 'AI SME accounting', code: 'TE' },
 ];
 
 export const HIGHLIGHTS = [
@@ -223,9 +171,9 @@ export const HIGHLIGHTS = [
   },
   {
     quote:
-      '“Rebuilt an enterprise Amazon seller platform into a multi-model agentic product—lifting engagement 45% and cutting data errors by 95%.”',
-    meta: 'Naiyani · Toronto (Remote)',
-    detail: 'Azure AI Foundry, Google AI Studio, RAG, SP API, Keepa & Stripe billing',
+      '“Rebuilt a white-label B2B AI research platform into a multi-model agentic product—lifting engagement 45% and cutting data errors by 95%.”',
+    meta: 'White-Label B2B AI · Toronto (Remote)',
+    detail: 'Azure AI Foundry, Google AI Studio, RAG, tool calling & Stripe billing',
   },
   {
     quote:
@@ -235,7 +183,7 @@ export const HIGHLIGHTS = [
   },
   {
     quote:
-      '“Shipping research-grade ML and full-stack software in the open—from gaze-free EEG attention networks to real-time weather routing.”',
+      '“Shipping applied ML research and full-stack software in the open—from gaze-free EEG attention networks to satellite crop modeling.”',
     meta: 'GitHub · @iftyy1',
     detail: 'BSc Computer Science, BRAC University · GDPR, SOC 2, FERPA & COPPA ready',
   },
@@ -244,11 +192,11 @@ export const HIGHLIGHTS = [
 export const TEAMS_GRID = [
   { name: 'Inument', style: 'sans-bold' },
   { name: 'Teachn.io', style: 'serif-clean' },
-  { name: 'Naiyani', style: 'sans-tight' },
-  { name: 'Leftover', style: 'mono-bold' },
+  { name: 'Hire-a-Mind', style: 'sans-tight' },
+  { name: 'Naiyani · B2B', style: 'mono-bold' },
   { name: 'CMPA-Net', style: 'mono-clean' },
-  { name: 'Spotter', style: 'sans-upper' },
   { name: 'Track Easy', style: 'sans-clean' },
+  { name: 'Project U', style: 'sans-upper' },
   { name: 'Your product next', style: 'muted-cta' },
 ];
 
@@ -257,7 +205,7 @@ export const PILLARS = [
     id: 'product',
     label: 'Product',
     headline: 'Discovery to launch, one owner.',
-    desc: 'PRDs, interactive prototypes, sharp acceptance criteria engineers can act on, sprint rituals in Jira & ClickUp, and rigorous UAT.',
+    desc: 'PRDs, interactive prototypes, crisp acceptance criteria engineers can act on, backlogs in Jira & ClickUp, and rigorous UAT.',
     tags: ['0 → 1 Discovery', 'PRDs & Specs', 'Prototyping', 'Roadmaps & UAT'],
     metric: '80% faster delivery velocity',
   },
@@ -273,7 +221,7 @@ export const PILLARS = [
     id: 'platforms',
     label: 'Platforms',
     headline: 'Full-stack web & applied ML.',
-    desc: 'Production TypeScript, Next.js, React, Django, PostgreSQL, MapLibre GL, and PyTorch pipelines built cleanly from database schema to silky frontend motion.',
+    desc: 'Production TypeScript, Next.js, React, Django, PostgreSQL, Drizzle ORM, and PyTorch/XGBoost pipelines engineered cleanly end to end.',
     tags: ['Next.js & React', 'Django & Postgres', 'TypeScript', 'PyTorch & XGBoost'],
     metric: '100+ concurrent live users',
   },
@@ -290,7 +238,7 @@ export const PILLARS = [
 export const FAQS = [
   {
     q: 'What roles or collaborations are you open to right now?',
-    a: 'I am open to remote AI Product Manager, AI Product Engineer, and Product Engineer roles, as well as select freelance 0 → 1 AI product builds. I am based in Dhaka (UTC+6) and have nearly 3 years of remote experience across Toronto, Hong Kong, and Dhaka.',
+    a: 'I am open to remote AI Product Manager, AI Product Engineer, and Product Engineer roles, plus select freelance 0 → 1 AI product builds. I am based in Dhaka (UTC+6) with nearly 3 years of remote experience across Toronto, Hong Kong, and Dhaka.',
   },
   {
     q: 'What is your day-to-day AI and engineering stack?',

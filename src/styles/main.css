@@ -1,23 +1,25 @@
 /* ==========================================================================
-   IFTY.ME — Editorial Studio Portfolio (Vishal Jaiswal-inspired · Ocean Cobalt)
-   Sunlit Sea-Mist Paper (#EDF2F8) -> Bold Royal Cobalt (#0D43C4) -> Abyssal Navy (#09101F)
+   IFTY.ME — Editorial Winter Christmas Studio Portfolio (Vishal Jaiswal Style)
+   Frosted Snow Linen (#F2F4F7) -> Christmas Evergreen (#0F3E31) -> Winter Hearth (#111615)
    ========================================================================== */
 
 :root {
-  --paper: #edf2f8;
-  --paper-soft: #e3eaf3;
-  --paper-card: #f6f9fd;
-  --ink: #0d1526;
-  --ink-muted: #55637d;
-  --ink-faint: rgba(13, 21, 38, 0.12);
+  --snow: #f2f4f7;
+  --snow-soft: #e6ebf0;
+  --snow-card: #fafbfd;
+  --ink: #121918;
+  --ink-muted: #586562;
+  --ink-faint: rgba(18, 25, 24, 0.12);
 
-  --ocean-cobalt: #0d43c4;
-  --ocean-vivid: #1454e8;
-  --ocean-bright: #2563eb;
-  --ocean-cyan: #0ea5e9;
-  --ocean-sky: #7dd3fc;
-  --ocean-dark: #09101f;
-  --ocean-dark-card: #0f1930;
+  --pine: #0f3e31;
+  --pine-bright: #165946;
+  --pine-deep: #0b2c23;
+  --cranberry: #a81c2e;
+  --cranberry-soft: #d94657;
+  --gold: #d4aa5b;
+  --gold-light: #ecd296;
+  --frost: #d9ebff;
+  --hearth: #111615;
 
   --white: #ffffff;
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -34,7 +36,7 @@
 }
 
 html {
-  background: var(--paper);
+  background: var(--snow);
   color: var(--ink);
   font-family: var(--font-sans);
   -webkit-text-size-adjust: 100%;
@@ -48,7 +50,7 @@ html.lenis body {
 
 body {
   margin: 0;
-  background: var(--paper);
+  background: var(--snow);
   color: var(--ink);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -56,7 +58,7 @@ body {
 }
 
 ::selection {
-  background: var(--ocean-cobalt);
+  background: var(--pine);
   color: var(--white);
 }
 
@@ -76,14 +78,14 @@ svg {
 }
 
 /* ==========================================================================
-   Preloader (Fast, Minimal Editorial Curtain)
+   Editorial Winter Preloader
    ========================================================================== */
 
 #preloader {
   position: fixed;
   inset: 0;
   z-index: 999;
-  background: var(--ocean-dark);
+  background: var(--pine-deep);
   color: var(--white);
   display: grid;
   place-items: center;
@@ -105,7 +107,7 @@ svg {
 
 .preloader-rings circle {
   fill: none;
-  stroke: var(--ocean-sky);
+  stroke: var(--gold-light);
   stroke-linecap: round;
   transform-origin: center;
 }
@@ -114,7 +116,7 @@ svg {
   stroke-width: 1.8;
   stroke-dasharray: 290;
   stroke-dashoffset: 290;
-  opacity: 0.7;
+  opacity: 0.72;
 }
 
 .preloader-rings .ring-mid {
@@ -125,7 +127,7 @@ svg {
 }
 
 .preloader-rings .ring-core {
-  fill: var(--white);
+  fill: var(--gold-light);
   stroke: none;
   transform: scale(0);
 }
@@ -138,13 +140,13 @@ svg {
   font-size: 11px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.74);
 }
 
 .preloader-count {
   font-size: 22px;
   font-weight: 500;
-  color: var(--white);
+  color: var(--gold-light);
   min-width: 44px;
   text-align: right;
 }
@@ -169,14 +171,14 @@ svg {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--ocean-cobalt);
+  background: var(--cranberry);
 }
 
 .cursor-ring {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  border: 1.2px solid rgba(13, 67, 196, 0.45);
+  border: 1.2px solid rgba(15, 62, 49, 0.45);
   display: grid;
   place-items: center;
   transition: width 0.3s var(--ease-expo), height 0.3s var(--ease-expo),
@@ -184,7 +186,7 @@ svg {
 }
 
 .cursor-ring.on-dark {
-  border-color: rgba(255, 255, 255, 0.6);
+  border-color: rgba(236, 210, 150, 0.65);
 }
 
 .cursor-label {
@@ -207,8 +209,8 @@ svg {
 }
 
 .cursor-ring.on-dark.is-active {
-  background: var(--white);
-  border-color: var(--white);
+  background: var(--gold-light);
+  border-color: var(--gold-light);
 }
 
 .cursor-ring.on-dark.is-active .cursor-label {
@@ -247,20 +249,20 @@ svg {
   height: 54px;
   padding: 0 18px;
   border-radius: 10px;
-  background: rgba(244, 247, 252, 0.72);
-  border: 1px solid rgba(13, 21, 38, 0.09);
+  background: rgba(250, 251, 253, 0.76);
+  border: 1px solid rgba(18, 25, 24, 0.09);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  box-shadow: 0 10px 30px -12px rgba(13, 21, 38, 0.14);
+  box-shadow: 0 10px 30px -12px rgba(18, 25, 24, 0.14);
   color: var(--ink);
   transition: background 0.4s ease, border-color 0.4s ease, color 0.4s ease;
 }
 
-.pill-nav.on-cobalt {
-  background: rgba(9, 44, 138, 0.56);
-  border-color: rgba(255, 255, 255, 0.2);
+.pill-nav.on-pine {
+  background: rgba(11, 44, 35, 0.68);
+  border-color: rgba(236, 210, 150, 0.22);
   color: var(--white);
-  box-shadow: 0 12px 32px -12px rgba(4, 16, 56, 0.35);
+  box-shadow: 0 12px 32px -12px rgba(5, 22, 17, 0.4);
 }
 
 .pill-brand {
@@ -293,10 +295,10 @@ svg {
 }
 
 .pill-menu-btn:hover {
-  background: rgba(13, 21, 38, 0.06);
+  background: rgba(18, 25, 24, 0.06);
 }
 
-.pill-nav.on-cobalt .pill-menu-btn:hover {
+.pill-nav.on-pine .pill-menu-btn:hover {
   background: rgba(255, 255, 255, 0.12);
 }
 
@@ -328,10 +330,10 @@ svg {
   margin-top: 8px;
   padding: 16px;
   border-radius: 12px;
-  background: rgba(248, 250, 254, 0.96);
-  border: 1px solid rgba(13, 21, 38, 0.1);
+  background: rgba(250, 251, 253, 0.96);
+  border: 1px solid rgba(18, 25, 24, 0.1);
   backdrop-filter: blur(20px);
-  box-shadow: 0 24px 60px -18px rgba(13, 21, 38, 0.24);
+  box-shadow: 0 24px 60px -18px rgba(18, 25, 24, 0.22);
   color: var(--ink);
   display: flex;
   flex-direction: column;
@@ -357,8 +359,8 @@ svg {
 }
 
 .pill-drop-link:hover {
-  background: var(--paper-soft);
-  color: var(--ocean-cobalt);
+  background: var(--snow-soft);
+  color: var(--pine);
 }
 
 .pill-drop-meta {
@@ -385,11 +387,11 @@ svg {
 }
 
 .pill-drop-socials a:hover {
-  color: var(--ocean-cobalt);
+  color: var(--cranberry);
 }
 
 /* ==========================================================================
-   Signature Sharp Dark CTA Button (Vishal Style)
+   Sharp Dark CTA Button (Exact Vishal Signature)
    ========================================================================== */
 
 .btn-sharp {
@@ -410,7 +412,7 @@ svg {
 }
 
 .btn-sharp:hover {
-  background: var(--ocean-cobalt);
+  background: var(--pine);
 }
 
 .btn-sharp-icon {
@@ -426,7 +428,7 @@ svg {
 
 .btn-sharp:hover .btn-sharp-icon {
   transform: translate(1px, -1px);
-  color: var(--ocean-cobalt);
+  color: var(--cranberry);
 }
 
 .btn-sharp-full {
@@ -435,7 +437,7 @@ svg {
 }
 
 /* ==========================================================================
-   Hero Section — Sunlit Sea-Mist Canvas + Dappled Water Shadows + Three.js 3D
+   Sunlit Frosted Winter Hero + Dappled Window Shadows + Three.js Crystal 3D
    ========================================================================== */
 
 .hero {
@@ -446,10 +448,10 @@ svg {
   flex-direction: column;
   justify-content: space-between;
   padding: 120px clamp(24px, 5vw, 76px) 44px;
-  background: radial-gradient(circle at 75% 32%, #f7faff 0%, #edf2f8 52%, #e3ebf6 100%);
+  background: radial-gradient(circle at 72% 28%, #fcfdff 0%, #f2f4f7 52%, #e6ecf2 100%);
 }
 
-/* Dappled diagonal sunlit water-blind shadows (Vishal aesthetic in ocean light) */
+/* Crisp Winter Morning Window-Pane Shadows (Mirroring Vishal's Fall Blinds) */
 .hero-sunbeams {
   position: absolute;
   inset: -12%;
@@ -457,15 +459,15 @@ svg {
   pointer-events: none;
   background: repeating-linear-gradient(
     -34deg,
-    rgba(13, 67, 196, 0.045) 0px,
-    rgba(13, 67, 196, 0.045) 38px,
-    rgba(255, 255, 255, 0.38) 38px,
-    rgba(255, 255, 255, 0.38) 84px
+    rgba(15, 62, 49, 0.048) 0px,
+    rgba(15, 62, 49, 0.048) 38px,
+    rgba(255, 252, 245, 0.45) 38px,
+    rgba(255, 252, 245, 0.45) 84px
   );
   filter: blur(18px);
   mask-image: radial-gradient(ellipse 85% 80% at 32% 38%, #000 18%, transparent 86%);
   -webkit-mask-image: radial-gradient(ellipse 85% 80% at 32% 38%, #000 18%, transparent 86%);
-  opacity: 0.9;
+  opacity: 0.92;
 }
 
 .hero-3d-wrap {
@@ -499,9 +501,10 @@ svg {
   color: var(--ink);
 }
 
-.text-ocean-grad,
-.text-ocean-grad .split-word {
-  background: linear-gradient(108deg, #0d1526 0%, #0b3aa4 38%, #1d63ff 74%, #0ea5e9 100%);
+/* Editorial Winter Christmas Gradient: Evergreen Pine -> Cranberry Ruby -> Warm Hearth Gold */
+.text-winter-grad,
+.text-winter-grad .split-word {
+  background: linear-gradient(108deg, #144d3c 0%, #8f1d2c 48%, #b91c2e 78%, #b97d28 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -535,20 +538,20 @@ svg {
   color: var(--ink-muted);
   padding: 9px 14px;
   border-radius: 7px;
-  border: 1px solid rgba(13, 21, 38, 0.14);
-  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(18, 25, 24, 0.14);
+  background: rgba(255, 255, 255, 0.6);
   backdrop-filter: blur(8px);
   cursor: pointer;
   transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
 }
 
 .hero-ghost-link:hover {
-  border-color: var(--ocean-cobalt);
-  color: var(--ocean-cobalt);
+  border-color: var(--pine);
+  color: var(--pine);
   background: var(--white);
 }
 
-/* Bottom-Left Featured Project Preview Ticker (Exact Vishal Signature) */
+/* Bottom-Left Featured Project Preview Ticker */
 .hero-bottom {
   position: relative;
   z-index: 4;
@@ -581,33 +584,23 @@ svg {
 .hero-ticker-thumb {
   width: 104px;
   height: 76px;
-  border-radius: 4px;
+  border-radius: 5px;
   overflow: hidden;
-  background: var(--white);
-  border: 1px solid rgba(13, 21, 38, 0.08);
-  box-shadow: 0 12px 26px -14px rgba(13, 21, 38, 0.22);
+  background: linear-gradient(140deg, #0f3e31 0%, #155342 65%, #1d352e 100%);
+  border: 1px solid rgba(18, 25, 24, 0.08);
+  box-shadow: 0 12px 26px -14px rgba(15, 62, 49, 0.35);
   display: grid;
   place-items: center;
   flex: none;
+  position: relative;
 }
 
-.hero-ticker-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.hero-ticker-mini {
-  width: 100%;
-  height: 100%;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg, #09132b, #0d43c4);
-  color: var(--ocean-sky);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+.hero-ticker-monogram {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 28px;
+  color: var(--gold-light);
+  letter-spacing: -0.02em;
 }
 
 .hero-ticker-name {
@@ -632,7 +625,7 @@ svg {
 .ticker-seg {
   flex: 1;
   height: 2px;
-  background: rgba(13, 21, 38, 0.16);
+  background: rgba(18, 25, 24, 0.16);
   border-radius: 2px;
   overflow: hidden;
 }
@@ -640,7 +633,7 @@ svg {
 .ticker-seg-fill {
   height: 100%;
   width: 0%;
-  background: var(--ink);
+  background: var(--cranberry);
 }
 
 .ticker-seg.done .ticker-seg-fill {
@@ -665,7 +658,7 @@ svg {
 }
 
 /* ==========================================================================
-   Full-Bleed Color-Morphing Royal Cobalt Project Gallery (Vishal Style)
+   Full-Bleed Christmas Evergreen Asymmetric Project Gallery
    ========================================================================== */
 
 .projects-band {
@@ -673,11 +666,11 @@ svg {
   padding: 112px clamp(20px, 4vw, 60px) 164px;
   background: linear-gradient(
     180deg,
-    #edf2f8 0%,
-    #0d43c4 5.5%,
-    #0b3aa4 52%,
-    #114cd6 86%,
-    #edf2f8 100%
+    #f2f4f7 0%,
+    #0f3e31 5.5%,
+    #114738 48%,
+    #154e3d 84%,
+    #f2f4f7 100%
   );
   color: var(--white);
 }
@@ -697,7 +690,7 @@ svg {
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.68);
+  color: var(--gold-light);
   margin: 0 0 10px;
 }
 
@@ -716,13 +709,12 @@ svg {
   color: rgba(255, 255, 255, 0.72);
 }
 
-/* Asymmetric Editorial Staggered Gallery */
 .gallery-flow {
   max-width: 1360px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: clamp(72px, 8vw, 136px);
+  gap: clamp(72px, 8vw, 132px);
 }
 
 .gallery-row {
@@ -732,19 +724,15 @@ svg {
 }
 
 .gallery-row-1 {
-  grid-template-columns: 1.25fr 0.85fr;
+  grid-template-columns: 1.24fr 0.86fr;
 }
 
 .gallery-row-2 {
-  grid-template-columns: 0.82fr 1.18fr;
+  grid-template-columns: 0.86fr 1.18fr;
 }
 
 .gallery-row-3 {
-  grid-template-columns: 1.05fr 0.78fr 0.88fr;
-}
-
-.gallery-row-4 {
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 0.88fr 1.16fr;
 }
 
 .project-item {
@@ -765,16 +753,16 @@ svg {
 }
 
 .project-item.offset-mid {
-  margin-top: clamp(0px, 3.5vw, 56px);
+  margin-top: clamp(0px, 3.5vw, 52px);
 }
 
 .project-frame {
   position: relative;
   width: 100%;
   overflow: hidden;
-  border-radius: 3px;
-  background: #071330;
-  box-shadow: 0 30px 70px -28px rgba(3, 12, 42, 0.45);
+  border-radius: 4px;
+  background: #0a1714;
+  box-shadow: 0 30px 70px -28px rgba(4, 18, 14, 0.5);
 }
 
 .project-frame-inner {
@@ -784,7 +772,7 @@ svg {
 }
 
 .project-item:hover .project-frame-inner {
-  transform: scale(1.032);
+  transform: scale(1.03);
 }
 
 .project-meta {
@@ -813,7 +801,7 @@ svg {
   font-size: 10.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  opacity: 0.68;
+  color: var(--gold-light);
 }
 
 .project-desc {
@@ -821,44 +809,117 @@ svg {
   font-size: 14.5px;
   line-height: 1.48;
   color: rgba(255, 255, 255, 0.82);
-  max-width: 480px;
+  max-width: 490px;
 }
 
-/* Final gallery row blends seamlessly onto pale sea-mist paper */
-.gallery-row-4 .project-item {
+/* Final gallery row blends seamlessly back onto frosted snow linen */
+.gallery-row-3 .project-item:last-child {
   color: var(--ink);
 }
 
-.gallery-row-4 .project-desc {
+.gallery-row-3 .project-item:last-child .project-cat {
+  color: var(--cranberry);
+}
+
+.gallery-row-3 .project-item:last-child .project-desc {
   color: var(--ink-muted);
 }
 
 /* ==========================================================================
-   Bespoke Studio Artwork Frames for GitHub Projects (Zero Clutter, High Craft)
+   Bespoke High-Craft Editorial Project Visuals (ZERO Raw Screenshots)
    ========================================================================== */
 
+/* 1. Teachn.io: Bespoke Editorial Socratic Mastery Architectural Visual */
 .art-teachn {
   aspect-ratio: 16 / 10.5;
-  background: #f5f7fb;
-  padding: 22px;
+  background: linear-gradient(135deg, #f8f5ef 0%, #ede6da 100%);
+  padding: 28px;
+  position: relative;
   display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #121918;
+  overflow: hidden;
+}
+
+.art-teachn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -35deg,
+    rgba(15, 62, 49, 0.04) 0 20px,
+    transparent 20px 46px
+  );
+  pointer-events: none;
+}
+
+.teachn-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  background-image: linear-gradient(-30deg, rgba(13, 67, 196, 0.05) 0%, transparent 55%);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: #0f3e31;
 }
 
-.art-teachn img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 6px;
-  box-shadow: 0 22px 50px -18px rgba(13, 21, 38, 0.24);
+.teachn-center {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 20px;
+  align-items: center;
+  margin: auto 0;
 }
 
-/* CMPA-Net: Radar / Gaze-free EEG Attention Localization (Echoing Resolute Card) */
+.teachn-headline {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 3.2vw, 48px);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  color: #0f3e31;
+}
+
+.teachn-headline em {
+  color: #a81c2e;
+}
+
+.teachn-ring-box {
+  background: #0f3e31;
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 22px 44px -16px rgba(15, 62, 49, 0.42);
+}
+
+.teachn-bottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.teachn-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(15, 62, 49, 0.09);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: #0f3e31;
+}
+
+/* 2. CMPA-Net: Frosted Deep-Night EEG Attention Radar */
 .art-cmpa {
   aspect-ratio: 4 / 4.4;
-  background: radial-gradient(circle at 50% 48%, #102a63 0%, #071330 62%, #040a1a 100%);
+  background: radial-gradient(circle at 50% 48%, #163b30 0%, #0b1c17 62%, #060e0c 100%);
   position: relative;
   display: grid;
   place-items: center;
@@ -868,10 +929,10 @@ svg {
 .cmpa-ring {
   position: absolute;
   border-radius: 50%;
-  border: 1px dashed rgba(125, 211, 252, 0.38);
+  border: 1px dashed rgba(236, 210, 150, 0.36);
 }
 
-.cmpa-ring.r1 { width: 42%; aspect-ratio: 1; border-style: solid; border-color: rgba(255, 255, 255, 0.65); }
+.cmpa-ring.r1 { width: 42%; aspect-ratio: 1; border-style: solid; border-color: rgba(255, 255, 255, 0.7); }
 .cmpa-ring.r2 { width: 64%; aspect-ratio: 1; animation: slowSpin 38s linear infinite; }
 .cmpa-ring.r3 { width: 86%; aspect-ratio: 1; opacity: 0.45; animation: slowSpin 54s linear infinite reverse; }
 
@@ -883,9 +944,9 @@ svg {
   position: absolute;
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(15, 28, 60, 0.85);
-  border: 1px solid rgba(125, 211, 252, 0.32);
-  color: #e0f2fe;
+  background: rgba(11, 28, 23, 0.88);
+  border: 1px solid rgba(236, 210, 150, 0.34);
+  color: #f8f4ea;
   font-family: var(--font-mono);
   font-size: 10.5px;
   letter-spacing: 0.05em;
@@ -894,7 +955,7 @@ svg {
 
 .cmpa-pill.top { top: 18%; }
 .cmpa-pill.bottom { bottom: 18%; }
-.cmpa-pill.mid { background: rgba(14, 165, 233, 0.22); border-color: #7dd3fc; color: #ffffff; }
+.cmpa-pill.mid { background: rgba(168, 28, 46, 0.34); border-color: #ecd296; color: #ffffff; }
 
 .cmpa-wave {
   position: absolute;
@@ -902,58 +963,42 @@ svg {
   left: 24px;
   right: 24px;
   height: 44px;
-  opacity: 0.72;
+  opacity: 0.78;
 }
 
-/* Spotter: MapLibre GL Corridor Weather Routing Visual */
-.art-spotter {
+/* 3. Hire-a-Mind (Inument): Dark Hearth B2B AI Hiring Pipeline */
+.art-hireamind {
   aspect-ratio: 16 / 11;
-  background: linear-gradient(145deg, #061124 0%, #0b1f42 58%, #071632 100%);
-  position: relative;
-  padding: 24px;
+  background: linear-gradient(150deg, #121817 0%, #172722 58%, #0d1312 100%);
+  padding: 26px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  color: var(--white);
 }
 
-.spotter-grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(125, 211, 252, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(125, 211, 252, 0.07) 1px, transparent 1px);
-  background-size: 32px 32px;
+.hire-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
 }
 
-.spotter-hud {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  color: #bae6fd;
+.hire-step {
+  padding: 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(236, 210, 150, 0.16);
 }
 
-.spotter-badge {
-  padding: 5px 10px;
-  border-radius: 4px;
-  background: rgba(14, 165, 233, 0.2);
-  border: 1px solid rgba(125, 211, 252, 0.35);
+.hire-step.active {
+  background: rgba(168, 28, 46, 0.22);
+  border-color: rgba(236, 210, 150, 0.45);
 }
 
-.spotter-svg {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  height: 150px;
-}
-
-/* Track Easy: Sunlit Studio Browser Frame */
+/* 4. Track Easy: Sunlit Frost Browser Frame */
 .art-trackeasy {
   aspect-ratio: 16 / 10.5;
-  background: linear-gradient(135deg, #d7e2f2 0%, #c6d5eb 100%);
+  background: linear-gradient(135deg, #e5e9ee 0%, #d4dce4 100%);
   padding: 26px;
   position: relative;
   display: flex;
@@ -967,7 +1012,7 @@ svg {
   inset: 0;
   background: repeating-linear-gradient(
     -35deg,
-    rgba(13, 21, 38, 0.06) 0 18px,
+    rgba(18, 25, 24, 0.055) 0 18px,
     transparent 18px 42px
   );
   pointer-events: none;
@@ -979,33 +1024,33 @@ svg {
   width: 100%;
   height: 100%;
   border-radius: 8px;
-  background: #0b1224;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  padding: 18px 20px;
+  background: #101716;
+  border: 1px solid rgba(236, 210, 150, 0.18);
+  padding: 20px 22px;
   color: var(--white);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: 0 28px 56px -18px rgba(5, 16, 48, 0.55);
+  box-shadow: 0 28px 56px -18px rgba(8, 16, 14, 0.55);
 }
 
 .mock-bars {
   display: flex;
   align-items: flex-end;
   gap: 8px;
-  height: 74px;
+  height: 76px;
 }
 
 .mock-bars span {
   flex: 1;
   border-radius: 3px 3px 0 0;
-  background: linear-gradient(180deg, #38bdf8, #0d43c4);
+  background: linear-gradient(180deg, #ecd296, #165946);
 }
 
-/* Project U: Tall Sleek Phone Frame (Echoing Lazy Sister) */
+/* 5. Project U: Tall Sleek Winter-Ivory Mobile Frame */
 .art-projectu {
   aspect-ratio: 3 / 4.1;
-  background: #e3edf9;
+  background: #e7ece9;
   display: grid;
   place-items: center;
   padding: 24px;
@@ -1015,51 +1060,51 @@ svg {
   width: 78%;
   height: 92%;
   border-radius: 28px;
-  border: 5px solid #0d1526;
+  border: 5px solid #121918;
   background: #ffffff;
   padding: 16px 14px;
   display: flex;
   flex-direction: column;
   gap: 10px;
   color: var(--ink);
-  box-shadow: 0 24px 48px -18px rgba(13, 21, 38, 0.3);
+  box-shadow: 0 24px 48px -18px rgba(18, 25, 24, 0.28);
 }
 
 .phone-notch {
   width: 44px;
   height: 10px;
   border-radius: 99px;
-  background: #0d1526;
+  background: #121918;
   margin: 0 auto 4px;
 }
 
 .phone-card {
   padding: 10px 12px;
   border-radius: 10px;
-  background: #eef4fc;
+  background: #f2f4f3;
   font-size: 12px;
 }
 
 .phone-card.dark {
-  background: #0d43c4;
+  background: #0f3e31;
   color: #ffffff;
 }
 
-/* Aus Rice Model: Satellite NDVI Data Matrix */
+/* 6. Aus Rice Model: Boreal Night Satellite NDVI Heat-Matrix */
 .art-rice {
-  aspect-ratio: 4 / 3.2;
-  background: linear-gradient(155deg, #07192d 0%, #0b2c4a 55%, #081529 100%);
-  padding: 24px;
+  aspect-ratio: 16 / 10.5;
+  background: linear-gradient(155deg, #0d1f1a 0%, #13382d 55%, #091512 100%);
+  padding: 28px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  color: #e0f2fe;
+  color: #f4efe4;
 }
 
 .rice-cells {
   display: grid;
   grid-template-columns: repeat(8, 1fr);
-  gap: 6px;
+  gap: 7px;
 }
 
 .rice-cell {
@@ -1067,31 +1112,8 @@ svg {
   border-radius: 3px;
 }
 
-/* Hire-a-Mind & Leftover Studio Frame */
-.art-leftover {
-  aspect-ratio: 16 / 10.5;
-  background: linear-gradient(135deg, #dce6f4 0%, #cbd9ee 100%);
-  padding: 28px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.studio-screen {
-  width: 100%;
-  height: 100%;
-  border-radius: 6px;
-  background: #09101f;
-  color: var(--white);
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  box-shadow: 0 26px 54px -18px rgba(9, 16, 31, 0.5);
-}
-
 /* ==========================================================================
-   Highlights / Proof Carousel (Vishal 1/4 Counter + Square Arrow Buttons)
+   Impact Proof Carousel (Vishal 1/4 Counter + Square Arrows)
    ========================================================================== */
 
 .highlights-section {
@@ -1127,7 +1149,7 @@ svg {
 }
 
 .sq-btn:hover {
-  background: var(--ocean-cobalt);
+  background: var(--cranberry);
   transform: translateY(-1px);
 }
 
@@ -1143,7 +1165,7 @@ svg {
 .carousel-count {
   font-family: var(--font-mono);
   font-size: 13px;
-  color: var(--ocean-cobalt);
+  color: var(--cranberry);
 }
 
 .carousel-quote {
@@ -1175,7 +1197,7 @@ svg {
 }
 
 /* ==========================================================================
-   4x2 Hairline Brand & Shipped Grid (Exact Vishal Grid)
+   4x2 Hairline Teams & Shipped Grid
    ========================================================================== */
 
 .teams-section {
@@ -1220,21 +1242,21 @@ svg {
 }
 
 .team-cell:hover {
-  background: rgba(13, 67, 196, 0.045);
+  background: rgba(15, 62, 49, 0.045);
 }
 
 .team-cell.sans-bold { font-size: 22px; font-weight: 600; letter-spacing: -0.04em; }
 .team-cell.serif-clean { font-family: var(--font-serif); font-size: 30px; letter-spacing: -0.01em; }
 .team-cell.sans-tight { font-size: 23px; font-weight: 500; letter-spacing: -0.05em; }
-.team-cell.mono-bold { font-family: var(--font-mono); font-size: 16px; font-weight: 500; letter-spacing: -0.02em; }
+.team-cell.mono-bold { font-family: var(--font-mono); font-size: 15px; font-weight: 500; letter-spacing: -0.02em; }
 .team-cell.mono-clean { font-family: var(--font-mono); font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; }
 .team-cell.sans-upper { font-size: 18px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
 .team-cell.sans-clean { font-size: 21px; font-weight: 450; letter-spacing: -0.03em; }
 .team-cell.muted-cta { font-size: 14px; color: var(--ink-muted); cursor: pointer; }
-.team-cell.muted-cta:hover { color: var(--ocean-cobalt); }
+.team-cell.muted-cta:hover { color: var(--cranberry); }
 
 /* ==========================================================================
-   Dark Rounded Editorial Capabilities Block ("What I make, end to end")
+   Dark Winter Hearth Editorial Block ("What I make, end to end")
    ========================================================================== */
 
 .pillars-wrap {
@@ -1244,7 +1266,7 @@ svg {
 }
 
 .pillars-card {
-  background: var(--ocean-dark);
+  background: var(--hearth);
   color: var(--white);
   border-radius: 22px;
   padding: clamp(44px, 6vw, 88px) clamp(24px, 4.5vw, 68px);
@@ -1264,9 +1286,10 @@ svg {
 
 .pillars-heading .accent {
   display: block;
-  background: linear-gradient(95deg, #60a5fa 0%, #38bdf8 55%, #bae6fd 100%);
+  background: linear-gradient(95deg, #ecd296 0%, #d4aa5b 52%, #e06d78 100%);
   -webkit-background-clip: text;
   background-clip: text;
+  -webkit-text-fill-color: transparent;
   color: transparent;
 }
 
@@ -1302,8 +1325,8 @@ svg {
 .pillar-panel {
   border-radius: 14px;
   overflow: hidden;
-  background: linear-gradient(150deg, #102454 0%, #0b1736 55%, #070f24 100%);
-  border: 1px solid rgba(125, 211, 252, 0.16);
+  background: linear-gradient(150deg, #16332a 0%, #12211d 55%, #0d1312 100%);
+  border: 1px solid rgba(236, 210, 150, 0.18);
   padding: 32px;
   min-height: 360px;
   display: flex;
@@ -1316,7 +1339,7 @@ svg {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 80% 18%, rgba(56, 189, 248, 0.22), transparent 58%);
+  background: radial-gradient(circle at 82% 18%, rgba(212, 170, 91, 0.22), transparent 56%);
   pointer-events: none;
 }
 
@@ -1326,7 +1349,7 @@ svg {
   font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--ocean-sky);
+  color: var(--gold-light);
 }
 
 .pillar-panel h3 {
@@ -1343,7 +1366,7 @@ svg {
   margin: 0;
   font-size: 15.5px;
   line-height: 1.58;
-  color: rgba(226, 236, 255, 0.78);
+  color: rgba(242, 244, 243, 0.78);
 }
 
 .pillar-tags {
@@ -1358,13 +1381,13 @@ svg {
   padding: 6px 12px;
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(125, 211, 252, 0.2);
+  border: 1px solid rgba(236, 210, 150, 0.22);
   font-size: 12.5px;
-  color: #e0f2fe;
+  color: #f8f2e4;
 }
 
 /* ==========================================================================
-   Clean Hairline FAQ Accordion (Vishal Style)
+   Clean Hairline FAQ Accordion
    ========================================================================== */
 
 .faq-section {
@@ -1412,7 +1435,7 @@ svg {
   width: 30px;
   height: 30px;
   border-radius: 6px;
-  background: var(--paper-soft);
+  background: var(--snow-soft);
   color: var(--ink);
   display: grid;
   place-items: center;
@@ -1422,7 +1445,7 @@ svg {
 
 .faq-item.open .faq-chev {
   transform: rotate(90deg);
-  background: var(--ocean-cobalt);
+  background: var(--pine);
   color: var(--white);
 }
 
@@ -1448,7 +1471,7 @@ svg {
 }
 
 /* ==========================================================================
-   Split "Where it starts" Contact + Live AI Agent (Exact Vishal Footer Rhythm)
+   Split "Where it starts" Contact + Live AI Agent
    ========================================================================== */
 
 .contact-section {
@@ -1489,7 +1512,7 @@ svg {
   gap: 6px;
   padding: 9px 14px;
   border-radius: 7px;
-  background: var(--paper-soft);
+  background: var(--snow-soft);
   font-size: 13.5px;
   font-weight: 500;
   color: var(--ink);
@@ -1497,7 +1520,7 @@ svg {
 }
 
 .contact-chip:hover {
-  background: var(--ocean-cobalt);
+  background: var(--pine);
   color: var(--white);
 }
 
@@ -1536,7 +1559,7 @@ svg {
   width: 100%;
   border: 1px solid transparent;
   border-radius: 7px;
-  background: var(--paper-soft);
+  background: var(--snow-soft);
   padding: 15px 16px;
   font-family: inherit;
   font-size: 15px;
@@ -1547,7 +1570,7 @@ svg {
 
 .enquiry-input:focus,
 .enquiry-textarea:focus {
-  border-color: var(--ocean-cobalt);
+  border-color: var(--pine);
   background: var(--white);
 }
 
@@ -1556,10 +1579,9 @@ svg {
   resize: vertical;
 }
 
-/* Inline Live AI Agent Panel inside Contact */
 .agent-inline {
   border-radius: 10px;
-  background: var(--paper-card);
+  background: var(--snow-card);
   border: 1px solid var(--ink-faint);
   padding: 18px;
   display: flex;
@@ -1576,23 +1598,23 @@ svg {
 .agent-quick-btn {
   padding: 6px 11px;
   border-radius: 6px;
-  border: 1px solid rgba(13, 67, 196, 0.2);
+  border: 1px solid rgba(15, 62, 49, 0.22);
   background: var(--white);
   font-size: 12.5px;
-  color: var(--ocean-cobalt);
+  color: var(--pine);
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease;
 }
 
 .agent-quick-btn:hover {
-  background: var(--ocean-cobalt);
+  background: var(--pine);
   color: var(--white);
 }
 
 .agent-reply-box {
   padding: 14px 16px;
   border-radius: 8px;
-  background: var(--ocean-dark);
+  background: var(--hearth);
   color: var(--white);
   font-size: 14.5px;
   line-height: 1.55;
@@ -1602,13 +1624,12 @@ svg {
 .agent-reply-q {
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--ocean-sky);
+  color: var(--gold-light);
   margin-bottom: 6px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
 
-/* Bottom Minimal Footer Strip */
 .site-footbar {
   max-width: 1360px;
   margin: 0 auto;
@@ -1625,14 +1646,14 @@ svg {
 }
 
 /* ==========================================================================
-   Project Inspection Modal (Slide-Over Drawer)
+   Project Inspection Drawer
    ========================================================================== */
 
 .modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: rgba(9, 16, 31, 0.62);
+  background: rgba(12, 22, 19, 0.65);
   backdrop-filter: blur(10px);
   display: flex;
   justify-content: flex-end;
@@ -1648,10 +1669,10 @@ svg {
   width: min(740px, 100vw);
   height: 100vh;
   overflow-y: auto;
-  background: var(--paper-card);
+  background: var(--snow-card);
   color: var(--ink);
   padding: 32px 36px 56px;
-  box-shadow: -28px 0 80px rgba(9, 16, 31, 0.45);
+  box-shadow: -28px 0 80px rgba(10, 20, 17, 0.45);
   animation: slideLeft 0.38s var(--ease-expo);
 }
 
@@ -1674,7 +1695,7 @@ svg {
   font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--ocean-cobalt);
+  color: var(--cranberry);
 }
 
 .drawer-head h2 {
@@ -1702,43 +1723,6 @@ svg {
 
 .drawer-media {
   margin-top: 22px;
-}
-
-.drawer-slide-stage {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  border-radius: 8px;
-  overflow: hidden;
-  background: #09101f;
-  border: 1px solid var(--ink-faint);
-}
-
-.drawer-slide-stage img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.drawer-slide-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.drawer-slide-tab {
-  padding: 6px 13px;
-  border-radius: 6px;
-  border: 1px solid var(--ink-faint);
-  background: var(--white);
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.drawer-slide-tab.active {
-  background: var(--ocean-cobalt);
-  color: var(--white);
-  border-color: var(--ocean-cobalt);
 }
 
 .drawer-body {
@@ -1782,7 +1766,7 @@ svg {
 .drawer-tag {
   padding: 6px 12px;
   border-radius: 6px;
-  background: var(--paper-soft);
+  background: var(--snow-soft);
   font-size: 13px;
   color: var(--ink);
 }
@@ -1795,11 +1779,11 @@ svg {
   .gallery-row-1,
   .gallery-row-2,
   .gallery-row-3,
-  .gallery-row-4,
   .highlights-grid,
   .pillars-card,
   .faq-section,
-  .contact-section {
+  .contact-section,
+  .teachn-center {
     grid-template-columns: 1fr;
   }
 
@@ -1814,20 +1798,8 @@ svg {
 }
 
 @media (max-width: 640px) {
-  .hero {
-    padding: 108px 20px 32px;
-  }
-
-  .hero-bottom {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .hero-3d-wrap {
-    opacity: 0.45;
-  }
-
-  .project-drawer {
-    padding: 24px 20px 44px;
-  }
+  .hero { padding: 108px 20px 32px; }
+  .hero-bottom { flex-direction: column; align-items: flex-start; }
+  .hero-3d-wrap { opacity: 0.5; }
+  .project-drawer { padding: 24px 20px 44px; }
 }

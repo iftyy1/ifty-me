@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronRight } from 'lucide-react';
-import { HeroOcean3D } from './three/HeroOcean3D';
+import { WinterHero3D } from './three/WinterHero3D';
 import { Preloader } from './components/Preloader';
 import { ProjectArtwork } from './components/ProjectArtwork';
 import { ProjectDrawer } from './components/ProjectDrawer';
@@ -31,7 +31,7 @@ function getDhakaTime(): string {
 export const App: React.FC = () => {
   const [preloaderDone, setPreloaderDone] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [onCobalt, setOnCobalt] = useState(false);
+  const [onPine, setOnPine] = useState(false);
   const [tickerIdx, setTickerIdx] = useState(0);
   const [activeProject, setActiveProject] = useState<PortfolioProject | null>(null);
   const [highlightIdx, setHighlightIdx] = useState(0);
@@ -39,14 +39,13 @@ export const App: React.FC = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [dhaka, setDhaka] = useState(getDhakaTime);
 
-  const handleCobaltChange = useCallback((v: boolean) => setOnCobalt(v), []);
+  const handleBandChange = useCallback((v: boolean) => setOnPine(v), []);
   const { scrollToTarget } = usePortfolioMotion(
     preloaderDone,
     Boolean(activeProject),
-    handleCobaltChange
+    handleBandChange
   );
 
-  // Auto-cycle hero bottom-left project preview ticker (Vishal signature)
   useEffect(() => {
     const id = window.setInterval(() => {
       setTickerIdx((i) => (i + 1) % HERO_FEATURED.length);
@@ -68,10 +67,9 @@ export const App: React.FC = () => {
   const currentHighlight = HIGHLIGHTS[highlightIdx];
   const currentPillar = PILLARS[pillarIdx];
 
-  const row1 = [PROJECTS[0], PROJECTS[1]]; // Teachn.io (wide), CMPA-Net (tall)
-  const row2 = [PROJECTS[2], PROJECTS[3]]; // Spotter (med), Track Easy (wide)
-  const row3 = [PROJECTS[4], PROJECTS[5]]; // Project U (tall), Aus Rice Yield (med)
-  const row4 = [PROJECTS[6]]; // Hire-a-Mind & Leftover
+  const row1 = [PROJECTS[0], PROJECTS[1]]; // Teachn.io, CMPA-Net
+  const row2 = [PROJECTS[2], PROJECTS[3]]; // Hire-a-Mind, Track Easy
+  const row3 = [PROJECTS[4], PROJECTS[5]]; // Project U, Aus Rice Yield
 
   return (
     <>
@@ -85,7 +83,7 @@ export const App: React.FC = () => {
 
       {/* Vishal-Style Compact Centered Floating Pill Navbar */}
       <nav className="pill-nav-wrap" aria-label="Main">
-        <div className={`pill-nav ${onCobalt ? 'on-cobalt' : ''}`}>
+        <div className={`pill-nav ${onPine ? 'on-pine' : ''}`}>
           <a
             href="#top"
             className="pill-brand"
@@ -193,15 +191,15 @@ export const App: React.FC = () => {
         )}
       </nav>
 
-      {/* Sunlit Sea-Mist Hero with Dappled Water Shadows & Three.js Cobalt Glass Sculpture */}
+      {/* Sunlit Winter Christmas Hero + 3D Crystal Snowflakes, Ruby Bauble & Falling Snow */}
       <header id="top" className="hero">
         <div className="hero-sunbeams" aria-hidden="true" />
-        <HeroOcean3D />
+        <WinterHero3D />
 
         <div className="hero-main">
           <h1 className="hero-statement">
             Arifin Huda Ifty is an AI product manager and engineer turning LLMs into{' '}
-            <span className="text-ocean-grad">
+            <span className="text-winter-grad">
               products people use, with a soft spot for agentic systems
             </span>
           </h1>
@@ -241,11 +239,7 @@ export const App: React.FC = () => {
           >
             <div className="hero-ticker-row">
               <div className="hero-ticker-thumb">
-                {featured.thumb ? (
-                  <img src={featured.thumb} alt={featured.name} />
-                ) : (
-                  <div className="hero-ticker-mini">{featured.name.slice(0, 6)}</div>
-                )}
+                <span className="hero-ticker-monogram">{featured.code}</span>
               </div>
               <div>
                 <div className="hero-ticker-name">{featured.name}</div>
@@ -268,20 +262,20 @@ export const App: React.FC = () => {
         </div>
       </header>
 
-      {/* Bold Royal Cobalt Ocean Asymmetric Project Gallery (Zero Naiyani Images) */}
+      {/* Bold Christmas Evergreen Asymmetric GSAP Project Gallery */}
       <section id="work" className="projects-band" aria-labelledby="projects-h">
         <div className="projects-head">
           <div>
-            <p className="projects-kicker">Selected Products &amp; GitHub Engineering</p>
+            <p className="projects-kicker">Selected Products &amp; Open-Source Research</p>
             <h2 id="projects-h" className="projects-title">
               Projects
             </h2>
           </div>
-          <span className="projects-count">01 — 07 · CLICK ANY PROJECT TO INSPECT</span>
+          <span className="projects-count">01 — 06 · CLICK ANY PROJECT TO INSPECT</span>
         </div>
 
         <div className="gallery-flow">
-          {/* Row 1: Teachn.io (wide) + CMPA-Net (tall, offset down) */}
+          {/* Row 1: Teachn.io (bespoke editorial visual) + CMPA-Net */}
           <div className="gallery-row gallery-row-1">
             {row1.map((proj, idx) => (
               <button
@@ -307,7 +301,7 @@ export const App: React.FC = () => {
             ))}
           </div>
 
-          {/* Row 2: Spotter (medium, offset) + Track Easy (wide) */}
+          {/* Row 2: Hire-a-Mind + Track Easy */}
           <div className="gallery-row gallery-row-2">
             {row2.map((proj, idx) => (
               <button
@@ -333,8 +327,8 @@ export const App: React.FC = () => {
             ))}
           </div>
 
-          {/* Row 3: Project U (tall phone frame) + Aus Rice Yield (medium, offset down) */}
-          <div className="gallery-row gallery-row-1">
+          {/* Row 3: Project U + Aus Rice Yield fading seamlessly back into frosted snow */}
+          <div className="gallery-row gallery-row-3">
             {row3.map((proj, idx) => (
               <button
                 key={proj.id}
@@ -358,36 +352,10 @@ export const App: React.FC = () => {
               </button>
             ))}
           </div>
-
-          {/* Row 4: Hire-a-Mind & Leftover transitioning smoothly back onto pale sea-mist paper */}
-          <div className="gallery-row gallery-row-4">
-            {row4.map((proj) => (
-              <button
-                key={proj.id}
-                type="button"
-                className="project-item"
-                data-cursor="OPEN"
-                onClick={() => setActiveProject(proj)}
-              >
-                <div className="project-frame">
-                  <div className="project-frame-inner">
-                    <ProjectArtwork type={proj.visualType} />
-                  </div>
-                </div>
-                <div className="project-meta">
-                  <div className="project-meta-top">
-                    <h3 className="project-name">{proj.name}</h3>
-                    <span className="project-cat">{proj.category}</span>
-                  </div>
-                  <p className="project-desc">{proj.shortDesc}</p>
-                </div>
-              </button>
-            ))}
-          </div>
         </div>
       </section>
 
-      {/* Proof & Impact Counter Carousel (Exact Vishal 1/4 + Square Black Arrows) */}
+      {/* Impact Proof Carousel (1/4 + Square Arrows) */}
       <section id="highlights" className="highlights-section" aria-label="Impact highlights">
         <div className="highlights-grid">
           <div className="carousel-controls">
@@ -425,13 +393,13 @@ export const App: React.FC = () => {
         </div>
       </section>
 
-      {/* 4x2 Hairline Shipped & Teams Grid */}
+      {/* 4x2 Hairline Teams & Shipped Grid */}
       <section className="teams-section" aria-labelledby="teams-h">
         <div className="teams-head" data-reveal>
           <h2 id="teams-h" className="teams-title">
             Trusted by the teams
             <br />
-            <span className="text-ocean-grad">I build with</span>
+            <span className="text-winter-grad">I build with</span>
           </h2>
           <button
             type="button"
@@ -467,7 +435,7 @@ export const App: React.FC = () => {
         </div>
       </section>
 
-      {/* Dark Rounded Editorial Block ("What I make, end to end") */}
+      {/* Dark Winter Hearth Block ("What I make, end to end") */}
       <section id="capabilities" className="pillars-wrap" aria-labelledby="pillars-h">
         <div className="pillars-card">
           <div>
@@ -544,7 +512,7 @@ export const App: React.FC = () => {
       {/* Split "Where it starts" Contact + Live AI Agent */}
       <ContactSection />
 
-      {/* Minimal Studio Footer Strip */}
+      {/* Minimal Footer Strip */}
       <footer className="site-footbar">
         <span>Arifin Huda Ifty · Dhaka, Bangladesh</span>
         <span>
