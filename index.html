@@ -1,637 +1,674 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Arifin Huda Ifty | AI Product Manager and Engineer</title>
-<meta name="description" content="Ifty is an AI product manager and engineer in Dhaka. He takes AI products from discovery to launch, including Naiyani and Teachn.io.">
-<meta name="theme-color" content="#0B3AA4">
-<link rel="canonical" href="https://ifty.me/">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Ifty | AI Product Manager and Engineer">
-<meta property="og:description" content="I turn LLMs into products people use. Naiyani, Teachn.io and more.">
-<meta property="og:url" content="https://ifty.me/">
-<meta property="og:image" content="https://ifty.me/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Ifty: I turn LLMs into products people use">
-<meta property="og:site_name" content="Ifty">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://ifty.me/og.jpg">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Arifin Huda Ifty | AI Product Manager and Engineer</title>
+  <meta name="description" content="Ifty is an AI product manager and engineer in Dhaka. He takes AI products from discovery to launch, including Naiyani and Teachn.io.">
+  <meta name="theme-color" content="#0B3AA4">
+  <link rel="canonical" href="https://ifty.me/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ifty | AI Product Manager and Engineer">
+  <meta property="og:description" content="I turn LLMs into products people use. Naiyani, Teachn.io and more.">
+  <meta property="og:url" content="https://ifty.me/">
+  <meta property="og:image" content="https://ifty.me/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ifty: I turn LLMs into products people use">
+  <meta property="og:site_name" content="Ifty">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ifty.me/og.jpg">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..600&amp;display=swap">
-<style>
-body{margin:0;background:#F2E3C6}
-a{color:#0B3AA4}a:hover{opacity:0.85}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.stage{position:relative;width:1200px;height:620px;margin:0 auto}
-.chip{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
-.agent-card{position:absolute;left:410px;top:84px;width:380px}
-.askbox:focus-within{box-shadow:0 0 0 3px #8A9FD4}
-#ask::placeholder{color:#C9D5F5}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300..600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
 
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-a,button{-webkit-tap-highlight-color:rgba(11,58,164,.15);touch-action:manipulation}
-.convo{max-height:270px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.4) transparent}
-.convo::-webkit-scrollbar{width:6px}.convo::-webkit-scrollbar-thumb{background:rgba(255,255,255,.4);border-radius:3px}
-.dots span{display:inline-block;width:6px;height:6px;margin-right:4px;border-radius:50%;background:#DCE4FA;animation:dot 1s infinite ease-in-out}
-.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
-@keyframes dot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
-#askform.busy .askbox{opacity:.7}
+  <noscript>
+    <style>#preloader { display: none !important; }</style>
+  </noscript>
 
-.tour{padding:14px 14px 0}
-.tour-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:10px}
-.tour-tabs::-webkit-scrollbar{display:none}
-.tour-tab{position:relative;flex:0 0 auto;font:inherit;font-size:14px;padding:8px 14px 10px;border:0;border-radius:999px;background:transparent;cursor:pointer;overflow:hidden;transition:background .2s,color .2s}
-.tour-bar{position:absolute;left:14px;right:14px;bottom:4px;height:2px;border-radius:2px;transform:scaleX(0);transform-origin:left}
-.tour-dark .tour-tab{color:#DCE4FA}.tour-dark .tour-tab:hover{background:rgba(255,255,255,.1)}
-.tour-dark .tour-tab[aria-selected=true]{background:#F2E3C6;color:#0B3AA4}.tour-dark .tour-bar{background:#0B3AA4}
-.tour-light .tour-tab{color:#2D4C96}.tour-light .tour-tab:hover{background:#E4EAF8}
-.tour-light .tour-tab[aria-selected=true]{background:#0B3AA4;color:#FFFFFF}.tour-light .tour-bar{background:#F2E3C6}
-.tour.playing .tour-tab[aria-selected=true] .tour-bar{animation:tourbar var(--tour-ms,5000ms) linear forwards}
-@keyframes tourbar{to{transform:scaleX(1)}}
-.tour-stage{position:relative;display:block;width:100%;aspect-ratio:4/3;padding:0;border:0;border-radius:10px;overflow:hidden;cursor:zoom-in}
-.tour-dark .tour-stage{background:#000}.tour-light .tour-stage{background:#F7F7F2;box-shadow:inset 0 0 0 1px #D5DCEE}
-.tour-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(1.015);transition:opacity .45s ease,transform .6s ease}
-.tour-stage img.on{opacity:1;transform:none}
-.tour-stage:hover img.on{transform:scale(1.02)}
-.tour-zoom{position:absolute;right:10px;bottom:10px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(11,58,164,.85);color:#fff;opacity:0;transition:opacity .2s}
-.tour-stage:hover .tour-zoom,.tour-stage:focus-visible .tour-zoom{opacity:1}
-.tour-cap{margin:12px 2px 0;min-height:3em;font-size:14px;line-height:1.5}
-.tour-dark .tour-cap{color:#F2E3C6}.tour-light .tour-cap{color:#3A5BA8}
-.tour-tab:focus-visible,.tour-stage:focus-visible{outline:2px solid #F2E3C6;outline-offset:2px}
-.tour-light .tour-tab:focus-visible,.tour-light .tour-stage:focus-visible{outline-color:#0B3AA4}
-#lightbox{font-family:'Inter Tight',system-ui,sans-serif;position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:24px;background:rgba(5,15,45,.92);backdrop-filter:blur(4px)}
-#lightbox.open{display:flex}
-#lightbox img{max-width:min(1400px,100%);max-height:calc(100vh - 140px);border-radius:10px;background:#000}
-#lightbox p{margin:0;max-width:760px;text-align:center;color:#F2E3C6;font-size:16px;line-height:1.5}
-#lightbox .lb-btn{position:absolute;display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(255,255,255,.4);border-radius:50%;background:rgba(11,58,164,.6);color:#fff;font:inherit;font-size:22px;cursor:pointer}
-#lightbox .lb-close{top:18px;right:18px}#lightbox .lb-prev{left:18px;top:50%}#lightbox .lb-next{right:18px;top:50%}
-@media (max-width:640px){#lightbox .lb-prev,#lightbox .lb-next{top:auto;bottom:18px}#lightbox .lb-prev{left:calc(50% - 60px)}#lightbox .lb-next{right:calc(50% - 60px)}#lightbox img{max-height:calc(100vh - 200px)}.tour{padding:10px 10px 0}.tour-tab{font-size:13px;padding:8px 11px 10px}}
-@media (prefers-reduced-motion:reduce){.tour-stage img{transition:none}.tour.playing .tour-tab[aria-selected=true] .tour-bar{animation:none}}
-@keyframes flow{to{stroke-dashoffset:var(--t)}}
-.flow ellipse{animation:flow var(--d,40s) linear infinite;will-change:stroke-dashoffset}
-.flow.paused ellipse{animation-play-state:paused}
-@media (prefers-reduced-motion:reduce){.flow ellipse{animation:none}}
-@media (max-width:640px){
-.nav{padding:12px 20px 4px!important;gap:0 12px!important}
-.logo{font-size:24px!important;min-height:44px}
-.navbtns{margin-left:auto}
-.hide-m{display:none!important}
-.navbtns a{padding:12px 18px!important}
-.navlinks{order:3;width:100%;flex-wrap:nowrap!important;justify-content:space-between;gap:0 8px!important;font-size:15px!important;border-top:1px solid rgba(255,255,255,.2);margin-top:6px}
-.navlinks a{padding:14px 0!important;white-space:nowrap}
-.hero{padding:44px 20px 0!important}
-.hero h1{margin-top:22px!important}
-.hero p+h1+p{font-size:18px!important;margin-top:20px!important}
-.cta{flex-direction:column;align-items:stretch;gap:12px!important;margin-top:28px!important}
-.cta a{box-sizing:border-box;text-align:center;padding:18px 20px!important;font-size:18px!important;overflow-wrap:anywhere}
-.built{padding:8px 20px 40px!important}
-.built div{font-size:22px!important;gap:14px 28px!important}
-.agent{padding:24px 16px 32px!important}
-.stage{gap:16px!important}
-.grp{gap:8px!important}
-.chip{font-size:14px!important;max-width:100%}
-.agent-card{max-width:none!important}
-#ask{font-size:16px!important}
-.cap{padding:56px 20px 0!important}
-.work{padding:72px 20px 64px!important}
-.exp{padding:0 20px 72px!important;gap:40px!important}
-.foot{padding:72px 20px calc(28px + env(safe-area-inset-bottom))!important}
-.foot h2{font-size:clamp(40px,12vw,56px)!important}
-.foot p{font-size:18px!important}
-.footbar{margin-top:56px!important;flex-direction:column;align-items:center;text-align:center;gap:8px!important}
-}
-@media (max-width:380px){.navlinks{font-size:14px!important}.hero h1{font-size:46px!important}}
-@media (max-width:1299px){
-.stage{width:auto;height:auto;display:flex;flex-direction:column;align-items:center;gap:20px}
-.grp{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.chip{position:static;transform:none}
-.agent-card{position:static;width:100%;max-width:400px}
-.wires{display:none}
-}
-</style>
-
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.7/index.js",
+      "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.12.7/ScrollTrigger.js",
+      "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.mjs"
+    }
+  }
+  </script>
 </head>
 <body>
-<div style="font-family: 'Inter Tight', system-ui, sans-serif; color: #0B3AA4; background: #F2E3C6; min-height: 100vh; overflow-x: hidden">
+  <!-- Persistent Three.js GLSL Ocean World Canvas -->
+  <canvas id="ocean-canvas" aria-hidden="true"></canvas>
+  <div class="grain-overlay" aria-hidden="true"></div>
 
-<header style="position: relative; background: #0B3AA4; color: #FFFFFF; overflow: hidden">
-<svg aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: overlay; opacity: 0.45">
-<filter id="noiseA"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter>
-<rect width="100%" height="100%" filter="url(#noiseA)"></rect>
-</svg>
+  <!-- Cinematic Concentric Sonar Preloader -->
+  <div id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <svg class="preloader-rings" viewBox="0 0 108 108">
+        <circle class="ring-outer" cx="54" cy="54" r="46"></circle>
+        <circle class="ring-mid" cx="54" cy="54" r="28"></circle>
+        <circle class="ring-core" cx="54" cy="54" r="6"></circle>
+      </svg>
+      <div class="preloader-meta">
+        <span>IFTY.ME · SONAR INIT</span>
+        <span class="preloader-count">00</span>
+      </div>
+    </div>
+  </div>
 
-<nav aria-label="Main" class="nav" style="position: relative; max-width: 1440px; margin: 0 auto; padding: 20px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px">
-<a href="#top" class="logo" style="display: flex; align-items: center; gap: 10px; color: #FFFFFF; text-decoration: none; font-size: 26px; font-weight: 500; letter-spacing: -0.03em">
-<svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="none" stroke="#FFFFFF" stroke-width="2.5"></circle><circle cx="13" cy="13" r="5.5" fill="none" stroke="#FFFFFF" stroke-width="2.5"></circle><circle cx="13" cy="13" r="1.8" fill="#FFFFFF"></circle></svg>
-Ifty
-</a>
-<div class="navlinks" style="display: flex; flex-wrap: wrap; gap: 0 32px; font-size: 16px">
-<a href="#work" style="color: #FFFFFF; text-decoration: none; padding: 12px 0">Work</a>
-<a href="#agent" style="color: #FFFFFF; text-decoration: none; padding: 12px 0">Ask my agent</a>
-<a href="#experience" style="color: #FFFFFF; text-decoration: none; padding: 12px 0">Experience</a>
-<a href="#contact" style="color: #FFFFFF; text-decoration: none; padding: 12px 0">Contact</a>
-</div>
-<div class="navbtns" style="display: flex; gap: 10px">
-<a href="resume.pdf" class="hide-m" target="_blank" rel="noopener" style="color: #FFFFFF; text-decoration: none; border: 1px solid rgba(255,255,255,0.55); border-radius: 4px; padding: 13px 20px; font-size: 15px">Résumé</a>
-<a href="mailto:arifinhudaifty@gmail.com" style="color: #0B3AA4; background: #F2E3C6; text-decoration: none; border-radius: 4px; padding: 13px 20px; font-size: 15px; font-weight: 500">Hire me</a>
-</div>
-</nav>
+  <!-- Custom Fluid Cursor (Desktop Fine Pointer) -->
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"><span class="cursor-label"></span></div>
 
-<section id="top" class="hero" style="position: relative; text-align: center; padding: 80px 24px 0">
-<p style="display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 8px 16px 8px 12px; border: 1px solid rgba(255,255,255,0.4); border-radius: 999px; font-size: 14px; color: #DCE4FA">
-<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #F2E3C6; box-shadow: 0 0 0 4px rgba(242,227,198,0.25)"></span>
-Open to remote AI product roles
-</p>
-<h1 style="margin: 28px auto 0; max-width: 1000px; font-size: clamp(52px, 7.4vw, 108px); line-height: 0.94; font-weight: 400; letter-spacing: -0.055em; text-wrap: balance">I turn LLMs into products people use</h1>
-<p style="margin: 28px auto 0; max-width: 580px; font-size: 21px; line-height: 1.5; color: #DCE4FA; font-weight: 300">AI product manager and engineer in Dhaka. Nearly 3 years taking AI products from discovery to launch, from multi-agent systems to Stripe billing.</p>
-<div class="cta" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 36px">
-<a href="#work" style="background: #072C85; color: #FFFFFF; text-decoration: none; padding: 21px 34px; font-size: 19px; font-weight: 500">See my work</a>
-<a href="#agent" style="background: #FFFFFF; color: #0B3AA4; text-decoration: none; padding: 21px 40px; font-size: 19px; font-weight: 500">Ask my agent</a>
-</div>
-</section>
+  <!-- Floating Right-Edge Ocean Depth Telemetry Rail -->
+  <aside class="depth-hud" aria-label="Page depth navigation">
+    <div class="depth-readout">DEPTH <span id="depth-meters">000m</span></div>
+    <div class="depth-track" aria-hidden="true"><div class="depth-fill"></div></div>
+    <div class="depth-nodes">
+      <button type="button" class="depth-node active" data-target="#top"><span class="lbl">Surface</span><span class="dot"></span></button>
+      <button type="button" class="depth-node" data-target="#agent"><span class="lbl">Agent</span><span class="dot"></span></button>
+      <button type="button" class="depth-node" data-target="#capabilities"><span class="lbl">Craft</span><span class="dot"></span></button>
+      <button type="button" class="depth-node" data-target="#work"><span class="lbl">Work</span><span class="dot"></span></button>
+      <button type="button" class="depth-node" data-target="#experience"><span class="lbl">Log</span><span class="dot"></span></button>
+      <button type="button" class="depth-node" data-target="#contact"><span class="lbl">Signal</span><span class="dot"></span></button>
+    </div>
+  </aside>
 
-<svg aria-hidden="true" viewBox="0 0 1440 660" preserveAspectRatio="xMidYMin slice" style="display: block; width: 100%; height: clamp(340px, 46vw, 660px); margin-top: -6vw">
-<defs>
-<filter id="wob" x="-5%" y="-5%" width="110%" height="110%">
-<feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="3" result="w"></feTurbulence>
-<feDisplacementMap in="SourceGraphic" in2="w" scale="26" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap>
-<feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="1" seed="9" result="g"></feTurbulence>
-<feDisplacementMap in="d" in2="g" scale="8" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
-</filter>
-<filter id="edge" x="-2%" y="-10%" width="104%" height="120%">
-<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="2" result="g"></feTurbulence>
-<feDisplacementMap in="SourceGraphic" in2="g" scale="10" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
-</filter>
-<radialGradient id="fadeR" gradientUnits="userSpaceOnUse" cx="720" cy="372" r="820" gradientTransform="translate(720 372) scale(1 0.42) translate(-720 -372)">
-<stop offset="0.6" stop-color="#FFFFFF"></stop>
-<stop offset="1" stop-color="#000000"></stop>
-</radialGradient>
-<mask id="fadeM" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="660"><rect width="1440" height="660" fill="url(#fadeR)"></rect></mask>
-<clipPath id="sandClip"><path d="M-20 150 Q720 -20 1460 150 L1460 700 L-20 700 Z"></path></clipPath>
-</defs>
-<path d="M-20 150 Q720 -20 1460 150 L1460 700 L-20 700 Z" fill="#F2E3C6" filter="url(#edge)"></path>
-<g clip-path="url(#sandClip)">
-<g mask="url(#fadeM)">
-<g filter="url(#wob)" fill="none" stroke-linecap="round">
-<g stroke="#1F57D6">
-<ellipse cx="720" cy="372" rx="34" ry="11" stroke-width="5" stroke-dasharray="5 4"></ellipse>
-<ellipse cx="716" cy="371" rx="78" ry="26" stroke-width="8" stroke-dasharray="16 6 3 7"></ellipse>
-<ellipse cx="724" cy="373" rx="132" ry="44" stroke-width="12" stroke-dasharray="28 8 5 10"></ellipse>
-<ellipse cx="714" cy="370" rx="194" ry="65" stroke-width="14" stroke-dasharray="42 10 7 13"></ellipse>
-<ellipse cx="726" cy="374" rx="262" ry="88" stroke-width="17" stroke-dasharray="58 12 9 16"></ellipse>
-<ellipse cx="712" cy="369" rx="336" ry="113" stroke-width="19" stroke-dasharray="76 14 11 19"></ellipse>
-<ellipse cx="728" cy="375" rx="416" ry="140" stroke-width="21" stroke-dasharray="96 16 13 22"></ellipse>
-<ellipse cx="710" cy="368" rx="502" ry="169" stroke-width="23" stroke-dasharray="118 18 15 25"></ellipse>
-<ellipse cx="730" cy="376" rx="594" ry="200" stroke-width="25" stroke-dasharray="140 20 17 28"></ellipse>
-<ellipse cx="708" cy="367" rx="692" ry="233" stroke-width="27" stroke-dasharray="162 22 19 32"></ellipse>
-<ellipse cx="732" cy="377" rx="796" ry="268" stroke-width="29" stroke-dasharray="186 26 21 36"></ellipse>
-</g>
-<g stroke="#0B3AA4" stroke-width="4" stroke-dasharray="0.5 7" opacity="0.75">
-<ellipse cx="720" cy="372" rx="105" ry="35"></ellipse>
-<ellipse cx="720" cy="372" rx="163" ry="55"></ellipse>
-<ellipse cx="720" cy="372" rx="228" ry="77"></ellipse>
-<ellipse cx="720" cy="372" rx="299" ry="100"></ellipse>
-<ellipse cx="720" cy="372" rx="376" ry="127"></ellipse>
-<ellipse cx="720" cy="372" rx="459" ry="155"></ellipse>
-<ellipse cx="720" cy="372" rx="548" ry="185"></ellipse>
-<ellipse cx="720" cy="372" rx="643" ry="216"></ellipse>
-<ellipse cx="720" cy="372" rx="744" ry="251"></ellipse>
-</g>
-</g>
-</g>
-</g>
-<ellipse cx="720" cy="383" rx="18" ry="4.5" fill="#0B3AA4" opacity="0.45"></ellipse>
-<g fill="#121520">
-<circle cx="720" cy="318" r="8.5"></circle>
-<rect x="710" y="328" width="20" height="34" rx="7"></rect>
-<rect x="712" y="355" width="7" height="27" rx="2.5"></rect>
-<rect x="721" y="355" width="7" height="27" rx="2.5"></rect>
-</g>
-</svg>
-</header>
+  <!-- Interactive 3D Dive Mode HUD (Orbit Ocean & Click Beacons) -->
+  <div id="dive-hud" aria-label="Interactive 3D Ocean Mode">
+    <div class="dive-topbar">
+      <div class="dive-badge">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>3D Ocean Explorer · Interactive WebGL</span>
+      </div>
+      <button type="button" id="dive-exit" class="dive-exit-btn">
+        <span>Exit 3D</span>
+        <span aria-hidden="true">✕</span>
+      </button>
+    </div>
 
-<section aria-labelledby="built-h" class="built" style="max-width: 1240px; margin: 0 auto; padding: 16px 24px 72px; text-align: center">
-<h2 id="built-h" style="margin: 0 0 28px; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #3A5BA8">Where I've built</h2>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px 96px; font-size: 28px; font-weight: 600; letter-spacing: -0.035em">
-<span>Inument</span>
-<span>Naiyani</span>
-<span>Teachn.io</span>
-</div>
-</section>
+    <div class="beacon-layer">
+      <button type="button" class="beacon-pin" data-beacon="inument">
+        <span class="beacon-num">01</span>
+        <span class="beacon-title">Inument</span>
+      </button>
+      <button type="button" class="beacon-pin" data-beacon="naiyani">
+        <span class="beacon-num">02</span>
+        <span class="beacon-title">Naiyani</span>
+      </button>
+      <button type="button" class="beacon-pin" data-beacon="teachn">
+        <span class="beacon-num">03</span>
+        <span class="beacon-title">Teachn.io</span>
+      </button>
+    </div>
 
-<section id="agent" aria-labelledby="agent-h" class="agent" style="overflow: hidden; padding: 40px 24px 48px">
-<h2 id="agent-h" style="margin: 0 0 8px; text-align: center; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #3A5BA8">Ask my agent</h2>
-<div class="stage">
-<svg class="wires" aria-hidden="true" width="1440" height="620" viewBox="-120 0 1440 620" style="position: absolute; left: -120px; top: 0">
-<g fill="none" stroke="#0B3AA4" stroke-width="1">
-<path d="M-120 31 L402 250"></path>
-<path d="M402 410 L-120 608"></path>
-<path d="M798 250 L1320 31"></path>
-<path d="M798 410 L1320 608"></path>
-</g>
-<g fill="#0B3AA4">
-<circle cx="402" cy="250" r="4.5"></circle>
-<circle cx="402" cy="410" r="4.5"></circle>
-<circle cx="798" cy="250" r="4.5"></circle>
-<circle cx="798" cy="410" r="4.5"></circle>
-<circle cx="165" cy="151" r="4.5"></circle>
-<circle cx="165" cy="500" r="4.5"></circle>
-<circle cx="1035" cy="151" r="4.5"></circle>
-<circle cx="1035" cy="500" r="4.5"></circle>
-</g>
-</svg>
+    <div id="beacon-drawer" class="beacon-drawer" aria-live="polite">
+      <div id="beacon-drawer-tag" class="beacon-drawer-tag"></div>
+      <h3 id="beacon-drawer-title"></h3>
+      <p id="beacon-drawer-desc"></p>
+      <div class="beacon-drawer-actions">
+        <button type="button" id="beacon-drawer-jump" class="beacon-jump">Inspect in portfolio →</button>
+      </div>
+    </div>
 
-<div class="grp">
-<button type="button" class="chip qchip" data-q="0" aria-pressed="false" style="left: 70px; top: 111px; font-family: inherit; font-size: 15px; border: 1px solid #0B3AA4; border-radius: 999px; padding: 12px 18px 12px 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; background: #FFFFFF; color: #0B3AA4">
-<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M7 7.2a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><circle cx="9" cy="12.8" r="0.9" fill="currentColor"></circle></svg>
-What's your stack?
-</button>
-<button type="button" class="chip qchip" data-q="1" aria-pressed="true" style="left: 262px; top: 191px; font-family: inherit; font-size: 15px; border: 1px solid #0B3AA4; border-radius: 999px; padding: 12px 18px 12px 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; background: #0B3AA4; color: #FFFFFF">
-<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M7 7.2a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><circle cx="9" cy="12.8" r="0.9" fill="currentColor"></circle></svg>
-What have you shipped?
-</button>
-<button type="button" class="chip qchip" data-q="2" aria-pressed="false" style="left: 262px; top: 463px; font-family: inherit; font-size: 15px; border: 1px solid #0B3AA4; border-radius: 999px; padding: 12px 18px 12px 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; background: #FFFFFF; color: #0B3AA4">
-<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M7 7.2a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><circle cx="9" cy="12.8" r="0.9" fill="currentColor"></circle></svg>
-Show me agent work
-</button>
-<button type="button" class="chip qchip" data-q="3" aria-pressed="false" style="left: 70px; top: 536px; font-family: inherit; font-size: 15px; border: 1px solid #0B3AA4; border-radius: 999px; padding: 12px 18px 12px 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; background: #FFFFFF; color: #0B3AA4">
-<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M7 7.2a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><circle cx="9" cy="12.8" r="0.9" fill="currentColor"></circle></svg>
-Open to new roles?
-</button>
-</div>
+    <div class="dive-hint">Drag to orbit · Scroll to zoom · Click ocean for sonar ripples · Click beacons · ESC to exit</div>
+  </div>
 
-<div class="agent-card">
-<div style="position: relative; z-index: 1; margin: 0 8px; background: #F2E3C6; border: 1.5px solid #0B3AA4; border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; gap: 12px">
-<div style="width: 44px; height: 44px; border-radius: 50%; background: #0B3AA4; display: flex; align-items: center; justify-content: center; flex: none">
-<svg aria-hidden="true" width="24" height="24" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="none" stroke="#FFFFFF" stroke-width="2.5"></circle><circle cx="13" cy="13" r="5.5" fill="none" stroke="#FFFFFF" stroke-width="2.5"></circle><circle cx="13" cy="13" r="1.8" fill="#FFFFFF"></circle></svg>
-</div>
-<div style="flex: 1; min-width: 0">
-<div style="font-size: 17px; font-weight: 500">Ifty's Agent</div>
-<div style="font-size: 13px; color: #3A5BA8">Answers from my portfolio</div>
-</div>
-<svg aria-hidden="true" width="20" height="6" viewBox="0 0 20 6"><circle cx="3" cy="3" r="2.2" fill="#0B3AA4"></circle><circle cx="10" cy="3" r="2.2" fill="#0B3AA4"></circle><circle cx="17" cy="3" r="2.2" fill="#0B3AA4"></circle></svg>
-</div>
-<div style="margin-top: -12px; background: #0B3AA4; color: #FFFFFF; border-radius: 14px; padding: 26px 10px 10px; box-shadow: 0 40px 80px -24px rgba(11,58,164,0.5)">
-<div aria-live="polite" class="convo" style="padding: 4px 8px 18px; display: flex; flex-direction: column; gap: 14px">
-<div style="align-self: flex-end; max-width: 85%; background: #FFFFFF; color: #0B3AA4; font-size: 14px; line-height: 1.4; padding: 9px 14px; border-radius: 8px 8px 2px 8px" id="asked">What have you shipped?</div>
-<div style="display: flex; gap: 10px; align-items: flex-start">
-<div style="width: 30px; height: 30px; border-radius: 8px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex: none">
-<svg aria-hidden="true" width="18" height="18" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="none" stroke="#0B3AA4" stroke-width="2.5"></circle><circle cx="13" cy="13" r="5.5" fill="none" stroke="#0B3AA4" stroke-width="2.5"></circle><circle cx="13" cy="13" r="1.8" fill="#0B3AA4"></circle></svg>
-</div>
-<div style="min-width: 0">
-<div style="font-size: 15px; font-weight: 500">Ifty's Agent</div>
-<div style="font-size: 14px; line-height: 1.45; color: #DCE4FA; margin-top: 2px" id="lead">Three AI products, each taken from discovery to launch.</div>
-</div>
-</div>
-<div id="list" style="margin-left: 40px; border-left: 2px solid rgba(255,255,255,0.55); padding-left: 14px; display: flex; flex-direction: column; gap: 9px; align-items: flex-start">
-<span style="display: inline-flex; align-items: center; gap: 6px; background: #FFFFFF; color: #0B3AA4; font-size: 13px; font-weight: 500; padding: 5px 12px 5px 8px; border-radius: 999px">
-<svg aria-hidden="true" width="14" height="14" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="#0B3AA4"></circle><path d="M5.6 9.2l2.3 2.3 4.6-4.8" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-<span id="badge">3 products</span>
-</span>
-<div id="item0" style="font-size: 14px; line-height: 1.4">Hire-a-Mind: B2B AI hiring platform</div>
-<div id="item1" style="font-size: 14px; line-height: 1.4">Naiyani: agentic research for Amazon sellers</div>
-<div id="item2" style="font-size: 14px; line-height: 1.4">Teachn.io: hybrid AI tutor, 500+ users</div>
-</div>
-</div>
-<form id="askform" style="margin: 0; background: #F2E3C6; color: #0B3AA4; border-radius: 10px; padding: 12px">
-<div style="font-size: 13px; display: flex; align-items: center; gap: 6px; margin-bottom: 10px">
-<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M6 0l1.5 4.5L12 6 7.5 7.5 6 12 4.5 7.5 0 6l4.5-1.5z" fill="#0B3AA4"></path></svg>
-<span id="mode">Ask anything about my work</span>
-</div>
-<label for="ask" class="sr">Ask about my work</label>
-<div class="askbox" style="display: flex; align-items: center; gap: 8px; background: #0B3AA4; border-radius: 8px; padding: 4px 4px 4px 14px">
-<input id="ask" placeholder="Ask about my work" autocomplete="off" style="flex: 1; min-width: 0; background: transparent; border: 0; color: #FFFFFF; font-family: inherit; font-size: 14px; outline: none; height: 44px">
-<button type="submit" aria-label="Send" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center; flex: none">
-<svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M1 7l12-6-4 12-2-5z" fill="#0B3AA4"></path></svg>
-</button>
-</div>
-</form>
-</div>
-</div>
+  <!-- Main Editorial Portfolio Shell -->
+  <div id="page-shell">
+    <!-- Sticky Translucent Navigation -->
+    <nav aria-label="Main" class="site-nav">
+      <div class="site-nav-inner">
+        <a href="#top" class="logo" data-magnetic="0.2">
+          <svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26">
+            <circle cx="13" cy="13" r="11" fill="none" stroke="#FFFFFF" stroke-width="2.4"></circle>
+            <circle cx="13" cy="13" r="5.5" fill="none" stroke="#F2E3C6" stroke-width="2.2"></circle>
+            <circle cx="13" cy="13" r="1.9" fill="#FFFFFF"></circle>
+          </svg>
+          Ifty
+        </a>
 
-<div class="grp">
-<span class="chip" style="left: 1130px; top: 111px; font-size: 15px; border-radius: 999px; padding: 12px 18px 12px 12px; display: inline-flex; align-items: center; gap: 8px; background: #8A9FD4; color: #0B1E52">
-<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="#0B1E52"></circle><path d="M5.6 9.2l2.3 2.3 4.6-4.8" fill="none" stroke="#8A9FD4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-HKD 230K+ raised
-</span>
-<span class="chip" style="left: 938px; top: 191px; font-size: 15px; border-radius: 999px; padding: 12px 18px 12px 12px; display: inline-flex; align-items: center; gap: 8px; background: #0B3AA4; color: #FFFFFF">
-<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="#FFFFFF"></circle><path d="M5.6 9.2l2.3 2.3 4.6-4.8" fill="none" stroke="#0B3AA4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-500+ users, zero ad spend
-</span>
-<span class="chip" style="left: 938px; top: 463px; font-size: 15px; border-radius: 999px; padding: 12px 18px 12px 12px; display: inline-flex; align-items: center; gap: 8px; background: #0B3AA4; color: #FFFFFF">
-<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="#FFFFFF"></circle><path d="M5.6 9.2l2.3 2.3 4.6-4.8" fill="none" stroke="#0B3AA4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-+45% engagement with RAG
-</span>
-<span class="chip" style="left: 1130px; top: 536px; font-size: 15px; border-radius: 999px; padding: 12px 18px 12px 12px; display: inline-flex; align-items: center; gap: 8px; background: #8A9FD4; color: #0B1E52">
-<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="#0B1E52"></circle><path d="M5.6 9.2l2.3 2.3 4.6-4.8" fill="none" stroke="#8A9FD4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-40% visitor-to-signup
-</span>
-</div>
-</div>
-</section>
+        <div class="nav-links">
+          <a href="#work" class="nav-link">Work</a>
+          <a href="#agent" class="nav-link">Ask my agent</a>
+          <a href="#experience" class="nav-link">Experience</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </div>
 
-<section aria-labelledby="cap-h" class="cap" style="max-width: 1280px; margin: 0 auto; padding: 96px 24px 0; text-align: center">
-<svg aria-hidden="true" width="36" height="36" viewBox="0 0 12 12"><path d="M6 0l1.5 4.5L12 6 7.5 7.5 6 12 4.5 7.5 0 6l4.5-1.5z" fill="#0B3AA4"></path></svg>
-<h2 id="cap-h" style="margin: 28px auto 0; max-width: 860px; font-size: clamp(40px, 5.4vw, 76px); line-height: 1; font-weight: 400; letter-spacing: -0.05em; text-wrap: balance">Agents, platforms and the product around them</h2>
-<p style="margin: 24px auto 0; max-width: 560px; font-size: 20px; line-height: 1.5; color: #3A5BA8">I work across product, engineering and growth. One owner from discovery to launch.</p>
-<div style="margin-top: 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px 32px; text-align: left">
-<div style="border-top: 1px solid #0B3AA4; padding-top: 22px; display: flex; flex-direction: column; gap: 12px">
-<span style="font-size: 14px; color: #3A5BA8">01</span>
-<h3 style="margin: 0; font-size: 28px; font-weight: 400; letter-spacing: -0.035em">Product management</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #2D4C96">Discovery, PRDs, user stories and acceptance criteria engineers can act on, backlogs in Jira and ClickUp, and UAT.</p>
-</div>
-<div style="border-top: 1px solid #0B3AA4; padding-top: 22px; display: flex; flex-direction: column; gap: 12px">
-<span style="font-size: 14px; color: #3A5BA8">02</span>
-<h3 style="margin: 0; font-size: 28px; font-weight: 400; letter-spacing: -0.035em">Agentic AI</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #2D4C96">Multi-model LLMs, tool calling, RAG and multi-agent systems with persistent memory and structured handoffs.</p>
-</div>
-<div style="border-top: 1px solid #0B3AA4; padding-top: 22px; display: flex; flex-direction: column; gap: 12px">
-<span style="font-size: 14px; color: #3A5BA8">03</span>
-<h3 style="margin: 0; font-size: 28px; font-weight: 400; letter-spacing: -0.035em">Growth and monetization</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #2D4C96">Organic funnels, Stripe subscriptions and entitlements, Airwallex payouts, and fundraising.</p>
-</div>
-</div>
-</section>
+        <div class="nav-actions">
+          <button type="button" id="dive-toggle" class="btn-dive" data-enter-dive data-magnetic="0.22" data-cursor="3D">
+            <span class="orb" aria-hidden="true"></span>
+            <span class="dive-txt">Dive 3D</span>
+          </button>
+          <a href="resume.pdf" class="btn-nav-outline" target="_blank" rel="noopener" data-magnetic="0.2">Résumé</a>
+          <a href="mailto:arifinhudaifty@gmail.com" class="btn-nav-solid" data-magnetic="0.25" data-cursor="MAIL">Hire me</a>
+        </div>
+      </div>
+    </nav>
 
-<section id="work" aria-labelledby="work-h" class="work" style="max-width: 1280px; margin: 0 auto; padding: 120px 24px 112px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px; margin-bottom: 36px">
-<h2 id="work-h" style="margin: 0; font-size: clamp(40px, 4.4vw, 60px); line-height: 1; font-weight: 400; letter-spacing: -0.05em">Selected work</h2>
-<p style="margin: 0; max-width: 400px; font-size: 17px; line-height: 1.5; color: #3A5BA8">An agentic research tool and a hybrid AI tutoring platform.</p>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px">
+    <!-- Full-Viewport Ocean Surface Hero -->
+    <header id="top" class="hero-header">
+      <div class="hero-inner">
+        <p class="hero-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          Open to remote AI product roles
+        </p>
 
-<article style="background: #0B3AA4; color: #FFFFFF; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
-<div class="tour tour-dark" data-tour="Naiyani"><div class="tour-tabs" role="tablist" aria-label="Naiyani product tour"><button type="button" role="tab" class="tour-tab" aria-selected="true" data-i="0">Ask Naya<span class="tour-bar"></span></button><button type="button" role="tab" class="tour-tab" aria-selected="false" data-i="1">Search<span class="tour-bar"></span></button><button type="button" role="tab" class="tour-tab" aria-selected="false" data-i="2">Product intel<span class="tour-bar"></span></button><button type="button" role="tab" class="tour-tab" aria-selected="false" data-i="3">History<span class="tour-bar"></span></button></div><button type="button" class="tour-stage" aria-label="Open screenshot full size"><img src="work/naiyani-ask.webp" alt="Ask Naya agent producing a product research analysis" data-cap="The AI agent writes a full selling analysis and flags unreliable marketplace data before any profit math." class="on"  decoding="async"><img src="work/naiyani-search.webp" alt="Naiyani natural-language product search" data-cap="Sellers ask in plain English or search by category, ASIN or UPC." class="" loading="lazy" decoding="async"><img src="work/naiyani-intel.webp" alt="Naiyani product card with revenue and fee estimates" data-cap="Live prices, fees and revenue estimates across Amazon, Walmart, eBay and more in one card." class="" loading="lazy" decoding="async"><img src="work/naiyani-history.webp" alt="Naiyani sales rank history chart" data-cap="Price and sales-rank history from Keepa for every product." class="" loading="lazy" decoding="async"><span class="tour-zoom" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><p class="tour-cap" aria-live="polite">The AI agent writes a full selling analysis and flags unreliable marketplace data before any profit math.</p></div>
-<div style="padding: 28px 28px 30px; display: flex; flex-direction: column; gap: 14px; flex: 1">
-<span style="font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #DCE4FA">Naiyani · AI Product Engineer</span>
-<h3 style="margin: 0; font-size: 32px; line-height: 1.05; font-weight: 400; letter-spacing: -0.04em">Agentic research for Amazon sellers</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #DCE4FA">Rebuilt a data research platform as a fully agentic product with multi-model LLMs, tool calling and connectors, plus a RAG chatbot and live Amazon SP API and Keepa data.</p>
-<div style="margin-top: auto; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.25); display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px">
-<span style="border: 1px solid rgba(255,255,255,0.5); border-radius: 999px; padding: 5px 12px">+45% engagement</span>
-<span style="border: 1px solid rgba(255,255,255,0.5); border-radius: 999px; padding: 5px 12px">95% fewer data errors</span>
-<span style="border: 1px solid rgba(255,255,255,0.5); border-radius: 999px; padding: 5px 12px">Stripe billing</span>
-</div>
-</div>
-</article>
+        <h1 class="hero-title" data-split="hero">
+          I turn <em>LLMs</em> into products people <em>use</em>
+        </h1>
 
-<article style="background: #FFFFFF; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
-<div class="tour tour-light" data-tour="Teachn.io"><div class="tour-tabs" role="tablist" aria-label="Teachn.io product tour"><button type="button" role="tab" class="tour-tab" aria-selected="true" data-i="0">Learn<span class="tour-bar"></span></button><button type="button" role="tab" class="tour-tab" aria-selected="false" data-i="1">Practice<span class="tour-bar"></span></button><button type="button" role="tab" class="tour-tab" aria-selected="false" data-i="2">Ask Nio<span class="tour-bar"></span></button><button type="button" role="tab" class="tour-tab" aria-selected="false" data-i="3">Book a tutor<span class="tour-bar"></span></button></div><button type="button" class="tour-stage" aria-label="Open screenshot full size"><img src="work/teachn-learn.webp" alt="Teachn.io lesson with worked examples" data-cap="Bite-size lessons with worked examples, mapped to IB, IGCSE and A Level syllabuses." class="on"  decoding="async"><img src="work/teachn-practice.webp" alt="Teachn.io practice question marked against the mark scheme" data-cap="Past-paper questions, marked instantly against the official mark scheme." class="" loading="lazy" decoding="async"><img src="work/teachn-ask.webp" alt="Nio AI tutor explaining lost marks" data-cap="Nio, the AI tutor, explains exactly where marks were lost and what to do next." class="" loading="lazy" decoding="async"><img src="work/teachn-tutor.webp" alt="Teachn.io tutor booking dialog" data-cap="When AI is not enough, students book a human tutor in two clicks." class="" loading="lazy" decoding="async"><span class="tour-zoom" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><p class="tour-cap" aria-live="polite">Bite-size lessons with worked examples, mapped to IB, IGCSE and A Level syllabuses.</p></div>
-<div style="padding: 28px 28px 30px; display: flex; flex-direction: column; gap: 14px; flex: 1">
-<span style="font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #3A5BA8">Teachn.io · Product &amp; Growth Engineer</span>
-<h3 style="margin: 0; font-size: 32px; line-height: 1.05; font-weight: 400; letter-spacing: -0.04em">Hybrid human and AI tutor</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #2D4C96">Built 0 to 1 for IB, IGCSE and A Levels. Multi-agent tutor with persistent student memory, mastery verification and frustration detection.</p>
-<div style="margin-top: auto; padding-top: 18px; border-top: 1px solid #D5DCEE; display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px">
-<span style="border: 1px solid #0B3AA4; border-radius: 999px; padding: 5px 12px">500+ users</span>
-<span style="border: 1px solid #0B3AA4; border-radius: 999px; padding: 5px 12px">40% visitor-to-signup</span>
-<span style="border: 1px solid #0B3AA4; border-radius: 999px; padding: 5px 12px">HKD 230K+ raised</span>
-</div>
-</div>
-</article>
-</div>
-</section>
+        <p class="hero-sub">
+          AI product manager and engineer in Dhaka. Nearly 3 years taking AI products from discovery to launch, from multi-agent systems to Stripe billing.
+        </p>
 
-<section id="experience" aria-labelledby="exp-h" class="exp" style="max-width: 1280px; margin: 0 auto; padding: 0 24px 120px; display: flex; flex-wrap: wrap; gap: 56px">
-<div style="flex: 999 1 560px; min-width: 0">
-<h2 id="exp-h" style="margin: 0 0 32px; font-size: clamp(40px, 4.4vw, 60px); line-height: 1; font-weight: 400; letter-spacing: -0.05em">Experience</h2>
-<div style="border-top: 1px solid #0B3AA4">
-<div style="display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 24px 0; border-bottom: 1px solid #C9B48E">
-<span style="flex: 0 0 170px; font-size: 15px; color: #3A5BA8; padding-top: 6px">Aug 2026 – present</span>
-<div style="flex: 1 1 320px; min-width: 0">
-<div style="font-size: 24px; letter-spacing: -0.03em">Product and Innovation Specialist, Inument</div>
-<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: #2D4C96">Own Hire-a-Mind end to end, from specs and prototypes to launch with 4 engineers and QA. Dhaka.</p>
-</div>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 24px 0; border-bottom: 1px solid #C9B48E">
-<span style="flex: 0 0 170px; font-size: 15px; color: #3A5BA8; padding-top: 6px">Aug 2025 – Aug 2026</span>
-<div style="flex: 1 1 320px; min-width: 0">
-<div style="font-size: 24px; letter-spacing: -0.03em">AI Product Engineer, Naiyani</div>
-<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: #2D4C96">Owned all AI features and rebuilt the platform as an agentic product on Azure AI Foundry and Google AI Studio. Remote, Toronto.</p>
-</div>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 24px 0; border-bottom: 1px solid #C9B48E">
-<span style="flex: 0 0 170px; font-size: 15px; color: #3A5BA8; padding-top: 6px">Jan 2024 – present</span>
-<div style="flex: 1 1 320px; min-width: 0">
-<div style="font-size: 24px; letter-spacing: -0.03em">Product &amp; Growth Engineer, Teachn.io</div>
-<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: #2D4C96">Built the platform 0 to 1, grew it to 500+ users with zero ad spend and secured funding. Remote, Hong Kong.</p>
-</div>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 24px 0; border-bottom: 1px solid #C9B48E">
-<span style="flex: 0 0 170px; font-size: 15px; color: #3A5BA8; padding-top: 6px">Education</span>
-<div style="flex: 1 1 320px; min-width: 0">
-<div style="font-size: 24px; letter-spacing: -0.03em">BSc Computer Science, BRAC University</div>
-</div>
-</div>
-</div>
-</div>
-<aside aria-labelledby="rec-h" style="flex: 1 1 320px; min-width: 0">
-<h2 id="rec-h" style="margin: 0 0 32px; font-size: clamp(40px, 4.4vw, 60px); line-height: 1; font-weight: 400; letter-spacing: -0.05em">By the numbers</h2>
-<ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #0B3AA4">
-<li style="display: flex; gap: 14px; align-items: flex-start; padding: 20px 0; border-bottom: 1px solid #C9B48E">
-<svg aria-hidden="true" width="20" height="20" viewBox="0 0 18 18" style="flex: none; margin-top: 2px"><circle cx="9" cy="9" r="8" fill="#0B3AA4"></circle><path d="M5.6 9.2l2.3 2.3 4.6-4.8" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-<div><div style="font-size: 19px; letter-spacing: -0.02em">HKD 230,000+ raised</div><div style="font-size: 14px; color: #3A5BA8; margin-top: 3px">Cyberport, HKSTP and PiCentre, for Teachn.io</div></div>
-</li>
-<li style="display: flex; gap: 14px; align-items: flex-start; padding: 20px 0; border-bottom: 1px solid #C9B48E">
-<svg aria-hidden="true" width="20" height="20" viewBox="0 0 18 18" style="flex: none; margin-top: 2px"><circle cx="9" cy="9" r="8" fill="#0B3AA4"></circle><path d="M5.6 9.2l2.3 2.3 4.6-4.8" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-<div><div style="font-size: 19px; letter-spacing: -0.02em">500+ users, zero ad spend</div><div style="font-size: 14px; color: #3A5BA8; margin-top: 3px">40% visitor-to-signup, 100+ concurrent students</div></div>
-</li>
-<li style="display: flex; gap: 14px; align-items: flex-start; padding: 20px 0; border-bottom: 1px solid #C9B48E">
-<svg aria-hidden="true" width="20" height="20" viewBox="0 0 18 18" style="flex: none; margin-top: 2px"><circle cx="9" cy="9" r="8" fill="#0B3AA4"></circle><path d="M5.6 9.2l2.3 2.3 4.6-4.8" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-<div><div style="font-size: 19px; letter-spacing: -0.02em">80% faster delivery</div><div style="font-size: 14px; color: #3A5BA8; margin-top: 3px">After the Naiyani UI/UX revamp</div></div>
-</li>
-<li style="display: flex; gap: 14px; align-items: flex-start; padding: 20px 0; border-bottom: 1px solid #C9B48E">
-<svg aria-hidden="true" width="20" height="20" viewBox="0 0 18 18" style="flex: none; margin-top: 2px"><circle cx="9" cy="9" r="8" fill="#0B3AA4"></circle><path d="M5.6 9.2l2.3 2.3 4.6-4.8" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-<div><div style="font-size: 19px; letter-spacing: -0.02em">Compliance ready</div><div style="font-size: 14px; color: #3A5BA8; margin-top: 3px">GDPR, SOC 2, FERPA and COPPA</div></div>
-</li>
-</ul>
-</aside>
-</section>
+        <div class="hero-cta-row">
+          <a href="#work" class="cta-btn cta-primary" data-magnetic="0.28" data-cursor="WORK">
+            <span>See my work</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+          <a href="#agent" class="cta-btn cta-secondary" data-magnetic="0.28" data-cursor="ASK">
+            <span>Ask my agent</span>
+          </a>
+          <button type="button" id="hero-dive-btn" class="cta-btn cta-ghost-3d" data-enter-dive data-magnetic="0.24" data-cursor="ORBIT">
+            <span>Explore 3D ocean</span>
+            <span aria-hidden="true">◎</span>
+          </button>
+        </div>
+      </div>
 
-<footer id="contact" class="foot" style="position: relative; overflow: hidden; background: #0B3AA4; color: #FFFFFF; padding: 128px 24px 40px; text-align: center">
-<svg aria-hidden="true" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" style="position: absolute; left: 0; bottom: 0; width: 100%; height: 100%">
-<g filter="url(#wob)" fill="none" stroke="#1A4BC2" stroke-linecap="round">
-<ellipse cx="720" cy="560" rx="260" ry="88" stroke-width="18" stroke-dasharray="58 12 9 16"></ellipse>
-<ellipse cx="720" cy="560" rx="420" ry="142" stroke-width="22" stroke-dasharray="96 16 13 22"></ellipse>
-<ellipse cx="720" cy="560" rx="600" ry="203" stroke-width="26" stroke-dasharray="140 20 17 28"></ellipse>
-<ellipse cx="720" cy="560" rx="800" ry="270" stroke-width="30" stroke-dasharray="186 26 21 36"></ellipse>
-</g>
-</svg>
-<svg aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: overlay; opacity: 0.45">
-<filter id="noiseB"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter>
-<rect width="100%" height="100%" filter="url(#noiseB)"></rect>
-</svg>
-<div style="position: relative">
-<h2 style="margin: 0 auto; max-width: 860px; font-size: clamp(44px, 6vw, 88px); line-height: 0.98; font-weight: 400; letter-spacing: -0.055em; text-wrap: balance">Let's ship your AI product</h2>
-<p style="margin: 24px auto 0; max-width: 560px; font-size: 20px; line-height: 1.5; color: #DCE4FA; font-weight: 300">Open to remote AI Product Manager, AI Product Engineer and Product Engineer roles, plus freelance AI product work.</p>
-<div class="cta" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 36px">
-<a href="https://calendly.com/arifinhudaifty/30min" target="_blank" rel="noopener" style="background: #FFFFFF; color: #0B3AA4; text-decoration: none; padding: 21px 36px; font-size: 19px; font-weight: 500">Book a 30-min call</a>
-<a href="mailto:arifinhudaifty@gmail.com" style="background: #F2E3C6; color: #0B3AA4; text-decoration: none; padding: 21px 36px; font-size: 19px; font-weight: 500">arifinhudaifty@gmail.com</a>
-<a href="https://www.linkedin.com/in/arifinhudaifty" style="border: 1px solid rgba(255,255,255,0.55); color: #FFFFFF; text-decoration: none; padding: 21px 32px; font-size: 19px">LinkedIn</a>
-<a href="resume.pdf" target="_blank" rel="noopener" style="border: 1px solid rgba(255,255,255,0.55); color: #FFFFFF; text-decoration: none; padding: 21px 32px; font-size: 19px">Résumé (PDF)</a>
-</div>
-</div>
-<div class="footbar" style="position: relative; max-width: 1280px; margin: 112px auto 0; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.25); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; font-size: 14px; color: #DCE4FA">
-<span>Arifin Huda Ifty · Dhaka, Bangladesh</span>
-<span>Local time in Dhaka: <span id="dhaka"></span></span>
-<span>© 2026</span>
-</div>
-</footer>
-</div>
+      <div class="hero-telemetry">
+        <span>23.81°N 90.41°E · DHAKA · UTC+6</span>
+        <span class="hero-scroll-cue">
+          <span>Scroll to dive</span>
+          <span class="scroll-line" aria-hidden="true"></span>
+        </span>
+        <span>CLICK OCEAN TO SEND RIPPLES</span>
+      </div>
+    </header>
 
-<div id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer"><button type="button" class="lb-btn lb-close" aria-label="Close">&#x2715;</button><button type="button" class="lb-btn lb-prev" aria-label="Previous">&#x2039;</button><img alt=""><p></p><button type="button" class="lb-btn lb-next" aria-label="Next">&#x203A;</button></div>
-<script>
-(function () {
-  var qs = [
-    { label: "What's your stack?", lead: 'Hosted models, a modern web stack and real billing.', badge: 'Stack', items: ['AI: Azure AI Foundry, OpenRouter, Vercel AI SDK', 'Web: Next.js, Django, PostgreSQL with pgvector', 'Payments: Stripe and Airwallex'] },
-    { label: 'What have you shipped?', lead: 'Three AI products, each taken from discovery to launch.', badge: '3 products', items: ['Hire-a-Mind: B2B AI hiring platform', 'Naiyani: agentic research for Amazon sellers', 'Teachn.io: hybrid AI tutor, 500+ users'] },
-    { label: 'Show me agent work', lead: 'Two agentic rebuilds, each in production.', badge: 'Agentic', items: ['Teachn.io: specialist agent hierarchies with memory', 'Naiyani: multi-model LLMs, tools and connectors', 'RAG chatbot that lifted engagement 45%'] },
-    { label: 'Open to new roles?', lead: 'Yes, with remote teams.', badge: 'Available', items: ['AI Product Manager', 'AI Product Engineer or Product Engineer', 'Based in Dhaka, UTC+6'] },
-    { label: '', lead: 'I know four topics. Try one of these:', badge: 'Try asking', items: ["What's your stack?", 'What have you shipped?', 'Show me agent work'] }
-  ];
-  var chips = Array.prototype.slice.call(document.querySelectorAll('.qchip'));
-  var input = document.getElementById('ask');
-  var q = 1;
+    <!-- Curved Coastal Shore Crest Transition -->
+    <div class="shore-crest" aria-hidden="true">
+      <svg viewBox="0 0 1440 140" preserveAspectRatio="none">
+        <path d="M0,115 Q720,-22 1440,115 L1440,142 L0,142 Z" fill="#F2E3C6"></path>
+      </svg>
+    </div>
 
-  function show(i, typed) {
-    q = i;
-    document.getElementById('asked').textContent = typed || qs[i].label;
-    document.getElementById('lead').textContent = qs[i].lead;
-    document.getElementById('lead').style.whiteSpace = '';
-    document.getElementById('badge').textContent = qs[i].badge;
-    for (var k = 0; k < 3; k++) document.getElementById('item' + k).textContent = qs[i].items[k];
-    document.getElementById('list').style.display = '';
-    document.querySelector('.convo').scrollTop = 0;
-    chips.forEach(function (c) {
-      var on = Number(c.getAttribute('data-q')) === i;
-      c.setAttribute('aria-pressed', on ? 'true' : 'false');
-      c.style.background = on ? '#0B3AA4' : '#FFFFFF';
-      c.style.color = on ? '#FFFFFF' : '#0B3AA4';
-    });
-  }
+    <!-- Coastal Sand Editorial Main Surface -->
+    <main class="sand-surface">
+      <!-- Kinetic Velocity-Reactive Brand Strip -->
+      <section aria-labelledby="built-h" class="built-section">
+        <div class="built-header">
+          <h2 id="built-h" class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Where I've built
+          </h2>
+          <span class="eyebrow">0 → 1 AI PRODUCTS · REMOTE GLOBALLY</span>
+        </div>
 
-  chips.forEach(function (c) {
-    c.addEventListener('click', function () { show(Number(c.getAttribute('data-q'))); });
-  });
+        <div class="built-marquee" aria-label="Companies and products built: Inument, Naiyani, Teachn.io">
+          <div class="marquee-track">
+            <span class="marquee-item">Inument <span class="marquee-sep" aria-hidden="true"></span></span>
+            <span class="marquee-item italic-accent">Naiyani <span class="marquee-sep" aria-hidden="true"></span></span>
+            <span class="marquee-item">Teachn.io <span class="marquee-sep" aria-hidden="true"></span></span>
+            <span class="marquee-item italic-accent">Hire-a-Mind <span class="marquee-sep" aria-hidden="true"></span></span>
+            <span class="marquee-item">Inument <span class="marquee-sep" aria-hidden="true"></span></span>
+            <span class="marquee-item italic-accent">Naiyani <span class="marquee-sep" aria-hidden="true"></span></span>
+            <span class="marquee-item">Teachn.io <span class="marquee-sep" aria-hidden="true"></span></span>
+            <span class="marquee-item italic-accent">Hire-a-Mind <span class="marquee-sep" aria-hidden="true"></span></span>
+          </div>
+          <div class="marquee-track" aria-hidden="true">
+            <span class="marquee-item">Inument <span class="marquee-sep"></span></span>
+            <span class="marquee-item italic-accent">Naiyani <span class="marquee-sep"></span></span>
+            <span class="marquee-item">Teachn.io <span class="marquee-sep"></span></span>
+            <span class="marquee-item italic-accent">Hire-a-Mind <span class="marquee-sep"></span></span>
+            <span class="marquee-item">Inument <span class="marquee-sep"></span></span>
+            <span class="marquee-item italic-accent">Naiyani <span class="marquee-sep"></span></span>
+            <span class="marquee-item">Teachn.io <span class="marquee-sep"></span></span>
+            <span class="marquee-item italic-accent">Hire-a-Mind <span class="marquee-sep"></span></span>
+          </div>
+        </div>
+      </section>
 
-  var WORKER_URL = 'https://ifty-chat.leftover-web.workers.dev'; // set to the Cloudflare Worker URL to enable live AI answers
-  var history = [], busy = false;
+      <!-- Ask My Agent — Neural Ocean Node Stage -->
+      <section id="agent" aria-labelledby="agent-h" class="agent-section">
+        <div class="section-intro-center">
+          <p class="eyebrow" style="justify-content:center">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Live Portfolio Agent
+          </p>
+          <h2 id="agent-h" class="section-title" data-split="scroll">
+            Ask my <em>agent</em> anything
+          </h2>
+          <p class="section-sub">
+            Pick a signal chip or type your own question about my stack, agent architectures, shipped products, or availability.
+          </p>
+        </div>
 
-  function route(t) {
-    var l = t.toLowerCase(), i = 4;
-    if (/role|hire|hiring|job|open|availab|remote|freelance/.test(l)) i = 3;
-    else if (/agent|memory|architect|multi/.test(l)) i = 2;
-    else if (/stack|tech|tool|model|llm|azure|vercel|sdk/.test(l)) i = 0;
-    else if (/ship|built|build|project|product|work|portfolio/.test(l)) i = 1;
-    return i;
-  }
+        <div class="agent-stage">
+          <svg class="wires" aria-hidden="true" viewBox="-120 0 1440 620">
+            <!-- Base curved neural wires -->
+            <path class="wire-base" d="M-120 38 Q160 155 402 252"></path>
+            <path class="wire-base" d="M402 412 Q160 512 -120 608"></path>
+            <path class="wire-base" d="M798 252 Q1040 155 1320 38"></path>
+            <path class="wire-base" d="M798 412 Q1040 512 1320 608"></path>
+            <!-- Animated signal pulses -->
+            <path class="wire-pulse p1" d="M-120 38 Q160 155 402 252"></path>
+            <path class="wire-pulse p2" d="M-120 608 Q160 512 402 412"></path>
+            <path class="wire-pulse p3" d="M798 252 Q1040 155 1320 38"></path>
+            <path class="wire-pulse p4" d="M798 412 Q1040 512 1320 608"></path>
+            <!-- Junction nodes -->
+            <circle class="wire-node" cx="402" cy="252" r="4.5"></circle>
+            <circle class="wire-node" cx="402" cy="412" r="4.5"></circle>
+            <circle class="wire-node" cx="798" cy="252" r="4.5"></circle>
+            <circle class="wire-node" cx="798" cy="412" r="4.5"></circle>
+            <circle class="wire-node" cx="165" cy="154" r="4"></circle>
+            <circle class="wire-node" cx="165" cy="502" r="4"></circle>
+            <circle class="wire-node" cx="1035" cy="154" r="4"></circle>
+            <circle class="wire-node" cx="1035" cy="502" r="4"></circle>
+          </svg>
 
-  function showLive(t, reply) {
-    chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); c.style.background = '#FFFFFF'; c.style.color = '#0B3AA4'; });
-    document.getElementById('asked').textContent = t;
-    var lead = document.getElementById('lead'); lead.textContent = ''; lead.style.whiteSpace = 'pre-line';
-    reply.split(/(https?:\/\/[^\s)]+)/).forEach(function (part, n) {
-      if (n % 2) {
-        var a = document.createElement('a'); a.href = part.replace(/[.,]$/, ''); a.textContent = /calendly/.test(part) ? 'calendly.com/arifinhudaifty' : part.replace(/^https?:\/\//, '').replace(/[.,]$/, '');
-        a.target = '_blank'; a.rel = 'noopener'; a.style.cssText = 'color:#FFFFFF;text-decoration:underline;font-weight:500';
-        lead.appendChild(a);
-      } else lead.appendChild(document.createTextNode(part));
-    });
-    document.getElementById('list').style.display = 'none';
-    document.querySelector('.convo').scrollTop = 0;
-  }
+          <!-- Prompt Chips (Left) -->
+          <div class="chip-group">
+            <button type="button" class="chip qchip" data-q="0" aria-pressed="false" data-cursor="ASK" style="left: 72px; top: 112px">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M7 7.2a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><circle cx="9" cy="12.8" r="0.9" fill="currentColor"></circle></svg>
+              What's your stack?
+            </button>
+            <button type="button" class="chip qchip" data-q="1" aria-pressed="true" data-cursor="ASK" style="left: 256px; top: 192px">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M7 7.2a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><circle cx="9" cy="12.8" r="0.9" fill="currentColor"></circle></svg>
+              What have you shipped?
+            </button>
+            <button type="button" class="chip qchip" data-q="2" aria-pressed="false" data-cursor="ASK" style="left: 256px; top: 462px">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M7 7.2a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><circle cx="9" cy="12.8" r="0.9" fill="currentColor"></circle></svg>
+              Show me agent work
+            </button>
+            <button type="button" class="chip qchip" data-q="3" aria-pressed="false" data-cursor="ASK" style="left: 72px; top: 536px">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M7 7.2a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><circle cx="9" cy="12.8" r="0.9" fill="currentColor"></circle></svg>
+              Open to new roles?
+            </button>
+          </div>
 
-  document.getElementById('askform').addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (busy) return;
-    var t = input.value.trim();
-    if (!t) { show((q + 1) % 4); return; }
-    input.value = '';
-    if (!WORKER_URL) { show(route(t), t); return; }
-    busy = true;
-    var form = document.getElementById('askform');
-    form.classList.add('busy'); input.disabled = true;
-    chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); c.style.background = '#FFFFFF'; c.style.color = '#0B3AA4'; });
-    document.getElementById('asked').textContent = t;
-    document.getElementById('lead').innerHTML = '<span class="dots" aria-label="Thinking"><span></span><span></span><span></span></span>';
-    document.getElementById('list').style.display = 'none';
-    var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 20000);
-    fetch(WORKER_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: t, history: history }),
-      signal: ctl.signal
-    }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (d) {
-        if (!d.reply) throw new Error('empty');
-        showLive(t, d.reply);
-        history.push({ role: 'user', content: t }, { role: 'assistant', content: d.reply });
-        history = history.slice(-6);
-      })
-      .catch(function () { show(route(t), t); })
-      .then(function () { clearTimeout(timer); busy = false; form.classList.remove('busy'); input.disabled = false; input.focus({ preventScroll: true }); });
-  });
+          <!-- Central Agent Card -->
+          <div class="agent-card">
+            <div class="agent-card-header">
+              <div class="agent-avatar">
+                <svg aria-hidden="true" width="24" height="24" viewBox="0 0 26 26">
+                  <circle cx="13" cy="13" r="11" fill="none" stroke="#FFFFFF" stroke-width="2.4"></circle>
+                  <circle cx="13" cy="13" r="5.5" fill="none" stroke="#F2E3C6" stroke-width="2.2"></circle>
+                  <circle cx="13" cy="13" r="1.8" fill="#FFFFFF"></circle>
+                </svg>
+              </div>
+              <div style="flex: 1; min-width: 0">
+                <div style="font-size: 17px; font-weight: 500">Ifty's Agent</div>
+                <div style="font-size: 13px; color: var(--ocean-muted)">Answers from my portfolio</div>
+              </div>
+              <svg aria-hidden="true" width="20" height="6" viewBox="0 0 20 6">
+                <circle cx="3" cy="3" r="2.2" fill="#0B3AA4"></circle>
+                <circle cx="10" cy="3" r="2.2" fill="#0B3AA4"></circle>
+                <circle cx="17" cy="3" r="2.2" fill="#0B3AA4"></circle>
+              </svg>
+            </div>
 
-  function tick() {
-    var el = document.getElementById('dhaka');
-    try {
-      el.textContent = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Dhaka', hour: 'numeric', minute: '2-digit' }).format(new Date());
-    } catch (err) { el.textContent = 'UTC+6'; }
-  }
-  tick();
-  setInterval(tick, 30000);
-})();
+            <div class="agent-card-body">
+              <div aria-live="polite" class="convo" data-lenis-prevent>
+                <div class="msg-user" id="asked">What have you shipped?</div>
+                <div class="msg-agent">
+                  <div class="msg-agent-icon">
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 26 26">
+                      <circle cx="13" cy="13" r="11" fill="none" stroke="#0B3AA4" stroke-width="2.5"></circle>
+                      <circle cx="13" cy="13" r="5.5" fill="none" stroke="#0B3AA4" stroke-width="2.5"></circle>
+                      <circle cx="13" cy="13" r="1.8" fill="#0B3AA4"></circle>
+                    </svg>
+                  </div>
+                  <div style="min-width: 0">
+                    <div style="font-size: 15px; font-weight: 500">Ifty's Agent</div>
+                    <div style="font-size: 14px; line-height: 1.46; color: var(--ocean-mist); margin-top: 2px" id="lead">Three AI products, each taken from discovery to launch.</div>
+                  </div>
+                </div>
+                <div id="list" class="msg-list">
+                  <span class="msg-badge">
+                    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="#0B3AA4"></circle><path d="M5.6 9.2l2.3 2.3 4.6-4.8" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    <span id="badge">3 products</span>
+                  </span>
+                  <div id="item0" class="msg-item">Hire-a-Mind: B2B AI hiring platform</div>
+                  <div id="item1" class="msg-item">Naiyani: agentic research for Amazon sellers</div>
+                  <div id="item2" class="msg-item">Teachn.io: hybrid AI tutor, 500+ users</div>
+                </div>
+              </div>
 
-(function(){
-  var svg=document.querySelector('header svg[viewBox="0 0 1440 660"]');
-  if(!svg||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var g=svg.querySelector('g[filter="url(#wob)"]');
-  if(!g)return;
-  g.classList.add('flow');
-  g.querySelectorAll('ellipse').forEach(function(el,i){
-    var a=(el.getAttribute('stroke-dasharray')||'4 4').split(/\s+/).map(Number);
-    if(a.length%2)a=a.concat(a);
-    var p=a.reduce(function(x,y){return x+y},0);
-    var dur=44+(i%5)*6, speed=26-(i%11)*1.6;
-    var travel=Math.max(1,Math.round(speed*dur/p))*p*(i%2?-1:1);
-    el.style.setProperty('--t',travel+'px');
-    el.style.setProperty('--d',dur+'s');
-  });
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(e){g.classList.toggle('paused',!e[0].isIntersecting)}).observe(svg);
-  }
-  document.addEventListener('visibilitychange',function(){g.classList.toggle('paused',document.hidden)});
-})();
+              <form id="askform" class="ask-form">
+                <div class="ask-form-label">
+                  <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M6 0l1.5 4.5L12 6 7.5 7.5 6 12 4.5 7.5 0 6l4.5-1.5z" fill="#0B3AA4"></path></svg>
+                  <span id="mode">Ask anything about my work</span>
+                </div>
+                <label for="ask" class="sr">Ask about my work</label>
+                <div class="askbox">
+                  <input id="ask" placeholder="Ask about my work" autocomplete="off">
+                  <button type="submit" class="ask-submit" aria-label="Send">
+                    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M1 7l12-6-4 12-2-5z" fill="#0B3AA4"></path></svg>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
 
-(function(){
-  var MS=5000, reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var lb=document.getElementById('lightbox'), lbImg=lb.querySelector('img'), lbCap=lb.querySelector('p'), cur=null, lastFocus=null;
-  document.querySelectorAll('[data-tour]').forEach(function(t){
-    var tabs=[].slice.call(t.querySelectorAll('.tour-tab')), imgs=[].slice.call(t.querySelectorAll('.tour-stage img')), cap=t.querySelector('.tour-cap'), i=0, timer=null, visible=false, stopped=reduce;
-    t.style.setProperty('--tour-ms',MS+'ms');
-    function go(n){i=(n+imgs.length)%imgs.length;tabs.forEach(function(b,k){b.setAttribute('aria-selected',k===i?'true':'false');b.tabIndex=k===i?0:-1});imgs.forEach(function(im,k){im.classList.toggle('on',k===i)});cap.textContent=imgs[i].getAttribute('data-cap');var nx=imgs[(i+1)%imgs.length];if(nx.loading==='lazy')nx.loading='eager';restart()}
-    function restart(){clearTimeout(timer);t.classList.remove('playing');if(stopped||!visible||document.hidden)return;void t.offsetWidth;t.classList.add('playing');timer=setTimeout(function(){go(i+1)},MS)}
-    function stop(){stopped=true;clearTimeout(timer);t.classList.remove('playing')}
-    tabs.forEach(function(b,k){b.addEventListener('click',function(){stop();go(k)});b.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();stop();go(i+(e.key==='ArrowRight'?1:-1));tabs[i].focus()}})});
-    t.querySelector('.tour-stage').addEventListener('click',function(){stop();open({imgs:imgs,go:go,get i(){return i}})});
-    if('IntersectionObserver' in window)new IntersectionObserver(function(e){visible=e[0].isIntersecting;restart()},{threshold:.5}).observe(t);
-    document.addEventListener('visibilitychange',restart);
-    go(0);
-  });
-  function show(){var im=cur.imgs[cur.i];lbImg.src=im.src;lbImg.alt=im.alt;lbCap.textContent=im.getAttribute('data-cap')}
-  function open(c){cur=c;lastFocus=document.activeElement;show();lb.classList.add('open');document.body.style.overflow='hidden';lb.querySelector('.lb-close').focus()}
-  function close(){lb.classList.remove('open');document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
-  function step(d){cur.go(cur.i+d);show()}
-  lb.querySelector('.lb-close').addEventListener('click',close);
-  lb.querySelector('.lb-prev').addEventListener('click',function(){step(-1)});
-  lb.querySelector('.lb-next').addEventListener('click',function(){step(1)});
-  lb.addEventListener('click',function(e){if(e.target===lb)close()});
-  document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();else if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1)});
-  var sx=null;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)step(dx<0?1:-1);sx=null});
-})();
-</script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3aece978564a4dceaff444bc02eec9ac"}'></script><!-- End Cloudflare Web Analytics -->
+          <!-- Impact Metric Pills (Right) -->
+          <div class="chip-group">
+            <span class="chip mchip mchip-soft" style="left: 1128px; top: 112px">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="#071949"></circle><path d="M5.6 9.2l2.3 2.3 4.6-4.8" fill="none" stroke="#8AA2DC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              HKD 230K+ raised
+            </span>
+            <span class="chip mchip mchip-dark" style="left: 944px; top: 192px">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="#F2E3C6"></circle><path d="M5.6 9.2l2.3 2.3 4.6-4.8" fill="none" stroke="#0B3AA4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              500+ users, zero ad spend
+            </span>
+            <span class="chip mchip mchip-dark" style="left: 944px; top: 462px">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="#F2E3C6"></circle><path d="M5.6 9.2l2.3 2.3 4.6-4.8" fill="none" stroke="#0B3AA4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              +45% engagement with RAG
+            </span>
+            <span class="chip mchip mchip-soft" style="left: 1128px; top: 536px">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="#071949"></circle><path d="M5.6 9.2l2.3 2.3 4.6-4.8" fill="none" stroke="#8AA2DC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              40% visitor-to-signup
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Capabilities Section -->
+      <section id="capabilities" aria-labelledby="cap-h" class="cap-section">
+        <div class="section-intro-center">
+          <svg aria-hidden="true" width="32" height="32" viewBox="0 0 12 12" style="margin: 0 auto 16px">
+            <path d="M6 0l1.5 4.5L12 6 7.5 7.5 6 12 4.5 7.5 0 6l4.5-1.5z" fill="#0B3AA4"></path>
+          </svg>
+          <h2 id="cap-h" class="section-title" data-split="scroll">
+            Agents, platforms and the <em>product</em> around them
+          </h2>
+          <p class="section-sub">
+            I work across product, engineering and growth. One owner from discovery to launch.
+          </p>
+        </div>
+
+        <div class="cap-grid">
+          <div class="cap-card">
+            <span class="cap-num">01 / DISCOVERY → LAUNCH</span>
+            <h3>Product management</h3>
+            <p>Discovery, PRDs, user stories and acceptance criteria engineers can act on, backlogs in Jira and ClickUp, and UAT.</p>
+            <span class="cap-watermark" aria-hidden="true">01</span>
+          </div>
+
+          <div class="cap-card">
+            <span class="cap-num">02 / MULTI-MODEL SYSTEMS</span>
+            <h3>Agentic AI</h3>
+            <p>Multi-model LLMs, tool calling, RAG and multi-agent systems with persistent memory and structured handoffs.</p>
+            <span class="cap-watermark" aria-hidden="true">02</span>
+          </div>
+
+          <div class="cap-card">
+            <span class="cap-num">03 / REVENUE &amp; TRACTION</span>
+            <h3>Growth and monetization</h3>
+            <p>Organic funnels, Stripe subscriptions and entitlements, Airwallex payouts, and fundraising.</p>
+            <span class="cap-watermark" aria-hidden="true">03</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Selected Work Section -->
+      <section id="work" aria-labelledby="work-h" class="work-section">
+        <div class="work-header">
+          <div>
+            <p class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              Interactive Product Tours
+            </p>
+            <h2 id="work-h" class="section-title" data-split="scroll">
+              Selected <em>work</em>
+            </h2>
+          </div>
+          <p class="work-sub">An agentic research tool and a hybrid AI tutoring platform. Click any screen to inspect full size.</p>
+        </div>
+
+        <div class="work-grid">
+          <!-- Naiyani Showcase -->
+          <article class="work-card work-card-dark">
+            <div class="tour tour-dark" data-tour="Naiyani">
+              <div class="tour-tabs" role="tablist" aria-label="Naiyani product tour">
+                <button type="button" role="tab" class="tour-tab" aria-selected="true" data-i="0">Ask Naya<span class="tour-bar"></span></button>
+                <button type="button" role="tab" class="tour-tab" aria-selected="false" data-i="1">Search<span class="tour-bar"></span></button>
+                <button type="button" role="tab" class="tour-tab" aria-selected="false" data-i="2">Product intel<span class="tour-bar"></span></button>
+                <button type="button" role="tab" class="tour-tab" aria-selected="false" data-i="3">History<span class="tour-bar"></span></button>
+              </div>
+              <button type="button" class="tour-stage" aria-label="Open screenshot full size" data-cursor="ZOOM">
+                <img src="work/naiyani-ask.webp" alt="Ask Naya agent producing a product research analysis" data-cap="The AI agent writes a full selling analysis and flags unreliable marketplace data before any profit math." class="on" decoding="async">
+                <img src="work/naiyani-search.webp" alt="Naiyani natural-language product search" data-cap="Sellers ask in plain English or search by category, ASIN or UPC." loading="lazy" decoding="async">
+                <img src="work/naiyani-intel.webp" alt="Naiyani product card with revenue and fee estimates" data-cap="Live prices, fees and revenue estimates across Amazon, Walmart, eBay and more in one card." loading="lazy" decoding="async">
+                <img src="work/naiyani-history.webp" alt="Naiyani sales rank history chart" data-cap="Price and sales-rank history from Keepa for every product." loading="lazy" decoding="async">
+                <span class="tour-zoom" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg>
+                </span>
+              </button>
+              <p class="tour-cap" aria-live="polite">The AI agent writes a full selling analysis and flags unreliable marketplace data before any profit math.</p>
+            </div>
+
+            <div class="work-body">
+              <span class="work-role">Naiyani · AI Product Engineer</span>
+              <h3>Agentic research for Amazon sellers</h3>
+              <p>Rebuilt a data research platform as a fully agentic product with multi-model LLMs, tool calling and connectors, plus a RAG chatbot and live Amazon SP API and Keepa data.</p>
+              <div class="work-tags">
+                <span class="work-tag">+45% engagement</span>
+                <span class="work-tag">95% fewer data errors</span>
+                <span class="work-tag">Stripe billing</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Teachn.io Showcase -->
+          <article class="work-card work-card-light">
+            <div class="tour tour-light" data-tour="Teachn.io">
+              <div class="tour-tabs" role="tablist" aria-label="Teachn.io product tour">
+                <button type="button" role="tab" class="tour-tab" aria-selected="true" data-i="0">Learn<span class="tour-bar"></span></button>
+                <button type="button" role="tab" class="tour-tab" aria-selected="false" data-i="1">Practice<span class="tour-bar"></span></button>
+                <button type="button" role="tab" class="tour-tab" aria-selected="false" data-i="2">Ask Nio<span class="tour-bar"></span></button>
+                <button type="button" role="tab" class="tour-tab" aria-selected="false" data-i="3">Book a tutor<span class="tour-bar"></span></button>
+              </div>
+              <button type="button" class="tour-stage" aria-label="Open screenshot full size" data-cursor="ZOOM">
+                <img src="work/teachn-learn.webp" alt="Teachn.io lesson with worked examples" data-cap="Bite-size lessons with worked examples, mapped to IB, IGCSE and A Level syllabuses." class="on" decoding="async">
+                <img src="work/teachn-practice.webp" alt="Teachn.io practice question marked against the mark scheme" data-cap="Past-paper questions, marked instantly against the official mark scheme." loading="lazy" decoding="async">
+                <img src="work/teachn-ask.webp" alt="Nio AI tutor explaining lost marks" data-cap="Nio, the AI tutor, explains exactly where marks were lost and what to do next." loading="lazy" decoding="async">
+                <img src="work/teachn-tutor.webp" alt="Teachn.io tutor booking dialog" data-cap="When AI is not enough, students book a human tutor in two clicks." loading="lazy" decoding="async">
+                <span class="tour-zoom" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg>
+                </span>
+              </button>
+              <p class="tour-cap" aria-live="polite">Bite-size lessons with worked examples, mapped to IB, IGCSE and A Level syllabuses.</p>
+            </div>
+
+            <div class="work-body">
+              <span class="work-role">Teachn.io · Product &amp; Growth Engineer</span>
+              <h3>Hybrid human and AI tutor</h3>
+              <p>Built 0 to 1 for IB, IGCSE and A Levels. Multi-agent tutor with persistent student memory, mastery verification and frustration detection.</p>
+              <div class="work-tags">
+                <span class="work-tag">500+ users</span>
+                <span class="work-tag">40% visitor-to-signup</span>
+                <span class="work-tag">HKD 230K+ raised</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Experience & By The Numbers -->
+      <section id="experience" aria-labelledby="exp-h" class="exp-section">
+        <div>
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Career Log
+          </p>
+          <h2 id="exp-h" class="exp-col-title" data-split="scroll">Experience</h2>
+          <div class="hairline-rule" aria-hidden="true"></div>
+
+          <div class="exp-list">
+            <div class="exp-row">
+              <span class="exp-date">Aug 2026 – present</span>
+              <div>
+                <div class="exp-role">Product and Innovation Specialist, Inument</div>
+                <p class="exp-desc">Own Hire-a-Mind end to end, from specs and prototypes to launch with 4 engineers and QA. Dhaka.</p>
+              </div>
+            </div>
+
+            <div class="exp-row">
+              <span class="exp-date">Aug 2025 – Aug 2026</span>
+              <div>
+                <div class="exp-role">AI Product Engineer, Naiyani</div>
+                <p class="exp-desc">Owned all AI features and rebuilt the platform as an agentic product on Azure AI Foundry and Google AI Studio. Remote, Toronto.</p>
+              </div>
+            </div>
+
+            <div class="exp-row">
+              <span class="exp-date">Jan 2024 – present</span>
+              <div>
+                <div class="exp-role">Product &amp; Growth Engineer, Teachn.io</div>
+                <p class="exp-desc">Built the platform 0 to 1, grew it to 500+ users with zero ad spend and secured funding. Remote, Hong Kong.</p>
+              </div>
+            </div>
+
+            <div class="exp-row">
+              <span class="exp-date">Education</span>
+              <div>
+                <div class="exp-role">BSc Computer Science, BRAC University</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside aria-labelledby="rec-h">
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Impact Telemetry
+          </p>
+          <h2 id="rec-h" class="exp-col-title" data-split="scroll">By the numbers</h2>
+          <div class="hairline-rule" aria-hidden="true"></div>
+
+          <ul class="stats-list">
+            <li class="stat-row">
+              <svg class="stat-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="#0B3AA4"></circle><path d="M5.6 9.2l2.3 2.3 4.6-4.8" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <div>
+                <div class="stat-value">
+                  <span data-count="230000" data-prefix="HKD " data-suffix="+">HKD 230,000+</span> raised
+                </div>
+                <div class="stat-sub">Cyberport, HKSTP and PiCentre, for Teachn.io</div>
+              </div>
+            </li>
+
+            <li class="stat-row">
+              <svg class="stat-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="#0B3AA4"></circle><path d="M5.6 9.2l2.3 2.3 4.6-4.8" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <div>
+                <div class="stat-value">
+                  <span data-count="500" data-suffix="+">500+</span> users, zero ad spend
+                </div>
+                <div class="stat-sub">40% visitor-to-signup, 100+ concurrent students</div>
+              </div>
+            </li>
+
+            <li class="stat-row">
+              <svg class="stat-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="#0B3AA4"></circle><path d="M5.6 9.2l2.3 2.3 4.6-4.8" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <div>
+                <div class="stat-value">
+                  <span data-count="80" data-suffix="%">80%</span> faster delivery
+                </div>
+                <div class="stat-sub">After the Naiyani UI/UX revamp</div>
+              </div>
+            </li>
+
+            <li class="stat-row">
+              <svg class="stat-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="#0B3AA4"></circle><path d="M5.6 9.2l2.3 2.3 4.6-4.8" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <div>
+                <div class="stat-value">Compliance ready</div>
+                <div class="stat-sub">GDPR, SOC 2, FERPA and COPPA</div>
+              </div>
+            </li>
+          </ul>
+        </aside>
+      </section>
+    </main>
+
+    <!-- Return Transition into Abyssal Live 3D Ocean -->
+    <div class="abyss-transition" aria-hidden="true">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,0 L1440,0 L1440,28 Q720,136 0,28 Z" fill="#F2E3C6"></path>
+      </svg>
+    </div>
+
+    <!-- Abyssal Ocean Contact Footer -->
+    <footer id="contact" class="site-footer">
+      <svg class="footer-sonar-svg" aria-hidden="true" viewBox="0 0 1440 520">
+        <ellipse cx="720" cy="480" rx="260" ry="88" stroke-width="2" stroke-dasharray="58 14 9 18"></ellipse>
+        <ellipse cx="720" cy="480" rx="420" ry="142" stroke-width="2" stroke-dasharray="96 18 13 24"></ellipse>
+        <ellipse cx="720" cy="480" rx="600" ry="203" stroke-width="2" stroke-dasharray="140 22 17 28"></ellipse>
+        <ellipse cx="720" cy="480" rx="790" ry="268" stroke-width="2" stroke-dasharray="186 28 21 36"></ellipse>
+      </svg>
+
+      <div class="footer-inner">
+        <p class="eyebrow" style="color: var(--sand); justify-content: center">
+          <span class="eyebrow-dot" style="background: var(--sand)" aria-hidden="true"></span>
+          Start a Conversation
+        </p>
+
+        <h2 class="footer-title" data-split="scroll">
+          Let's ship your <em>AI product</em>
+        </h2>
+
+        <p class="footer-sub">
+          Open to remote AI Product Manager, AI Product Engineer and Product Engineer roles, plus freelance AI product work.
+        </p>
+
+        <div class="footer-ctas">
+          <a href="https://calendly.com/arifinhudaifty/30min" target="_blank" rel="noopener" class="cta-btn footer-cta-white" data-magnetic="0.26" data-cursor="CALL">
+            Book a 30-min call
+          </a>
+          <a href="mailto:arifinhudaifty@gmail.com" class="cta-btn footer-cta-sand" data-magnetic="0.26" data-cursor="MAIL">
+            arifinhudaifty@gmail.com
+          </a>
+          <a href="https://www.linkedin.com/in/arifinhudaifty" target="_blank" rel="noopener" class="cta-btn footer-cta-outline" data-magnetic="0.22">
+            LinkedIn
+          </a>
+          <a href="resume.pdf" target="_blank" rel="noopener" class="cta-btn footer-cta-outline" data-magnetic="0.22">
+            Résumé (PDF)
+          </a>
+        </div>
+      </div>
+
+      <div class="footbar">
+        <span>Arifin Huda Ifty · Dhaka, Bangladesh</span>
+        <span>Local time in Dhaka: <span id="dhaka"></span></span>
+        <span>© 2026</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Full-Screen Product Tour Lightbox -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+    <button type="button" class="lb-btn lb-close" aria-label="Close">&#x2715;</button>
+    <button type="button" class="lb-btn lb-prev" aria-label="Previous">&#x2039;</button>
+    <img alt="">
+    <p></p>
+    <button type="button" class="lb-btn lb-next" aria-label="Next">&#x203A;</button>
+  </div>
+
+  <script>
+    setTimeout(function () {
+      if (!window.__IFTY_BOOTED) {
+        var p = document.getElementById('preloader');
+        if (p) p.style.display = 'none';
+      }
+    }, 3500);
+  </script>
+  <script type="module" src="js/main.js"></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3aece978564a4dceaff444bc02eec9ac"}'></script>
+  <!-- End Cloudflare Web Analytics -->
 </body>
 </html>
