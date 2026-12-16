@@ -1,6 +1,6 @@
 /* ==========================================================================
-   IFTY.ME — Abyssal Cobalt & Coastal Sand Portfolio Stylesheet
-   Three.js GLSL Ocean · GSAP ScrollTrigger · Lenis Smooth Scroll
+   IFTY.ME — Vite + React + R3F + Postprocessing + GSAP + Lenis Stylesheet
+   Abyssal Cobalt (#0B3AA4) & Coastal Sand (#F2E3C6)
    ========================================================================== */
 
 :root {
@@ -10,27 +10,21 @@
   --ocean-bright: #1f57d6;
   --ocean-glow: #66a6ff;
   --ocean-mist: #dce4fa;
-  --ocean-ink: #0a2463;
   --ocean-muted: #3556a3;
   --ocean-body: #244082;
 
   --sand: #f2e3c6;
   --sand-light: #fbf4e6;
-  --sand-deep: #e6d2ad;
   --sand-line: #cbb58d;
 
   --white: #ffffff;
-  --glass-dark: rgba(6, 28, 92, 0.56);
-  --glass-border: rgba(220, 228, 250, 0.22);
 
   --font-sans: 'Inter Tight', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: 'Instrument Serif', Georgia, serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-smooth: cubic-bezier(0.65, 0, 0.35, 1);
 
-  --radius-sm: 6px;
   --radius-md: 14px;
   --radius-lg: 22px;
   --radius-pill: 999px;
@@ -107,7 +101,7 @@ svg {
 }
 
 /* ==========================================================================
-   Persistent WebGL Ocean Canvas & Grain Overlay
+   Persistent R3F Ocean Canvas & Film Grain
    ========================================================================== */
 
 #ocean-canvas {
@@ -117,7 +111,16 @@ svg {
   height: 100%;
   z-index: 0;
   pointer-events: none;
+}
+
+#ocean-canvas canvas {
   display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.ocean-fallback {
+  background: radial-gradient(circle at 50% 24%, #1f57d6 0%, #0b3aa4 42%, #051647 85%, #030e2e 100%);
 }
 
 body.dive-mode #ocean-canvas {
@@ -135,13 +138,13 @@ body.dive-mode #ocean-canvas:active {
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  opacity: 0.055;
+  opacity: 0.05;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   mix-blend-mode: overlay;
 }
 
 /* ==========================================================================
-   Cinematic Sonar-Ring Preloader
+   Concentric Sonar Preloader
    ========================================================================== */
 
 #preloader {
@@ -216,7 +219,7 @@ body.dive-mode #ocean-canvas:active {
 }
 
 /* ==========================================================================
-   Custom Fluid Cursor (Desktop Fine Pointer)
+   Custom Fluid Cursor
    ========================================================================== */
 
 .cursor-dot,
@@ -244,7 +247,7 @@ body.dive-mode #ocean-canvas:active {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  border: 1.25px solid rgba(242, 227, 198, 0.7);
+  border: 1.25px solid rgba(242, 227, 198, 0.72);
   display: grid;
   place-items: center;
   backdrop-filter: blur(2px);
@@ -288,7 +291,7 @@ body.dive-mode #ocean-canvas:active {
 }
 
 /* ==========================================================================
-   Floating Sonar Depth Telemetry Rail (Right Edge)
+   Right-Edge Depth Telemetry Rail
    ========================================================================== */
 
 .depth-hud {
@@ -301,7 +304,6 @@ body.dive-mode #ocean-canvas:active {
   flex-direction: column;
   align-items: flex-end;
   gap: 10px;
-  pointer-events: auto;
   transition: opacity 0.45s var(--ease-expo), transform 0.45s var(--ease-expo);
 }
 
@@ -312,7 +314,7 @@ body.dive-mode #ocean-canvas:active {
   text-transform: uppercase;
   padding: 5px 9px;
   border-radius: var(--radius-pill);
-  background: rgba(5, 22, 71, 0.72);
+  background: rgba(5, 22, 71, 0.74);
   color: var(--sand);
   border: 1px solid rgba(242, 227, 198, 0.28);
   backdrop-filter: blur(10px);
@@ -371,17 +373,17 @@ body.dive-mode #ocean-canvas:active {
   height: 6px;
   border-radius: 50%;
   background: currentColor;
-  transition: transform 0.25s var(--ease-expo), background 0.25s ease;
+  transition: transform 0.25s var(--ease-expo);
 }
 
-.depth-node span.lbl {
+.depth-node .lbl {
   opacity: 0;
   transform: translateX(6px);
   transition: opacity 0.22s ease, transform 0.22s var(--ease-expo);
 }
 
-.depth-node:hover span.lbl,
-.depth-node.active span.lbl {
+.depth-node:hover .lbl,
+.depth-node.active .lbl {
   opacity: 1;
   transform: translateX(0);
 }
@@ -412,20 +414,20 @@ body.dive-mode .depth-hud {
 }
 
 /* ==========================================================================
-   Interactive 3D Dive Mode HUD (Pixidimworld-inspired 3D exploration layer)
+   3D Dive Mode HUD & 3D Attached Beacon Pins
    ========================================================================== */
 
 #dive-hud {
   position: fixed;
   inset: 0;
-  z-index: 70;
+  z-index: 90;
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.5s var(--ease-expo), visibility 0.5s;
 }
 
-body.dive-mode #dive-hud {
+#dive-hud.is-open {
   opacity: 1;
   visibility: visible;
 }
@@ -439,7 +441,6 @@ body.dive-mode #dive-hud {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  pointer-events: none;
 }
 
 .dive-badge {
@@ -449,8 +450,8 @@ body.dive-mode #dive-hud {
   gap: 10px;
   padding: 10px 16px;
   border-radius: var(--radius-pill);
-  background: rgba(5, 22, 71, 0.72);
-  border: 1px solid rgba(242, 227, 198, 0.35);
+  background: rgba(5, 22, 71, 0.78);
+  border: 1px solid rgba(242, 227, 198, 0.36);
   color: var(--sand);
   backdrop-filter: blur(14px);
   font-family: var(--font-mono);
@@ -472,8 +473,8 @@ body.dive-mode #dive-hud {
   pointer-events: auto;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 22px;
+  gap: 8px;
+  padding: 11px 20px;
   border-radius: var(--radius-pill);
   border: 1px solid rgba(242, 227, 198, 0.45);
   background: var(--sand);
@@ -491,59 +492,49 @@ body.dive-mode #dive-hud {
 
 .dive-hint {
   position: absolute;
-  bottom: 28px;
+  bottom: 26px;
   left: 50%;
   transform: translateX(-50%);
   padding: 10px 20px;
   border-radius: var(--radius-pill);
-  background: rgba(3, 14, 46, 0.74);
+  background: rgba(3, 14, 46, 0.78);
   border: 1px solid rgba(220, 228, 250, 0.24);
   color: var(--ocean-mist);
   backdrop-filter: blur(12px);
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
-/* Projected 3D Beacon Pins */
-.beacon-layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
 .beacon-pin {
-  position: absolute;
-  left: 0;
-  top: 0;
-  transform: translate(-50%, -50%);
   pointer-events: auto;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 14px 8px 10px;
+  gap: 9px;
+  padding: 7px 14px 7px 9px;
   border-radius: var(--radius-pill);
-  background: rgba(5, 22, 71, 0.78);
-  border: 1px solid rgba(242, 227, 198, 0.48);
+  background: rgba(5, 22, 71, 0.84);
+  border: 1px solid rgba(242, 227, 198, 0.5);
   color: var(--white);
   backdrop-filter: blur(10px);
   cursor: pointer;
-  transition: background 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  white-space: nowrap;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-expo);
 }
 
 .beacon-pin:hover,
 .beacon-pin.is-selected {
   background: var(--sand);
   color: var(--ocean-abyss);
-  border-color: var(--white);
+  transform: scale(1.06);
 }
 
 .beacon-num {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   background: var(--ocean-bright);
   color: var(--white);
@@ -554,35 +545,30 @@ body.dive-mode #dive-hud {
   font-weight: 600;
 }
 
-.beacon-pin:hover .beacon-num,
-.beacon-pin.is-selected .beacon-num {
-  background: var(--ocean-royal);
-}
-
 .beacon-title {
   font-size: 13px;
   font-weight: 500;
-  letter-spacing: -0.01em;
 }
 
 .beacon-drawer {
   position: absolute;
   left: 28px;
   bottom: 84px;
-  width: min(360px, calc(100vw - 56px));
+  width: min(390px, calc(100vw - 56px));
   padding: 22px 24px;
   border-radius: var(--radius-md);
-  background: rgba(5, 20, 64, 0.86);
-  border: 1px solid rgba(242, 227, 198, 0.36);
+  background: rgba(5, 20, 64, 0.88);
+  border: 1px solid rgba(242, 227, 198, 0.38);
   color: var(--white);
-  backdrop-filter: blur(16px);
-  pointer-events: auto;
+  backdrop-filter: blur(18px);
+  pointer-events: none;
   transform: translateY(16px);
   opacity: 0;
   transition: opacity 0.35s var(--ease-expo), transform 0.35s var(--ease-expo);
 }
 
 .beacon-drawer.open {
+  pointer-events: auto;
   opacity: 1;
   transform: translateY(0);
 }
@@ -603,9 +589,9 @@ body.dive-mode #dive-hud {
 }
 
 .beacon-drawer p {
-  margin: 0 0 16px;
+  margin: 0 0 18px;
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.52;
   color: var(--ocean-mist);
 }
 
@@ -618,7 +604,7 @@ body.dive-mode #dive-hud {
 .beacon-jump {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   padding: 10px 16px;
   border-radius: var(--radius-pill);
   background: var(--sand);
@@ -629,8 +615,21 @@ body.dive-mode #dive-hud {
   cursor: pointer;
 }
 
+.beacon-jump-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 15px;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--white);
+  font-size: 13px;
+  border: 1px solid rgba(242, 227, 198, 0.42);
+  cursor: pointer;
+}
+
 /* ==========================================================================
-   Main Page Shell
+   Page Shell & Sticky Navigation
    ========================================================================== */
 
 #page-shell {
@@ -645,10 +644,6 @@ body.dive-mode #page-shell {
   transform: scale(0.985);
 }
 
-/* ==========================================================================
-   Sticky Translucent Navigation
-   ========================================================================== */
-
 .site-nav {
   position: fixed;
   top: 0;
@@ -656,28 +651,27 @@ body.dive-mode #page-shell {
   right: 0;
   z-index: 50;
   padding: 16px 28px;
-  transition: padding 0.35s var(--ease-expo);
 }
 
 .site-nav-inner {
   max-width: 1380px;
   margin: 0 auto;
-  padding: 10px 18px 10px 22px;
+  padding: 10px 16px 10px 22px;
   border-radius: var(--radius-pill);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  background: rgba(5, 22, 71, 0.42);
+  background: rgba(5, 22, 71, 0.44);
   border: 1px solid rgba(220, 228, 250, 0.18);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   color: var(--white);
-  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, color 0.35s ease;
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .site-nav.is-scrolled .site-nav-inner {
-  background: rgba(5, 20, 64, 0.84);
+  background: rgba(5, 20, 64, 0.86);
   border-color: rgba(242, 227, 198, 0.24);
   box-shadow: 0 20px 50px -20px rgba(2, 10, 36, 0.65);
 }
@@ -710,7 +704,7 @@ body.dive-mode #page-shell {
 .nav-link {
   position: relative;
   padding: 8px 2px;
-  color: rgba(255, 255, 255, 0.86);
+  color: rgba(255, 255, 255, 0.88);
   transition: color 0.25s ease;
 }
 
@@ -742,21 +736,41 @@ body.dive-mode #page-shell {
   gap: 8px;
 }
 
+.btn-sound {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(220, 228, 250, 0.28);
+  background: rgba(5, 22, 71, 0.38);
+  color: var(--ocean-mist);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.btn-sound:hover,
+.btn-sound.is-on {
+  border-color: var(--sand);
+  color: var(--sand);
+  background: rgba(31, 87, 214, 0.36);
+}
+
 .btn-dive {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 9px 15px;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(102, 166, 255, 0.45);
-  background: rgba(31, 87, 214, 0.28);
+  border: 1px solid rgba(102, 166, 255, 0.48);
+  background: rgba(31, 87, 214, 0.3);
   color: var(--ocean-mist);
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-expo);
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 }
 
 .btn-dive:hover {
@@ -794,7 +808,7 @@ body.dive-mode #page-shell {
   color: var(--ocean-royal);
   font-size: 14px;
   font-weight: 500;
-  transition: background 0.25s ease, transform 0.25s var(--ease-expo);
+  transition: background 0.25s ease;
 }
 
 .btn-nav-solid:hover {
@@ -802,7 +816,7 @@ body.dive-mode #page-shell {
 }
 
 /* ==========================================================================
-   Hero Section — Full-Viewport Ocean Surface
+   Hero Section
    ========================================================================== */
 
 .hero-header {
@@ -855,7 +869,6 @@ body.dive-mode #page-shell {
   backdrop-filter: blur(10px);
   font-size: 13.5px;
   color: var(--ocean-mist);
-  letter-spacing: 0.01em;
 }
 
 .status-dot {
@@ -868,12 +881,8 @@ body.dive-mode #page-shell {
 }
 
 @keyframes pulseGlow {
-  0%, 100% {
-    box-shadow: 0 0 0 4px rgba(242, 227, 198, 0.24);
-  }
-  50% {
-    box-shadow: 0 0 0 8px rgba(242, 227, 198, 0.08);
-  }
+  0%, 100% { box-shadow: 0 0 0 4px rgba(242, 227, 198, 0.24); }
+  50% { box-shadow: 0 0 0 8px rgba(242, 227, 198, 0.08); }
 }
 
 .hero-title {
@@ -897,7 +906,6 @@ body.dive-mode #page-shell {
   padding-right: 0.06em;
 }
 
-/* Split text mask wrappers */
 .split-word-wrap {
   display: inline-block;
   overflow: hidden;
@@ -946,7 +954,7 @@ body.dive-mode #page-shell {
   border: 1px solid transparent;
   cursor: pointer;
   overflow: hidden;
-  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
 .cta-primary {
@@ -975,7 +983,7 @@ body.dive-mode #page-shell {
 .cta-ghost-3d {
   background: transparent;
   color: var(--ocean-mist);
-  border-color: rgba(102, 166, 255, 0.4);
+  border-color: rgba(102, 166, 255, 0.44);
   padding: 19px 26px;
   font-size: 15px;
 }
@@ -1001,7 +1009,7 @@ body.dive-mode #page-shell {
   font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(220, 228, 250, 0.72);
+  color: rgba(220, 228, 250, 0.74);
 }
 
 .hero-scroll-cue {
@@ -1034,7 +1042,6 @@ body.dive-mode #page-shell {
   100% { transform: translateX(100%); }
 }
 
-/* Organic Curved Coastal Shore Transition */
 .shore-crest {
   position: relative;
   z-index: 4;
@@ -1049,7 +1056,7 @@ body.dive-mode #page-shell {
 }
 
 /* ==========================================================================
-   Coastal Sand Editorial Band (Main Content Surface)
+   Coastal Sand Surface & Kinetic Marquee
    ========================================================================== */
 
 .sand-surface {
@@ -1059,7 +1066,6 @@ body.dive-mode #page-shell {
   color: var(--ocean-royal);
 }
 
-/* Subtle water-caustic texture sheen on sand */
 .sand-surface::before {
   content: '';
   position: absolute;
@@ -1069,17 +1075,6 @@ body.dive-mode #page-shell {
     radial-gradient(900px 420px at 14% 10%, rgba(11, 58, 164, 0.055), transparent 70%),
     radial-gradient(760px 420px at 88% 42%, rgba(31, 87, 214, 0.05), transparent 70%),
     radial-gradient(900px 460px at 20% 80%, rgba(11, 58, 164, 0.045), transparent 70%);
-}
-
-/* ==========================================================================
-   Kinetic Brand Strip ("Where I've Built")
-   ========================================================================== */
-
-.built-section {
-  position: relative;
-  padding: 28px 0 64px;
-  border-bottom: 1px solid var(--sand-line);
-  overflow: hidden;
 }
 
 .eyebrow {
@@ -1095,11 +1090,22 @@ body.dive-mode #page-shell {
   margin: 0;
 }
 
+.eyebrow-center {
+  justify-content: center;
+}
+
 .eyebrow-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
   background: var(--ocean-royal);
+}
+
+.built-section {
+  position: relative;
+  padding: 28px 0 64px;
+  border-bottom: 1px solid var(--sand-line);
+  overflow: hidden;
 }
 
 .built-header {
@@ -1158,7 +1164,7 @@ body.dive-mode #page-shell {
 }
 
 /* ==========================================================================
-   Ask My Agent Section — Neural Ocean Stage
+   Ask My Agent Stage
    ========================================================================== */
 
 .agent-section {
@@ -1254,7 +1260,7 @@ body.dive-mode #page-shell {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.3s ease, transform 0.3s var(--ease-expo);
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.3s ease;
 }
 
 .qchip {
@@ -1343,15 +1349,6 @@ body.dive-mode #page-shell {
   gap: 14px;
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
-}
-
-.convo::-webkit-scrollbar {
-  width: 5px;
-}
-
-.convo::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.35);
-  border-radius: 3px;
 }
 
 .msg-user {
@@ -1498,7 +1495,7 @@ body.dive-mode #page-shell {
 }
 
 /* ==========================================================================
-   Capabilities Section
+   Capabilities
    ========================================================================== */
 
 .cap-section {
@@ -1587,7 +1584,7 @@ body.dive-mode #page-shell {
 }
 
 /* ==========================================================================
-   Selected Work Section — Editorial Interactive Product Showcases
+   Selected Work & Case Study Trigger
    ========================================================================== */
 
 .work-section {
@@ -1612,7 +1609,7 @@ body.dive-mode #page-shell {
 
 .work-sub {
   margin: 0;
-  max-width: 400px;
+  max-width: 420px;
   font-size: 17.5px;
   line-height: 1.52;
   color: var(--ocean-muted);
@@ -1631,7 +1628,6 @@ body.dive-mode #page-shell {
   display: flex;
   flex-direction: column;
   will-change: transform;
-  transition: box-shadow 0.45s var(--ease-expo);
 }
 
 .work-card-dark {
@@ -1656,6 +1652,14 @@ body.dive-mode #page-shell {
   flex: 1;
 }
 
+.work-body-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
 .work-role {
   font-family: var(--font-mono);
   font-size: 11.5px;
@@ -1665,6 +1669,42 @@ body.dive-mode #page-shell {
 
 .work-card-dark .work-role { color: var(--sand); }
 .work-card-light .work-role { color: var(--ocean-muted); }
+
+.case-study-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-expo);
+}
+
+.work-card-dark .case-study-pill {
+  background: rgba(242, 227, 198, 0.16);
+  border: 1px solid rgba(242, 227, 198, 0.48);
+  color: var(--sand);
+}
+
+.work-card-dark .case-study-pill:hover {
+  background: var(--sand);
+  color: var(--ocean-abyss);
+}
+
+.work-card-light .case-study-pill {
+  background: rgba(11, 58, 164, 0.08);
+  border: 1px solid rgba(11, 58, 164, 0.35);
+  color: var(--ocean-royal);
+}
+
+.work-card-light .case-study-pill:hover {
+  background: var(--ocean-royal);
+  color: var(--white);
+}
 
 .work-body h3 {
   margin: 0;
@@ -1711,7 +1751,7 @@ body.dive-mode #page-shell {
   color: var(--ocean-royal);
 }
 
-/* Interactive Product Tour inside Work Cards */
+/* Interactive Product Tour */
 .tour {
   padding: 16px 16px 0;
 }
@@ -1845,19 +1885,232 @@ body.dive-mode #page-shell {
 .tour-dark .tour-cap { color: var(--sand); }
 .tour-light .tour-cap { color: var(--ocean-muted); }
 
-.tour-tab:focus-visible,
-.tour-stage:focus-visible {
-  outline: 2px solid var(--sand);
-  outline-offset: 2px;
+/* ==========================================================================
+   Editorial Case Study Slide-Over Drawer
+   ========================================================================== */
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 160;
+  background: rgba(3, 12, 38, 0.72);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: flex-end;
+  animation: fadeIn 0.28s ease;
 }
 
-.tour-light .tour-tab:focus-visible,
-.tour-light .tour-stage:focus-visible {
-  outline-color: var(--ocean-royal);
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.case-drawer {
+  width: min(740px, 100vw);
+  height: 100vh;
+  overflow-y: auto;
+  background: var(--sand-light);
+  color: var(--ocean-royal);
+  padding: 34px 36px 56px;
+  box-shadow: -28px 0 80px rgba(2, 10, 36, 0.55);
+  animation: slideInRight 0.42s var(--ease-expo);
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(60px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.case-drawer-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding-bottom: 22px;
+  border-bottom: 1.5px solid var(--ocean-royal);
+}
+
+.case-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ocean-muted);
+}
+
+.case-drawer-head h2 {
+  margin: 8px 0 0;
+  font-size: clamp(28px, 3.6vw, 40px);
+  line-height: 1.04;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+
+.case-close {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(11, 58, 164, 0.35);
+  background: var(--white);
+  color: var(--ocean-royal);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.case-close:hover {
+  background: var(--ocean-royal);
+  color: var(--white);
+}
+
+.case-media {
+  margin-top: 24px;
+}
+
+.case-stage {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 1px solid #d5dcee;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #061436;
+  padding: 0;
+  cursor: zoom-in;
+}
+
+.case-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.case-zoom-tag {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(11, 58, 164, 0.9);
+  color: var(--white);
+  font-size: 12px;
+}
+
+.case-thumbs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.case-thumb {
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(11, 58, 164, 0.3);
+  background: var(--white);
+  color: var(--ocean-royal);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.case-thumb.active {
+  background: var(--ocean-royal);
+  color: var(--white);
+  border-color: var(--ocean-royal);
+}
+
+.case-media-cap {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--ocean-muted);
+}
+
+.case-impact-grid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.case-impact-card {
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--ocean-royal);
+  color: var(--white);
+}
+
+.case-impact-val {
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--sand);
+}
+
+.case-impact-lbl {
+  margin-top: 4px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ocean-mist);
+}
+
+.case-body {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.case-block h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ocean-muted);
+}
+
+.case-block p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.62;
+  color: var(--ocean-body);
+}
+
+.case-block ul {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 15.5px;
+  line-height: 1.56;
+  color: var(--ocean-body);
+}
+
+.case-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.case-stack-tag {
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(11, 58, 164, 0.35);
+  background: var(--white);
+  font-size: 13px;
+  color: var(--ocean-royal);
 }
 
 /* ==========================================================================
-   Experience & By The Numbers Section
+   Experience & By The Numbers
    ========================================================================== */
 
 .exp-section {
@@ -1965,7 +2218,7 @@ body.dive-mode #page-shell {
 }
 
 /* ==========================================================================
-   Abyssal Ocean Footer — Returns to Live 3D Ocean Canvas
+   Abyssal Ocean Footer
    ========================================================================== */
 
 .abyss-transition {
@@ -1989,7 +2242,7 @@ body.dive-mode #page-shell {
   color: var(--white);
   padding: 132px 28px 42px;
   text-align: center;
-  background: linear-gradient(180deg, rgba(6, 28, 92, 0.62) 0%, rgba(3, 14, 46, 0.78) 100%);
+  background: linear-gradient(180deg, rgba(6, 28, 92, 0.56) 0%, rgba(3, 14, 46, 0.76) 100%);
 }
 
 .footer-sonar-svg {
@@ -2109,13 +2362,13 @@ body.dive-mode #page-shell {
 }
 
 /* ==========================================================================
-   Full-Screen Lightbox Viewer
+   Lightbox
    ========================================================================== */
 
 #lightbox {
   position: fixed;
   inset: 0;
-  z-index: 200;
+  z-index: 220;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2169,7 +2422,6 @@ body.dive-mode #page-shell {
   border-radius: 50%;
   background: rgba(11, 58, 164, 0.65);
   color: var(--white);
-  font-size: 22px;
   cursor: pointer;
   transition: background 0.25s ease, transform 0.25s var(--ease-expo);
 }
@@ -2223,17 +2475,10 @@ body.dive-mode #page-shell {
 }
 
 @media (max-width: 980px) {
-  .cap-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .work-grid {
-    grid-template-columns: 1fr;
-  }
-
+  .cap-grid,
+  .work-grid,
   .exp-section {
     grid-template-columns: 1fr;
-    gap: 56px;
   }
 
   .nav-links {
@@ -2242,112 +2487,30 @@ body.dive-mode #page-shell {
 }
 
 @media (max-width: 640px) {
-  .site-nav {
-    padding: 10px 14px;
-  }
-
-  .site-nav-inner {
-    padding: 8px 12px 8px 16px;
-  }
-
-  .btn-nav-outline {
-    display: none;
-  }
-
-  .btn-dive span.dive-txt {
-    display: none;
-  }
-
-  .hero-header {
-    min-height: 98vh;
-    padding-top: 96px;
-  }
-
-  .hero-inner {
-    padding: 24px 18px 40px;
-  }
-
-  .hero-cta-row {
-    flex-direction: column;
-    align-items: stretch;
-    width: 100%;
-    max-width: 340px;
-  }
-
-  .cta-btn {
-    padding: 17px 24px;
-    font-size: 16.5px;
-  }
-
-  .hero-telemetry {
-    padding: 0 18px 34px;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 10px;
-  }
-
-  .agent-section {
-    padding: 64px 16px 56px;
-  }
-
-  .cap-section {
-    padding: 72px 18px 24px;
-  }
-
-  .work-section {
-    padding: 84px 18px 72px;
-  }
-
-  .work-body {
-    padding: 22px 20px 24px;
-  }
-
-  .exp-section {
-    padding: 0 18px 84px;
-  }
-
-  .exp-row {
-    grid-template-columns: 1fr;
-    gap: 6px;
-  }
-
-  .site-footer {
-    padding: 88px 18px calc(28px + env(safe-area-inset-bottom));
-  }
-
-  .footer-ctas {
-    flex-direction: column;
-    align-items: stretch;
-    max-width: 340px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .footbar {
-    margin-top: 64px;
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .lb-prev,
-  .lb-next {
-    top: auto;
-    bottom: 20px;
-    transform: none;
-  }
-
+  .site-nav { padding: 10px 14px; }
+  .site-nav-inner { padding: 8px 12px 8px 16px; }
+  .btn-nav-outline { display: none; }
+  .btn-dive .dive-txt { display: none; }
+  .hero-header { min-height: 98vh; padding-top: 96px; }
+  .hero-inner { padding: 24px 18px 40px; }
+  .hero-cta-row { flex-direction: column; align-items: stretch; width: 100%; max-width: 340px; }
+  .cta-btn { padding: 17px 24px; font-size: 16.5px; }
+  .hero-telemetry { padding: 0 18px 34px; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+  .agent-section { padding: 64px 16px 56px; }
+  .cap-section { padding: 72px 18px 24px; }
+  .work-section { padding: 84px 18px 72px; }
+  .work-body { padding: 22px 20px 24px; }
+  .exp-section { padding: 0 18px 84px; }
+  .exp-row { grid-template-columns: 1fr; gap: 6px; }
+  .site-footer { padding: 88px 18px calc(28px + env(safe-area-inset-bottom)); }
+  .footer-ctas { flex-direction: column; align-items: stretch; max-width: 340px; margin-left: auto; margin-right: auto; }
+  .footbar { margin-top: 64px; flex-direction: column; text-align: center; }
+  .case-drawer { padding: 24px 20px 44px; }
+  .case-impact-grid { grid-template-columns: 1fr; }
+  .lb-prev, .lb-next { top: auto; bottom: 20px; transform: none; }
   .lb-prev { left: calc(50% - 64px); }
   .lb-next { right: calc(50% - 64px); }
-
-  #lightbox img {
-    max-height: calc(100vh - 210px);
-  }
 }
-
-/* ==========================================================================
-   Reduced Motion Accessibility
-   ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
   .status-dot,
