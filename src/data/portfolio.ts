@@ -5,121 +5,61 @@ export interface TourSlide {
   caption: string;
 }
 
-export interface ProjectCaseStudy {
-  id: 'naiyani' | 'teachn';
+export type ProjectVisualType =
+  | 'teachn'
+  | 'cmpa'
+  | 'spotter'
+  | 'trackeasy'
+  | 'projectu'
+  | 'rice'
+  | 'leftover';
+
+export interface PortfolioProject {
+  id: string;
   name: string;
+  category: string;
+  shortDesc: string;
   role: string;
-  title: string;
-  theme: 'dark' | 'light';
-  summary: string;
-  badges: string[];
-  slides: TourSlide[];
-  caseStudy: {
-    challenge: string;
-    architecture: string;
-    decisions: string[];
-    impact: { metric: string; label: string }[];
-    stack: string[];
-  };
+  year: string;
+  visualType: ProjectVisualType;
+  layout: 'wide' | 'tall' | 'medium';
+  githubUrl?: string;
+  liveUrl?: string;
+  slides?: TourSlide[];
+  challenge: string;
+  solution: string;
+  highlights: string[];
+  stack: string[];
 }
 
-export interface DiveBeacon {
-  id: 'inument' | 'naiyani' | 'teachn';
-  num: string;
-  title: string;
-  subtitle: string;
-  tag: string;
-  desc: string;
-  target: string;
-  screenshot?: string;
-  caseStudyId?: 'naiyani' | 'teachn';
-  position: [number, number, number];
-}
-
-export const PROJECTS: ProjectCaseStudy[] = [
-  {
-    id: 'naiyani',
-    name: 'Naiyani',
-    role: 'Naiyani · AI Product Engineer',
-    title: 'Agentic research for Amazon sellers',
-    theme: 'dark',
-    summary:
-      'Rebuilt a data research platform as a fully agentic product with multi-model LLMs, tool calling and connectors, plus a RAG chatbot and live Amazon SP API and Keepa data.',
-    badges: ['+45% engagement', '95% fewer data errors', 'Stripe billing'],
-    slides: [
-      {
-        label: 'Ask Naya',
-        src: 'work/naiyani-ask.webp',
-        alt: 'Ask Naya agent producing a product research analysis',
-        caption:
-          'The AI agent writes a full selling analysis and flags unreliable marketplace data before any profit math.',
-      },
-      {
-        label: 'Search',
-        src: 'work/naiyani-search.webp',
-        alt: 'Naiyani natural-language product search',
-        caption: 'Sellers ask in plain English or search by category, ASIN or UPC.',
-      },
-      {
-        label: 'Product intel',
-        src: 'work/naiyani-intel.webp',
-        alt: 'Naiyani product card with revenue and fee estimates',
-        caption:
-          'Live prices, fees and revenue estimates across Amazon, Walmart, eBay and more in one card.',
-      },
-      {
-        label: 'History',
-        src: 'work/naiyani-history.webp',
-        alt: 'Naiyani sales rank history chart',
-        caption: 'Price and sales-rank history from Keepa for every product.',
-      },
-    ],
-    caseStudy: {
-      challenge:
-        'Amazon sellers had to stitch together brittle spreadsheets, raw Keepa charts, and inconsistent marketplace feeds—leading to costly sourcing mistakes whenever listing data was suppressed or broken.',
-      architecture:
-        'Designed a multi-model agentic workflow on Azure AI Foundry and Google AI Studio with deterministic tool calling across Amazon SP API, Keepa historical feeds, and a pgvector-backed RAG assistant ("Ask Naya").',
-      decisions: [
-        'Built pre-math data sanity checks so the agent flags zero-price, suppressed, or miscategorized ASINs before projecting profit.',
-        'Revamped the end-to-end UI/UX so sellers move from natural-language discovery to historical rank curves in two clicks, speeding feature delivery by 80%.',
-        'Shipped production Stripe subscriptions, tier entitlements, and usage gating alongside the agentic rebuild.',
-      ],
-      impact: [
-        { metric: '+45%', label: 'User engagement lift after RAG & agent launch' },
-        { metric: '95%', label: 'Reduction in marketplace data errors' },
-        { metric: '80%', label: 'Faster UI/UX delivery velocity' },
-      ],
-      stack: ['Azure AI Foundry', 'Google AI Studio', 'Tool Calling', 'RAG / pgvector', 'Amazon SP API', 'Keepa', 'Stripe'],
-    },
-  },
+export const PROJECTS: PortfolioProject[] = [
   {
     id: 'teachn',
     name: 'Teachn.io',
-    role: 'Teachn.io · Product & Growth Engineer',
-    title: 'Hybrid human and AI tutor',
-    theme: 'light',
-    summary:
-      'Built 0 to 1 for IB, IGCSE and A Levels. Multi-agent tutor with persistent student memory, mastery verification and frustration detection.',
-    badges: ['500+ users', '40% visitor-to-signup', 'HKD 230K+ raised'],
+    category: 'Hybrid AI Tutor',
+    shortDesc: 'Hybrid human and AI tutor for IB, IGCSE & A Levels. 500+ organic users, HKD 230K+ raised.',
+    role: 'Product & Growth Engineer',
+    year: '2024 – Present',
+    visualType: 'teachn',
+    layout: 'wide',
     slides: [
       {
         label: 'Learn',
         src: 'work/teachn-learn.webp',
         alt: 'Teachn.io lesson with worked examples',
-        caption:
-          'Bite-size lessons with worked examples, mapped to IB, IGCSE and A Level syllabuses.',
+        caption: 'Bite-size lessons with worked examples mapped to IB, IGCSE & A Level syllabuses.',
       },
       {
         label: 'Practice',
         src: 'work/teachn-practice.webp',
-        alt: 'Teachn.io practice question marked against the mark scheme',
-        caption: 'Past-paper questions, marked instantly against the official mark scheme.',
+        alt: 'Teachn.io practice question marked against mark scheme',
+        caption: 'Past-paper questions marked instantly against official mark schemes.',
       },
       {
         label: 'Ask Nio',
         src: 'work/teachn-ask.webp',
         alt: 'Nio AI tutor explaining lost marks',
-        caption: 'Nio, the AI tutor, explains exactly where marks were lost and what to do next.',
+        caption: 'Nio, the multi-agent AI tutor, explains exactly where marks were lost and what to try next.',
       },
       {
         label: 'Book a tutor',
@@ -128,187 +68,251 @@ export const PROJECTS: ProjectCaseStudy[] = [
         caption: 'When AI is not enough, students book a human tutor in two clicks.',
       },
     ],
-    caseStudy: {
-      challenge:
-        'Generic chatbots hallucinate exam grading and fail to notice when a student is stuck. IB, IGCSE, and A Level students needed syllabus-exact marking plus a frictionless handoff to human tutors.',
-      architecture:
-        'Architected specialist multi-agent hierarchies ("Nio") with persistent student mastery memory, mark-scheme verification rubrics, frustration detection, and seamless two-click booking into human sessions with Airwallex payouts.',
-      decisions: [
-        'Mapped bite-size lessons and worked examples directly to official syllabuses so AI feedback cites exact mark-scheme steps.',
-        'Detected repeated struggle states to proactively offer structured hints or escalate to a verified human tutor.',
-        'Engineered organic growth funnels achieving 40% visitor-to-signup and 500+ active students with zero paid ad spend, supporting 100+ concurrent learners.',
-      ],
-      impact: [
-        { metric: 'HKD 230K+', label: 'Raised from Cyberport, HKSTP & PiCentre' },
-        { metric: '500+', label: 'Organic users with zero ad spend' },
-        { metric: '40%', label: 'Visitor-to-signup conversion rate' },
-      ],
-      stack: ['Next.js', 'Django', 'PostgreSQL / pgvector', 'Multi-Agent Systems', 'Persistent Memory', 'Airwallex'],
-    },
-  },
-];
-
-export const DIVE_BEACONS: DiveBeacon[] = [
-  {
-    id: 'inument',
-    num: '01',
-    title: 'Inument · Hire-a-Mind',
-    subtitle: 'B2B AI Hiring Platform',
-    tag: 'Aug 2026 – Present · Dhaka',
-    desc: 'Owning Hire-a-Mind end to end—from specs and interactive prototypes to production launch with 4 engineers and QA.',
-    target: '#experience',
-    position: [-9.2, 2.7, -4.6],
-  },
-  {
-    id: 'naiyani',
-    num: '02',
-    title: 'Naiyani · Ask Naya',
-    subtitle: 'Agentic Seller Intelligence',
-    tag: '+45% Engagement · 95% Fewer Errors',
-    desc: 'Rebuilt an Amazon seller research platform as a multi-model agentic product with tool calling, RAG, SP API, Keepa & Stripe billing.',
-    target: '#work',
-    screenshot: 'work/naiyani-ask.webp',
-    caseStudyId: 'naiyani',
-    position: [0.0, 3.3, -9.2],
-  },
-  {
-    id: 'teachn',
-    num: '03',
-    title: 'Teachn.io · Nio Tutor',
-    subtitle: 'Hybrid Human + AI Tutor',
-    tag: '500+ Users · HKD 230K+ Raised',
-    desc: 'Built 0 to 1 for IB, IGCSE & A Levels. Multi-agent tutor with persistent student memory, mastery checks & 40% visitor-to-signup.',
-    target: '#work',
-    screenshot: 'work/teachn-learn.webp',
-    caseStudyId: 'teachn',
-    position: [9.2, 2.7, -4.4],
-  },
-];
-
-export const CAPABILITIES = [
-  {
-    num: '01',
-    kicker: '01 / DISCOVERY → LAUNCH',
-    title: 'Product management',
-    desc: 'Discovery, PRDs, user stories and acceptance criteria engineers can act on, backlogs in Jira and ClickUp, and UAT.',
-  },
-  {
-    num: '02',
-    kicker: '02 / MULTI-MODEL SYSTEMS',
-    title: 'Agentic AI',
-    desc: 'Multi-model LLMs, tool calling, RAG and multi-agent systems with persistent memory and structured handoffs.',
-  },
-  {
-    num: '03',
-    kicker: '03 / REVENUE & TRACTION',
-    title: 'Growth and monetization',
-    desc: 'Organic funnels, Stripe subscriptions and entitlements, Airwallex payouts, and fundraising.',
-  },
-];
-
-export const EXPERIENCE = [
-  {
-    date: 'Aug 2026 – present',
-    role: 'Product and Innovation Specialist, Inument',
-    desc: 'Own Hire-a-Mind end to end, from specs and prototypes to launch with 4 engineers and QA. Dhaka.',
-  },
-  {
-    date: 'Aug 2025 – Aug 2026',
-    role: 'AI Product Engineer, Naiyani',
-    desc: 'Owned all AI features and rebuilt the platform as an agentic product on Azure AI Foundry and Google AI Studio. Remote, Toronto.',
-  },
-  {
-    date: 'Jan 2024 – present',
-    role: 'Product & Growth Engineer, Teachn.io',
-    desc: 'Built the platform 0 to 1, grew it to 500+ users with zero ad spend and secured funding. Remote, Hong Kong.',
-  },
-  {
-    date: 'Education',
-    role: 'BSc Computer Science, BRAC University',
-    desc: '',
-  },
-];
-
-export const STATS = [
-  {
-    count: 230000,
-    prefix: 'HKD ',
-    suffix: '+',
-    tail: ' raised',
-    fallback: 'HKD 230,000+ raised',
-    sub: 'Cyberport, HKSTP and PiCentre, for Teachn.io',
-  },
-  {
-    count: 500,
-    prefix: '',
-    suffix: '+',
-    tail: ' users, zero ad spend',
-    fallback: '500+ users, zero ad spend',
-    sub: '40% visitor-to-signup, 100+ concurrent students',
-  },
-  {
-    count: 80,
-    prefix: '',
-    suffix: '%',
-    tail: ' faster delivery',
-    fallback: '80% faster delivery',
-    sub: 'After the Naiyani UI/UX revamp',
-  },
-  {
-    count: null,
-    prefix: '',
-    suffix: '',
-    tail: '',
-    fallback: 'Compliance ready',
-    sub: 'GDPR, SOC 2, FERPA and COPPA',
-  },
-];
-
-export const AGENT_PRESETS = [
-  {
-    label: "What's your stack?",
-    lead: 'Hosted models, a modern web stack and real billing.',
-    badge: 'Stack',
-    items: [
-      'AI: Azure AI Foundry, OpenRouter, Vercel AI SDK',
-      'Web: Next.js, Django, PostgreSQL with pgvector',
-      'Payments: Stripe and Airwallex',
+    challenge:
+      'Generic chatbots hallucinate exam grading and fail to catch when a student is genuinely stuck. IB, IGCSE, and A Level students needed syllabus-accurate marking paired with human escalation.',
+    solution:
+      'Built 0 → 1 as a specialist multi-agent tutor with persistent student memory, mastery verification, frustration detection, and two-click human tutor booking with Airwallex payouts.',
+    highlights: [
+      'Grew to 500+ active users with zero paid ad spend and 40% visitor-to-signup conversion.',
+      'Raised HKD 230,000+ across Cyberport, HKSTP, and PiCentre.',
+      'Supports 100+ concurrent learners with GDPR, FERPA, and COPPA readiness.',
     ],
+    stack: ['Next.js', 'Django', 'PostgreSQL', 'pgvector', 'Multi-Agent LLMs', 'Airwallex'],
   },
   {
-    label: 'What have you shipped?',
-    lead: 'Three AI products, each taken from discovery to launch.',
-    badge: '3 products',
-    items: [
-      'Hire-a-Mind: B2B AI hiring platform',
-      'Naiyani: agentic research for Amazon sellers',
-      'Teachn.io: hybrid AI tutor, 500+ users',
+    id: 'cmpa-net',
+    name: 'CMPA-Net',
+    category: 'Multimodal AI Research',
+    shortDesc: 'Cross-modal neural network for gaze-free product attention localization from EEG & mouse dynamics.',
+    role: 'ML Researcher & Author',
+    year: '2026',
+    visualType: 'cmpa',
+    layout: 'tall',
+    githubUrl: 'https://github.com/iftyy1/CMPI-Net',
+    challenge:
+      'Eye-tracking hardware is expensive and invasive for real-world neuromarketing studies, yet estimating which product captures attention across a 24-item shelf requires fine-grained signals.',
+    solution:
+      'Designed CMPA-Net (AttentionCMPINet): a cross-modal architecture fusing EEG bands, cursor kinematics, and prediction-time layout context—using eye tracking strictly for supervision labels, never as a test-time input.',
+    highlights: [
+      'Ranks concurrent attention across 24 products completely gaze-free at inference time.',
+      'Validated across five-seed comparative studies and strict 16-field context protocols.',
+      'Full reproducible training, evaluation, and submission analysis pipeline on GitHub.',
     ],
+    stack: ['PyTorch', 'Python', 'EEG Signal Processing', 'Multimodal Fusion', 'Mouse Dynamics'],
   },
   {
-    label: 'Show me agent work',
-    lead: 'Two agentic rebuilds, each in production.',
-    badge: 'Agentic',
-    items: [
-      'Teachn.io: specialist agent hierarchies with memory',
-      'Naiyani: multi-model LLMs, tools and connectors',
-      'RAG chatbot that lifted engagement 45%',
+    id: 'spotter',
+    name: 'Spotter',
+    category: 'Geospatial Weather Routing',
+    shortDesc: 'Weather-aware highway truck routing with MapLibre GL JS and 60fps 0–48h corridor heatmaps.',
+    role: 'Full-Stack Engineer',
+    year: '2026',
+    visualType: 'spotter',
+    layout: 'medium',
+    githubUrl: 'https://github.com/iftyy1/spotter-assessment',
+    challenge:
+      'Standard navigation optimizes for distance alone—ignoring high-wind corridors, storm cells arriving right when a heavy-load truck reaches a mountain pass, and load-weight risk thresholds.',
+    solution:
+      'Built a React + TypeScript + Django REST routing engine integrating OSRM alternatives, batched Open-Meteo hourly forecasts, ETA-synced geodesic checkpoint sampling (10/25/50 mi), and a GPU-accelerated MapLibre GL JS corridor heatmap.',
+    highlights: [
+      'Generates 3 distinct highway corridor alternatives in parallel with zero paid API keys.',
+      'Interpolates exact hourly weather at each truck checkpoint based on real ETA.',
+      'Dynamic risk & load-weight escalation rules rendered at 60fps on MapLibre GL JS.',
     ],
+    stack: ['React', 'TypeScript', 'Django REST', 'MapLibre GL JS', 'OSRM', 'Open-Meteo'],
   },
   {
-    label: 'Open to new roles?',
-    lead: 'Yes, with remote teams.',
-    badge: 'Available',
-    items: [
-      'AI Product Manager',
-      'AI Product Engineer or Product Engineer',
-      'Based in Dhaka, UTC+6',
+    id: 'track-easy',
+    name: 'Track Easy',
+    category: 'AI Accounting & Commerce',
+    shortDesc: 'SME accounting software with AI business analytics, monthly cost tracking & e-commerce order ops.',
+    role: 'Product Engineer',
+    year: '2026',
+    visualType: 'trackeasy',
+    layout: 'wide',
+    githubUrl: 'https://github.com/iftyy1/track_easy',
+    challenge:
+      'Online sellers and small businesses juggle scattered spreadsheets for supplier expenses, cash-on-delivery orders, and monthly profit margins without real-time visibility.',
+    solution:
+      'Engineered an end-to-end Next.js + TypeScript + Drizzle ORM platform combining structured monthly expense ledgers, order lifecycle tracking, and AI-powered business analytics.',
+    highlights: [
+      'Unified monthly cost ledgers with real-time order fulfillment & margin breakdowns.',
+      'AI-powered anomaly spotting and natural-language financial summaries for SME owners.',
+      'Type-safe full-stack schema built on Next.js App Router and Drizzle ORM.',
     ],
+    stack: ['Next.js', 'TypeScript', 'Drizzle ORM', 'AI Analytics', 'PostgreSQL'],
   },
   {
-    label: '',
-    lead: 'I know four topics. Try one of these:',
-    badge: 'Try asking',
-    items: ["What's your stack?", 'What have you shipped?', 'Show me agent work'],
+    id: 'project-u',
+    name: 'Project U',
+    category: 'Campus Marketplace',
+    shortDesc: 'Nationwide verified student-only platform for campus food, second-hand gear, dorms & openings.',
+    role: 'Creator & Engineer',
+    year: '2026',
+    visualType: 'projectu',
+    layout: 'tall',
+    githubUrl: 'https://github.com/iftyy1/project-u',
+    challenge:
+      'University students rely on fragmented Facebook groups and unverified chat threads to find dorm roommates, buy used textbooks, or order homemade campus meals.',
+    solution:
+      'Built a unified, verified student-only marketplace with structured listings for food, peer-to-peer second-hand trading, dorm sharing, and campus job openings.',
+    highlights: [
+      'Designed mobile-first campus discovery flows tailored for high-trust student communities.',
+      'Multi-vertical listing architecture spanning food, housing, gear, and openings.',
+      'Built cleanly with Next.js, TypeScript, and Drizzle ORM.',
+    ],
+    stack: ['Next.js', 'TypeScript', 'Drizzle ORM', 'Marketplace UX', 'Tailwind CSS'],
   },
+  {
+    id: 'rice-model',
+    name: 'Aus Rice Yield',
+    category: 'Remote Sensing ML',
+    shortDesc: 'Predicting district-level Aus rice yield across Bangladesh from satellite vegetation & climate data.',
+    role: 'ML Engineer',
+    year: '2026',
+    visualType: 'rice',
+    layout: 'medium',
+    githubUrl: 'https://github.com/iftyy1/rice-production-model',
+    challenge:
+      'Agricultural planning in Bangladesh depends on timely regional crop forecasts, yet ground surveys arrive late and miss micro-climate variability across districts.',
+    solution:
+      'Built a multi-output tree-ensemble pipeline (XGBoost & scikit-learn) trained on 1,600 district-year records fusing 9 satellite indices (NDVI, EVI, LAI, FPAR, GPP, SMI) with climate telemetry.',
+    highlights: [
+      'Simultaneously predicts yield per hectare (M.Ton/ha) and total district production.',
+      'Fuses 18 remote-sensing vegetation and climate signals spanning 2000 onward.',
+      'Clean feature-importance diagnostics isolating moisture and radiation drivers.',
+    ],
+    stack: ['Python', 'XGBoost', 'scikit-learn', 'Remote Sensing', 'Jupyter'],
+  },
+  {
+    id: 'leftover-hire',
+    name: 'Hire-a-Mind & Leftover',
+    category: 'B2B AI & Web Studio',
+    shortDesc: 'End-to-end B2B AI hiring platform at Inument plus studio web engineering for leftover.tech.',
+    role: 'Product & Innovation Specialist',
+    year: '2026',
+    visualType: 'leftover',
+    layout: 'wide',
+    githubUrl: 'https://github.com/iftyy1/Leftover',
+    challenge:
+      'Shipping high-stakes B2B AI hiring workflows requires tight alignment between product specs, engineering velocity, QA rigor, and sharp brand storytelling.',
+    solution:
+      'Own Hire-a-Mind end-to-end at Inument across discovery, PRDs, prototypes, and production delivery with 4 engineers and QA—alongside crafting fast static web experiences like leftover.tech.',
+    highlights: [
+      'Direct product ownership from discovery through sprint execution and UAT with 4 engineers & QA.',
+      'Also architected agentic LLM systems, RAG chatbots (+45% engagement), and Stripe billing at Naiyani.',
+      'Shipped leftover.tech on Next.js App Router, Tailwind v4, and Cloudflare Pages.',
+    ],
+    stack: ['Product Strategy', 'Multi-Agent AI', 'Next.js', 'Tailwind v4', 'Cloudflare Pages'],
+  },
+];
+
+export const HERO_FEATURED = [
+  { id: 'teachn', name: 'Teachn.io', subtitle: 'Hybrid AI tutor', thumb: 'work/teachn-learn.webp' },
+  { id: 'cmpa-net', name: 'CMPA-Net', subtitle: 'Multimodal EEG AI', thumb: '' },
+  { id: 'spotter', name: 'Spotter', subtitle: 'Corridor weather routing', thumb: '' },
+  { id: 'track-easy', name: 'Track Easy', subtitle: 'AI SME accounting', thumb: '' },
+];
+
+export const HIGHLIGHTS = [
+  {
+    quote:
+      '“Took Teachn.io from zero to 500+ active students with zero ad spend, 40% visitor-to-signup conversion, and HKD 230,000+ in funding.”',
+    meta: 'Teachn.io · Hong Kong (Remote)',
+    detail: 'Cyberport, HKSTP & PiCentre backed · 100+ concurrent learners',
+  },
+  {
+    quote:
+      '“Rebuilt an enterprise Amazon seller platform into a multi-model agentic product—lifting engagement 45% and cutting data errors by 95%.”',
+    meta: 'Naiyani · Toronto (Remote)',
+    detail: 'Azure AI Foundry, Google AI Studio, RAG, SP API, Keepa & Stripe billing',
+  },
+  {
+    quote:
+      '“Own Hire-a-Mind end to end—from user discovery, PRDs, and prototypes through sprint delivery with 4 engineers and QA.”',
+    meta: 'Inument · Dhaka',
+    detail: 'Product & Innovation Specialist · Aug 2026 – Present',
+  },
+  {
+    quote:
+      '“Shipping research-grade ML and full-stack software in the open—from gaze-free EEG attention networks to real-time weather routing.”',
+    meta: 'GitHub · @iftyy1',
+    detail: 'BSc Computer Science, BRAC University · GDPR, SOC 2, FERPA & COPPA ready',
+  },
+];
+
+export const TEAMS_GRID = [
+  { name: 'Inument', style: 'sans-bold' },
+  { name: 'Teachn.io', style: 'serif-clean' },
+  { name: 'Naiyani', style: 'sans-tight' },
+  { name: 'Leftover', style: 'mono-bold' },
+  { name: 'CMPA-Net', style: 'mono-clean' },
+  { name: 'Spotter', style: 'sans-upper' },
+  { name: 'Track Easy', style: 'sans-clean' },
+  { name: 'Your product next', style: 'muted-cta' },
+];
+
+export const PILLARS = [
+  {
+    id: 'product',
+    label: 'Product',
+    headline: 'Discovery to launch, one owner.',
+    desc: 'PRDs, interactive prototypes, sharp acceptance criteria engineers can act on, sprint rituals in Jira & ClickUp, and rigorous UAT.',
+    tags: ['0 → 1 Discovery', 'PRDs & Specs', 'Prototyping', 'Roadmaps & UAT'],
+    metric: '80% faster delivery velocity',
+  },
+  {
+    id: 'agents',
+    label: 'Agents',
+    headline: 'LLMs that actually ship & behave.',
+    desc: 'Multi-model orchestration on Azure AI Foundry, OpenRouter & Vercel AI SDK—with deterministic tool calling, pgvector RAG, persistent memory, and eval guardrails.',
+    tags: ['Tool Calling', 'RAG / pgvector', 'Multi-Agent Memory', 'Guardrails'],
+    metric: '+45% engagement · 95% fewer errors',
+  },
+  {
+    id: 'platforms',
+    label: 'Platforms',
+    headline: 'Full-stack web & applied ML.',
+    desc: 'Production TypeScript, Next.js, React, Django, PostgreSQL, MapLibre GL, and PyTorch pipelines built cleanly from database schema to silky frontend motion.',
+    tags: ['Next.js & React', 'Django & Postgres', 'TypeScript', 'PyTorch & XGBoost'],
+    metric: '100+ concurrent live users',
+  },
+  {
+    id: 'growth',
+    label: 'Growth',
+    headline: 'Funnels, billing & fundraising.',
+    desc: 'High-converting organic onboarding, Stripe subscriptions & entitlements, Airwallex payouts, and grant/investor narratives that close funding.',
+    tags: ['Organic Funnels', 'Stripe Billing', 'Airwallex Payouts', 'Fundraising'],
+    metric: '40% signup · HKD 230K+ raised',
+  },
+];
+
+export const FAQS = [
+  {
+    q: 'What roles or collaborations are you open to right now?',
+    a: 'I am open to remote AI Product Manager, AI Product Engineer, and Product Engineer roles, as well as select freelance 0 → 1 AI product builds. I am based in Dhaka (UTC+6) and have nearly 3 years of remote experience across Toronto, Hong Kong, and Dhaka.',
+  },
+  {
+    q: 'What is your day-to-day AI and engineering stack?',
+    a: 'For AI systems: Azure AI Foundry, Google AI Studio, OpenRouter, Vercel AI SDK, tool calling, pgvector RAG, and PyTorch. For web & data: Next.js, React, TypeScript, Django, PostgreSQL, Drizzle ORM, Stripe, and Airwallex.',
+  },
+  {
+    q: 'Are you more of a Product Manager or an Engineer?',
+    a: 'Both—that is my edge. I run discovery, write crisp PRDs and acceptance criteria, lead engineers & QA, and jump straight into the codebase to prototype agents, ship frontend flows, or wire Stripe billing when velocity matters.',
+  },
+  {
+    q: 'How do you handle compliance and production reliability for AI products?',
+    a: 'I pair pre-generation data validation and deterministic tool schemas with evaluation checks, fallback routing, and compliance patterns aligned with GDPR, SOC 2, FERPA, and COPPA.',
+  },
+  {
+    q: 'How quickly can we get started on a role or project?',
+    a: 'Book a 30-minute call via Calendly or drop a note below—I typically respond within a few hours during UTC+6 working hours.',
+  },
+];
+
+export const AGENT_QUICK_PROMPTS = [
+  "What's your stack?",
+  'What have you shipped?',
+  'Show me agent work',
+  'Open to new roles?',
 ];
